@@ -71,15 +71,21 @@ export default function RevenueManagementPage() {
             const params = new URLSearchParams();
             if (statusFilter && statusFilter !== 'all') params.append('status', statusFilter);
 
+            const [revR, stuR, agtR] = await Promise.all([
+                fetch(`/api/revenues?${params.toString()}`),
+                fetch('/api/students'),
+                fetch('/api/agents'),
+            ]);
             const [revRes, stuRes, agtRes] = await Promise.all([
-                fetch(`/api/revenues?${params.toString()}`).then((r) => r.json()),
-                fetch('/api/students').then((r) => r.json()),
-                fetch('/api/agents').then((r) => r.json()),
+                revR.json().catch(() => ({})),
+                stuR.json().catch(() => ({})),
+                agtR.json().catch(() => ({})),
             ]);
 
-            if (revRes.success) setRevenues(revRes.revenues);
-            if (stuRes.success) setStudents(stuRes.students);
-            if (agtRes.success) setAgents(agtRes.agents);
+            if (revR.ok && revRes.success) setRevenues(revRes.revenues || []);
+            if (stuR.ok && stuRes.success) setStudents(stuRes.students || []);
+            if (agtR.ok && agtRes.success) setAgents(agtRes.agents || []);
+            if (!revR.ok) toast.error(revRes.message || 'Failed to load revenue data');
         } catch (err) {
             console.error(err);
             toast.error('Failed to load revenue data');

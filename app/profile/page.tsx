@@ -44,7 +44,7 @@ export default function ProfileDirectoryPage() {
     <div className="container mx-auto px-4 py-10 pt-28 max-w-5xl space-y-8 pb-24" style={{ color: '#000000' }}>
       {/* Header */}
       <div className="text-center space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight" style={{ color: '#144272' }}>
+        <h1 className="text-3xl sm:text-4xl font-black tracking-tight" style={{ color: '#111827' }}>
           Leadership Profiles
         </h1>
         <p className="max-w-xl mx-auto text-sm text-black/75">
@@ -55,7 +55,7 @@ export default function ProfileDirectoryPage() {
       {/* Profile Selector Tabs */}
       <div
         className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-2 rounded-lg border"
-        style={{ background: '#F5F5F5', borderColor: '#144272' }}
+        style={{ background: '#F5F5F4', borderColor: '#111827' }}
       >
         {TEAM_LIST.map((member) => {
           const isSelected = member.slug === selectedSlug;
@@ -70,8 +70,8 @@ export default function ProfileDirectoryPage() {
                   : 'hover:bg-white/60'
               }`}
               style={{
-                background: isSelected ? '#144272' : 'transparent',
-                borderColor: isSelected ? '#144272' : 'transparent',
+                background: isSelected ? '#111827' : 'transparent',
+                borderColor: isSelected ? '#111827' : 'transparent',
                 color: isSelected ? '#FFFFFF' : '#000000',
               }}
             >
@@ -87,9 +87,9 @@ export default function ProfileDirectoryPage() {
                   <span
                     className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-lg border"
                     style={{
-                      background: isSelected ? '#FFD749' : '#3FC1C9',
-                      color: '#144272',
-                      borderColor: '#144272',
+                      background: isSelected ? '#FBBF24' : '#10B981',
+                      color: '#111827',
+                      borderColor: '#111827',
                     }}
                   >
                     {member.role}
@@ -97,7 +97,7 @@ export default function ProfileDirectoryPage() {
                 </div>
                 <div
                   className="text-sm font-black truncate mt-0.5"
-                  style={{ color: isSelected ? '#FFFFFF' : '#144272' }}
+                  style={{ color: isSelected ? '#FFFFFF' : '#111827' }}
                 >
                   {member.name}
                 </div>
@@ -116,14 +116,14 @@ export default function ProfileDirectoryPage() {
       {/* Selected Person Detailed Dossier Card */}
       <GlassCard
         className="p-6 sm:p-8 border shadow-sm rounded-lg space-y-8"
-        style={{ background: '#FFFFFF', borderColor: '#144272' }}
+        style={{ background: '#FFFFFF', borderColor: '#111827' }}
       >
         <div className="flex flex-col md:flex-row gap-8 items-start">
           {/* Photo */}
           <div className="w-full md:w-72 flex-shrink-0">
             <div
               className="relative aspect-[4/5] rounded-lg overflow-hidden border-2 shadow-sm"
-              style={{ background: '#F5F5F5', borderColor: '#144272' }}
+              style={{ background: '#F5F5F4', borderColor: '#111827' }}
             >
               <img
                 src={activeMember.image}
@@ -133,7 +133,7 @@ export default function ProfileDirectoryPage() {
               <div className="absolute top-2.5 right-2.5">
                 <span
                   className="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border shadow-sm"
-                  style={{ background: '#FFD749', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#FBBF24', color: '#111827', borderColor: '#111827' }}
                 >
                   {activeMember.role}
                 </span>
@@ -147,37 +147,37 @@ export default function ProfileDirectoryPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wider border"
-                  style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                 >
                   {activeMember.badge}
                 </span>
                 <span
                   className="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border flex items-center gap-1"
-                  style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
                 >
-                  <FaCircleCheck className="h-3 w-3" style={{ color: '#144272' }} />
+                  <FaCircleCheck className="h-3 w-3" style={{ color: '#111827' }} />
                   Verified Executive Profile
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-black pt-1" style={{ color: '#144272' }}>
+              <h2 className="text-2xl sm:text-3xl font-black pt-1" style={{ color: '#111827' }}>
                 {activeMember.name}
               </h2>
-              <p className="text-sm sm:text-base font-bold" style={{ color: '#144272' }}>
+              <p className="text-sm sm:text-base font-bold" style={{ color: '#111827' }}>
                 {activeMember.fullRole}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-black/70">
                 <a
                   href={`mailto:${activeMember.email}`}
                   className="font-semibold hover:underline flex items-center gap-1.5 transition-colors font-mono"
-                  style={{ color: '#144272' }}
+                  style={{ color: '#111827' }}
                 >
-                  <FaEnvelope className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+                  <FaEnvelope className="h-3.5 w-3.5" style={{ color: '#111827' }} />
                   <span>{activeMember.email}</span>
                 </a>
                 <span>·</span>
                 <p className="flex items-center gap-1.5">
-                  <FaLocationDot className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+                  <FaLocationDot className="h-3.5 w-3.5" style={{ color: '#111827' }} />
                   {activeMember.location}
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function ProfileDirectoryPage() {
               >
                 <Button
                   className="font-bold rounded-lg h-9 px-4 text-xs gap-1.5 border"
-                  style={{ background: '#FFD749', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#FBBF24', color: '#111827', borderColor: '#111827' }}
                 >
                   <FaWhatsapp className="h-4 w-4" />
                   WhatsApp
@@ -209,7 +209,7 @@ export default function ProfileDirectoryPage() {
                 <Button
                   variant="outline"
                   className="font-bold rounded-lg h-9 px-4 text-xs gap-1.5 border"
-                  style={{ background: '#FFFFFF', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#FFFFFF', color: '#111827', borderColor: '#111827' }}
                 >
                   <FaEnvelope className="h-3.5 w-3.5" />
                   Email
@@ -221,7 +221,7 @@ export default function ProfileDirectoryPage() {
                 variant="outline"
                 onClick={handleCopyProfile}
                 className="font-bold rounded-lg h-9 px-4 text-xs gap-1.5 border"
-                style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
               >
                 {copied ? <FaCheck className="h-3.5 w-3.5" /> : <FaCopy className="h-3.5 w-3.5" />}
                 {copied ? 'Copied Details' : 'Copy Contact'}
@@ -230,7 +230,7 @@ export default function ProfileDirectoryPage() {
               <Link href={`/profile/${activeMember.slug}`}>
                 <Button
                   className="text-white font-bold rounded-lg h-9 px-4 text-xs gap-1.5 border"
-                  style={{ background: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#111827', borderColor: '#111827' }}
                 >
                   <span>Full Dossier</span>
                   <FaArrowRight className="h-3 w-3" />
@@ -241,10 +241,10 @@ export default function ProfileDirectoryPage() {
         </div>
 
         {/* Detailed Bio & Strategic Responsibilities */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t" style={{ borderColor: 'rgba(20,66,114,0.15)' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t" style={{ borderColor: 'rgba(17,24,39,0.15)' }}>
           <div className="space-y-4">
-            <h3 className="text-base font-black flex items-center gap-2" style={{ color: '#144272' }}>
-              <FaUserTie className="h-4 w-4" style={{ color: '#144272' }} />
+            <h3 className="text-base font-black flex items-center gap-2" style={{ color: '#111827' }}>
+              <FaUserTie className="h-4 w-4" style={{ color: '#111827' }} />
               Executive Profile &amp; Bio
             </h3>
             <div className="space-y-3 text-black/75 leading-relaxed text-xs sm:text-sm">
@@ -255,8 +255,8 @@ export default function ProfileDirectoryPage() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-base font-black flex items-center gap-2" style={{ color: '#144272' }}>
-              <FaAward className="h-4 w-4" style={{ color: '#144272' }} />
+            <h3 className="text-base font-black flex items-center gap-2" style={{ color: '#111827' }}>
+              <FaAward className="h-4 w-4" style={{ color: '#111827' }} />
               Strategic Responsibilities
             </h3>
             <div className="space-y-2">
@@ -264,9 +264,9 @@ export default function ProfileDirectoryPage() {
                 <div
                   key={i}
                   className="flex items-start gap-2.5 p-2.5 rounded-lg border"
-                  style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                  style={{ background: '#F5F5F4', borderColor: '#111827' }}
                 >
-                  <FaCircleCheck className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" style={{ color: '#144272' }} />
+                  <FaCircleCheck className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" style={{ color: '#111827' }} />
                   <span className="text-xs font-semibold leading-normal" style={{ color: '#000000' }}>
                     {resp}
                   </span>
@@ -276,7 +276,7 @@ export default function ProfileDirectoryPage() {
 
             {/* Core Competencies */}
             <div className="pt-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider block mb-2" style={{ color: '#144272' }}>
+              <span className="text-[11px] font-bold uppercase tracking-wider block mb-2" style={{ color: '#111827' }}>
                 Core Competencies &amp; Expertise
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -284,7 +284,7 @@ export default function ProfileDirectoryPage() {
                   <span
                     key={i}
                     className="px-2.5 py-1 rounded-lg text-[11px] font-bold border"
-                    style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                    style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                   >
                     {exp}
                   </span>

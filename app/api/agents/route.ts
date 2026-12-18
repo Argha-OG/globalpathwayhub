@@ -5,8 +5,8 @@ import { hashPassword, getCurrentUser } from '@/lib/auth';
 export async function GET(request) {
   try {
     const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json({ success: false, message: 'Unauthorized access' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Unauthorized access. Administrator privileges required.' }, { status: user ? 403 : 401 });
     }
 
     const { searchParams } = new URL(request.url);
@@ -71,7 +71,7 @@ export async function POST(request) {
     const {
       name,
       email,
-      password = 'Agent@GPH2026!',
+      password,
       role = 'agent',
       phone,
       branch = 'Dhaka Office',
@@ -83,20 +83,32 @@ export async function POST(request) {
       return NextResponse.json({ success: false, message: 'Name and email are required' }, { status: 400 });
     }
 
+    if (!password || typeof password !== 'string' || password.length < 8) {
+      return NextResponse.json(
+        { success: false, message: 'A password of at least 8 characters is required' },
+        { status: 400 }
+      );
+    }
+
+    const allowedRoles = ['admin', 'agent'];
+    const safeRole = allowedRoles.includes(role) ? role : 'agent';
+    const allowedStatuses = ['active', 'inactive'];
+    const safeStatus = allowedStatuses.includes(status) ? status : 'active';
+
     const cleanEmail = email.trim().toLowerCase();
     const existing = await query('SELECT id FROM users WHERE LOWER(email) = $1', [cleanEmail]);
     if (existing.rows.length > 0) {
       return NextResponse.json({ success: false, message: 'User with this email already exists' }, { status: 400 });
     }
 
-    const id = (role === 'admin' ? 'usr_admin_' : 'usr_agent_') + Date.now();
+    const id = (safeRole === 'admin' ? 'usr_admin_' : 'usr_agent_') + Date.now();
     const passwordHash = hashPassword(password);
 
     const res = await query(
       `INSERT INTO users (id, name, email, password_hash, role, phone, branch, commission_rate, status)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
        RETURNING id, name, email, role, phone, branch, commission_rate, status, created_at`,
-      [id, name, cleanEmail, passwordHash, role, phone || null, branch, commissionRate, status]
+      [id, name, cleanEmail, passwordHash, safeRole, phone || null, branch, commissionRate, safeStatus]
     );
 
     const u = res.rows[0];

@@ -5,8 +5,8 @@ import { getCurrentUser } from '@/lib/auth';
 export async function DELETE(request) {
   try {
     const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json({ success: false, message: 'Unauthorized access' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Administrator privileges required' }, { status: user ? 403 : 401 });
     }
 
     const { ids } = await request.json();

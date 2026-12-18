@@ -92,12 +92,19 @@ export default function AdminUniversitiesPage() {
     const refreshData = async () => {
         try {
             setLoading(true);
-            const [unisRes, coursesRes] = await Promise.all([
-                fetch('/api/universities').then((r) => r.json()),
-                fetch('/api/courses').then((r) => r.json()),
+            const [unisR, coursesR] = await Promise.all([
+                fetch('/api/universities'),
+                fetch('/api/courses'),
             ]);
-            setUniversities(Array.isArray(unisRes) ? unisRes : []);
-            setAllCourses(Array.isArray(coursesRes) ? coursesRes : []);
+            const [unisRes, coursesRes] = await Promise.all([
+                unisR.json().catch(() => []),
+                coursesR.json().catch(() => []),
+            ]);
+            setUniversities(unisR.ok && Array.isArray(unisRes) ? unisRes : []);
+            setAllCourses(coursesR.ok && Array.isArray(coursesRes) ? coursesRes : []);
+            if (!unisR.ok || !coursesR.ok) {
+                toast.error('Some catalog data failed to load');
+            }
         } catch (err) {
             console.error(err);
             toast.error('Failed to load data');
@@ -219,7 +226,6 @@ export default function AdminUniversitiesPage() {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer siam-secret-token',
                 },
                 body: JSON.stringify({ ids: selectedUniIds }),
             }).then((r) => r.json());
@@ -278,7 +284,6 @@ export default function AdminUniversitiesPage() {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer siam-secret-token',
                 },
                 body: JSON.stringify({ ids: selectedCourseIds }),
             }).then((r) => r.json());
@@ -319,16 +324,16 @@ export default function AdminUniversitiesPage() {
             };
             if (uniForm.details) payload.details = uniForm.details;
 
-            const res = await fetch(url, {
+            const resp = await fetch(url, {
                 method,
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer siam-secret-token',
                 },
                 body: JSON.stringify(payload),
-            }).then((r) => r.json());
+            });
+            const res = await resp.json().catch(() => ({}));
 
-            if (res._id || res.id || res.name) {
+            if (resp.ok && (res._id || res.id || res.name)) {
                 toast.success(
                     editingUni ? 'University updated!' : 'University added successfully!',
                     { id: toastId }
@@ -363,11 +368,11 @@ export default function AdminUniversitiesPage() {
         if (!window.confirm('Delete this university and its associated programs?')) return;
         const toastId = toast.loading('Deleting university...');
         try {
-            const res = await fetch(`/api/universities/${id}`, {
+            const resp = await fetch(`/api/universities/${id}`, {
                 method: 'DELETE',
-                headers: { Authorization: 'Bearer siam-secret-token' },
-            }).then((r) => r.json());
-            if (res.message && !res.error) {
+            });
+            const res = await resp.json().catch(() => ({}));
+            if (resp.ok) {
                 toast.success('University deleted', { id: toastId });
                 setSelectedUniIds((prev) => prev.filter((item) => item !== id));
                 refreshData();
@@ -387,16 +392,16 @@ export default function AdminUniversitiesPage() {
         const url = editingCourse ? `/api/courses/${editingCourse._id}` : '/api/courses';
         const method = editingCourse ? 'PUT' : 'POST';
         try {
-            const res = await fetch(url, {
+            const resp = await fetch(url, {
                 method,
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer siam-secret-token',
                 },
                 body: JSON.stringify(courseForm),
-            }).then((r) => r.json());
+            });
+            const res = await resp.json().catch(() => ({}));
 
-            if (res._id || res.id || res.name) {
+            if (resp.ok && (res._id || res.id || res.name)) {
                 toast.success(editingCourse ? 'Program updated!' : 'Program added!', {
                     id: toastId,
                 });
@@ -430,11 +435,11 @@ export default function AdminUniversitiesPage() {
         if (!window.confirm('Delete this course program?')) return;
         const toastId = toast.loading('Deleting course program...');
         try {
-            const res = await fetch(`/api/courses/${id}`, {
+            const resp = await fetch(`/api/courses/${id}`, {
                 method: 'DELETE',
-                headers: { Authorization: 'Bearer siam-secret-token' },
-            }).then((r) => r.json());
-            if (res.message && !res.error) {
+            });
+            const res = await resp.json().catch(() => ({}));
+            if (resp.ok) {
                 toast.success('Course deleted', { id: toastId });
                 setSelectedCourseIds((prev) => prev.filter((item) => item !== id));
                 refreshData();
@@ -777,7 +782,7 @@ export default function AdminUniversitiesPage() {
                                 pageSizeOptions={[4, 8, 16, 32]}
                                 onPageChange={(p) => setUniPage(p)}
                                 onPageSizeChange={(s) => { setUniPageSize(s); setUniPage(1); }}
-                                className="bg-white/80 rounded-xl border border-slate-200 shadow-xs px-3"
+                                className="bg-white/80 rounded-xl border border-slate-200 shadow-sm px-3"
                             />
                         </div>
                     )}
@@ -1060,7 +1065,7 @@ export default function AdminUniversitiesPage() {
                                                 className="flex gap-1.5 flex-shrink-0 ml-2"
                                                 onClick={(e) => e.stopPropagation()}
                                             >
-                                                <Link href={`/courses/${encodeURIComponent(course._id)}`} target="_blank">
+                                                <Link href={`/courses/${encodeURIComponent(course._id)}`} target="_blank" rel="noopener noreferrer">
                                                     <Button
                                                         size="sm"
                                                         variant="outline"
@@ -1100,7 +1105,7 @@ export default function AdminUniversitiesPage() {
                                 pageSizeOptions={[5, 10, 20, 50]}
                                 onPageChange={(p) => setCoursePage(p)}
                                 onPageSizeChange={(s) => { setCoursePageSize(s); setCoursePage(1); }}
-                                className="bg-white/80 rounded-xl border border-slate-200 shadow-xs px-3"
+                                className="bg-white/80 rounded-xl border border-slate-200 shadow-sm px-3"
                             />
                         </div>
                     )}

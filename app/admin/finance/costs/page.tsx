@@ -71,8 +71,10 @@ export default function CostsManagementPage() {
             const params = new URLSearchParams();
             if (categoryFilter && categoryFilter !== 'all') params.append('category', categoryFilter);
 
-            const res = await fetch(`/api/expenses?${params.toString()}`).then((r) => r.json());
-            if (res.success) setExpenses(res.expenses);
+            const r = await fetch(`/api/expenses?${params.toString()}`);
+            const res = await r.json().catch(() => ({}));
+            if (r.ok && res.success) setExpenses(res.expenses || []);
+            else toast.error(res.message || 'Failed to load expense ledger');
         } catch (err) {
             console.error(err);
             toast.error('Failed to load expense ledger');

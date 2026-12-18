@@ -28,7 +28,7 @@ import CountryFlag from '@/components/CountryFlag';
 
 function LevelBadge({ level }: { level: string }) {
   return (
-    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border border-[#144272]/20 bg-[#F5F5F5] text-[#144272]">
+    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border border-[#111827]/20 bg-[#F5F5F4] text-[#111827]">
       {level}
     </span>
   );
@@ -42,7 +42,7 @@ function InitialsAvatar({ name, className = '' }: { name: string; className?: st
     .join('')
     .toUpperCase();
   return (
-    <div className={`flex items-center justify-center rounded-lg text-[#FFD749] bg-[#144272] border border-[#3FC1C9]/30 font-black ${className}`}>
+    <div className={`flex items-center justify-center rounded-lg text-[#FBBF24] bg-[#111827] border border-[#10B981]/30 font-black ${className}`}>
       {initials}
     </div>
   );
@@ -84,10 +84,10 @@ export default function CourseDetailClient({
     return (
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="text-center space-y-4">
-          <FaBookOpen className="h-14 w-14 text-[#144272]/30 mx-auto" />
-          <h2 className="text-xl font-bold text-[#144272]">Course not found</h2>
+          <FaBookOpen className="h-14 w-14 text-[#111827]/30 mx-auto" />
+          <h2 className="text-xl font-bold text-[#111827]">Course not found</h2>
           <Link href="/courses">
-            <Button variant="outline" className="border-[#144272]/30 text-[#144272]">
+            <Button variant="outline" className="border-[#111827]/30 text-[#111827]">
               ← Back to Courses
             </Button>
           </Link>
@@ -126,7 +126,7 @@ export default function CourseDetailClient({
       <div className="flex items-center justify-between">
         <Link
           href="/courses"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#144272]/70 hover:text-[#144272] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#111827]/70 hover:text-[#111827] transition-colors"
         >
           <FaArrowLeft className="h-3.5 w-3.5" />
           Back to Courses
@@ -136,16 +136,16 @@ export default function CourseDetailClient({
           type="button"
           onClick={handleCopyDetails}
           variant="outline"
-          className="border-[#3FC1C9] text-[#144272] bg-[#3FC1C9]/20 hover:bg-[#3FC1C9]/40 rounded-lg text-xs font-bold gap-2 h-9 shadow-xs"
+          className="border-[#10B981] text-[#111827] bg-[#10B981]/20 hover:bg-[#10B981]/40 rounded-lg text-xs font-bold gap-2 h-9 shadow-sm"
         >
           {copied ? (
             <>
-              <FaCheck className="h-3.5 w-3.5 text-[#144272]" />
+              <FaCheck className="h-3.5 w-3.5 text-[#111827]" />
               Copied to Clipboard!
             </>
           ) : (
             <>
-              <FaCopy className="h-3.5 w-3.5 text-[#144272]" />
+              <FaCopy className="h-3.5 w-3.5 text-[#111827]" />
               Copy for WhatsApp / Student
             </>
           )}
@@ -153,24 +153,24 @@ export default function CourseDetailClient({
       </div>
 
       {/* Course Hero */}
-      <GlassCard className="p-8 bg-white border border-[#144272]/15 shadow-sm space-y-5 rounded-lg">
+      <GlassCard className="p-8 bg-white border border-[#111827]/15 shadow-sm space-y-5 rounded-lg">
         <div className="flex flex-wrap gap-2 items-center">
           {course.level && <LevelBadge level={course.level} />}
           {course.duration && (
-            <span className="text-xs text-[#144272] flex items-center gap-1.5 bg-[#F5F5F5] border border-[#144272]/20 px-2.5 py-0.5 rounded-lg">
-              <FaClock className="h-3 w-3 text-[#144272]" />
+            <span className="text-xs text-[#111827] flex items-center gap-1.5 bg-[#F5F5F4] border border-[#111827]/20 px-2.5 py-0.5 rounded-lg">
+              <FaClock className="h-3 w-3 text-[#111827]" />
               {course.duration}
             </span>
           )}
           {course.tuitionFee && (
-            <span className="text-xs font-bold text-black bg-[#FFD749] border border-[#144272]/20 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-              <FaDollarSign className="h-3 w-3 text-[#144272]" />
+            <span className="text-xs font-bold text-black bg-[#FBBF24] border border-[#111827]/20 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
+              <FaDollarSign className="h-3 w-3 text-[#111827]" />
               {course.tuitionFee}
             </span>
           )}
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-black text-[#144272] leading-tight">
+        <h1 className="text-3xl md:text-4xl font-black text-[#111827] leading-tight">
           {course.name}
         </h1>
 
@@ -183,7 +183,7 @@ export default function CourseDetailClient({
         <div className="flex flex-wrap items-center gap-3 pt-2">
           {uniId && (
             <Link href={`/apply/${encodeURIComponent(uniId)}`}>
-              <Button className="bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] font-bold rounded-lg h-11 px-6 gap-2 text-sm uppercase tracking-wider">
+              <Button className="bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] font-bold rounded-lg h-11 px-6 gap-2 text-sm uppercase tracking-wider">
                 <FaPaperPlane className="h-4 w-4" />
                 Apply for this Course
               </Button>
@@ -193,20 +193,20 @@ export default function CourseDetailClient({
           <Button
             type="button"
             onClick={handleCopyDetails}
-            className={`font-bold rounded-lg h-11 px-6 gap-2 shadow-xs transition-all text-sm uppercase tracking-wider ${
+            className={`font-bold rounded-lg h-11 px-6 gap-2 shadow-sm transition-all text-sm uppercase tracking-wider ${
               copied
-                ? 'bg-[#3FC1C9] text-[#144272]'
-                : 'border border-[#144272]/30 bg-white text-[#144272] hover:bg-[#F5F5F5]'
+                ? 'bg-[#10B981] text-[#111827]'
+                : 'border border-[#111827]/30 bg-white text-[#111827] hover:bg-[#F5F5F4]'
             }`}
           >
             {copied ? (
               <>
-                <FaCheck className="h-4 w-4 text-[#144272]" />
+                <FaCheck className="h-4 w-4 text-[#111827]" />
                 Copied for WhatsApp!
               </>
             ) : (
               <>
-                <FaCopy className="h-4 w-4 text-[#144272]" />
+                <FaCopy className="h-4 w-4 text-[#111827]" />
                 Copy Course &amp; Costing Details
               </>
             )}
@@ -215,16 +215,16 @@ export default function CourseDetailClient({
           <Button
             type="button"
             onClick={handleWhatsAppShare}
-            className="bg-[#3FC1C9] hover:bg-[#3FC1C9]/80 text-[#144272] font-bold rounded-lg h-11 px-5 gap-2 shadow-xs text-sm uppercase tracking-wider"
+            className="bg-[#10B981] hover:bg-[#10B981]/80 text-[#111827] font-bold rounded-lg h-11 px-5 gap-2 shadow-sm text-sm uppercase tracking-wider"
             title="Open WhatsApp with prefilled message"
           >
-            <FaWhatsapp className="h-4 w-4 text-[#144272]" />
+            <FaWhatsapp className="h-4 w-4 text-[#111827]" />
             Share on WhatsApp
           </Button>
 
           {uniId && (
             <Link href={`/universities/${encodeURIComponent(uniId)}`}>
-              <Button variant="outline" className="border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5] rounded-lg h-11 px-5 gap-2 text-sm">
+              <Button variant="outline" className="border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4] rounded-lg h-11 px-5 gap-2 text-sm">
                 <FaBuildingColumns className="h-4 w-4" />
                 University Profile
               </Button>
@@ -235,16 +235,16 @@ export default function CourseDetailClient({
 
       {university && (
         <div className="space-y-3">
-          <h2 className="text-lg font-bold text-[#144272] flex items-center gap-2">
-            <FaBuildingColumns className="h-5 w-5 text-[#3FC1C9]" />
+          <h2 className="text-lg font-bold text-[#111827] flex items-center gap-2">
+            <FaBuildingColumns className="h-5 w-5 text-[#10B981]" />
             Offered By
           </h2>
           <Link href={uniId ? `/universities/${encodeURIComponent(uniId)}` : '#'} className="group block">
-            <GlassCard className="p-6 bg-white hover:border-[#3FC1C9] border-[#144272]/15 transition-all rounded-lg">
+            <GlassCard className="p-6 bg-white hover:border-[#10B981] border-[#111827]/15 transition-all rounded-lg">
               <div className="flex items-center gap-5">
-                <InitialsAvatar name={uniName} className="w-14 h-14 text-xl flex-shrink-0 shadow-xs" />
+                <InitialsAvatar name={uniName} className="w-14 h-14 text-xl flex-shrink-0 shadow-sm" />
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-base font-bold text-[#144272] group-hover:text-[#3FC1C9] transition-colors">
+                  <h3 className="text-base font-bold text-[#111827] group-hover:text-[#10B981] transition-colors">
                     {uniName}
                   </h3>
                   {(university.country || university.location) && (
@@ -254,13 +254,13 @@ export default function CourseDetailClient({
                     </p>
                   )}
                   {university.website && (
-                    <p className="text-xs text-[#144272] hover:text-[#3FC1C9] mt-0.5 flex items-center gap-1.5">
+                    <p className="text-xs text-[#111827] hover:text-[#10B981] mt-0.5 flex items-center gap-1.5">
                       <FaGlobe className="h-2.5 w-2.5 flex-shrink-0" />
                       {university.website.replace(/^https?:\/\//, '')}
                     </p>
                   )}
                 </div>
-                <FaChevronRight className="h-4 w-4 text-[#144272]/40 group-hover:text-[#3FC1C9] flex-shrink-0 transition-colors" />
+                <FaChevronRight className="h-4 w-4 text-[#111827]/40 group-hover:text-[#10B981] flex-shrink-0 transition-colors" />
               </div>
             </GlassCard>
           </Link>
@@ -269,37 +269,37 @@ export default function CourseDetailClient({
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { icon: <FaGraduationCap className="h-5 w-5 text-[#144272]" />, label: 'Level', value: course.level },
-          { icon: <FaClock className="h-5 w-5 text-[#144272]" />, label: 'Duration', value: course.duration },
-          { icon: <FaDollarSign className="h-5 w-5 text-[#144272]" />, label: 'Tuition Fee / Costing', value: course.tuitionFee },
+          { icon: <FaGraduationCap className="h-5 w-5 text-[#111827]" />, label: 'Level', value: course.level },
+          { icon: <FaClock className="h-5 w-5 text-[#111827]" />, label: 'Duration', value: course.duration },
+          { icon: <FaDollarSign className="h-5 w-5 text-[#111827]" />, label: 'Tuition Fee / Costing', value: course.tuitionFee },
         ]
           .filter((item) => item.value)
           .map((item, i) => (
-            <GlassCard key={i} className="p-5 bg-white border border-[#144272]/15 flex items-center gap-4 rounded-lg">
-              <div className="p-2.5 rounded-lg bg-[#3FC1C9]/20">{item.icon}</div>
+            <GlassCard key={i} className="p-5 bg-white border border-[#111827]/15 flex items-center gap-4 rounded-lg">
+              <div className="p-2.5 rounded-lg bg-[#10B981]/20">{item.icon}</div>
               <div>
                 <span className="text-[10px] uppercase tracking-wider font-bold text-black/50 block">
                   {item.label}
                 </span>
-                <span className="text-sm font-bold text-[#144272]">{item.value}</span>
+                <span className="text-sm font-bold text-[#111827]">{item.value}</span>
               </div>
             </GlassCard>
           ))}
       </div>
 
       {uniId && (
-        <GlassCard className="p-8 bg-[#144272] text-white border border-[#3FC1C9]/30 flex flex-col sm:flex-row items-center gap-6 rounded-lg">
+        <GlassCard className="p-8 bg-[#111827] text-white border border-[#10B981]/30 flex flex-col sm:flex-row items-center gap-6 rounded-lg">
           <div className="flex-1 space-y-1.5">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-[#FFD749]" />
+              <Sparkles className="h-5 w-5 text-[#FBBF24]" />
               <span className="text-lg font-black">Ready to Enroll?</span>
             </div>
-            <p className="text-sm text-[#F5F5F5]/80 leading-relaxed">
+            <p className="text-sm text-[#F5F5F4]/80 leading-relaxed">
               Apply for <strong>{course.name}</strong> at <strong>{uniName}</strong> with expert counselor support.
             </p>
           </div>
           <Link href={`/apply/${encodeURIComponent(uniId)}`} className="flex-shrink-0">
-            <Button className="bg-[#FFD749] text-black hover:bg-[#FFD749]/90 font-bold rounded-lg h-11 px-7 gap-2 text-sm uppercase tracking-wider">
+            <Button className="bg-[#FBBF24] text-black hover:bg-[#FBBF24]/90 font-bold rounded-lg h-11 px-7 gap-2 text-sm uppercase tracking-wider">
               <FaPaperPlane className="h-4 w-4" />
               Apply Now →
             </Button>
@@ -310,11 +310,11 @@ export default function CourseDetailClient({
       {similarCourses.length > 0 && (
         <div className="space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-[#144272] flex items-center gap-2">
-              <FaCircleCheck className="h-5 w-5 text-[#3FC1C9]" />
+            <h2 className="text-xl font-black text-[#111827] flex items-center gap-2">
+              <FaCircleCheck className="h-5 w-5 text-[#10B981]" />
               Similar Courses
             </h2>
-            <Link href="/courses" className="text-xs font-semibold text-[#144272] hover:text-[#3FC1C9] hover:underline">
+            <Link href="/courses" className="text-xs font-semibold text-[#111827] hover:text-[#10B981] hover:underline">
               View all courses →
             </Link>
           </div>
@@ -325,17 +325,17 @@ export default function CourseDetailClient({
                 href={`/courses/${encodeURIComponent(sc._id)}`}
                 className="group"
               >
-                <GlassCard className="p-5 bg-white hover:border-[#3FC1C9] border-[#144272]/15 transition-all h-full flex flex-col justify-between gap-3 rounded-lg">
+                <GlassCard className="p-5 bg-white hover:border-[#10B981] border-[#111827]/15 transition-all h-full flex flex-col justify-between gap-3 rounded-lg">
                   <div className="space-y-1.5">
                     <div className="flex items-start justify-between gap-1">
-                      <h3 className="text-sm font-bold text-[#144272] group-hover:text-[#3FC1C9] transition-colors leading-snug">
+                      <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#10B981] transition-colors leading-snug">
                         {sc.name}
                       </h3>
-                      <FaChevronRight className="h-3 w-3 text-[#144272]/40 group-hover:text-[#3FC1C9] flex-shrink-0 mt-0.5 transition-colors" />
+                      <FaChevronRight className="h-3 w-3 text-[#111827]/40 group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" />
                     </div>
                     {sc.university?.name && (
                       <p className="text-[11px] text-black/50 flex items-center gap-1">
-                        <FaBuildingColumns className="h-2.5 w-2.5 text-[#144272]" />
+                        <FaBuildingColumns className="h-2.5 w-2.5 text-[#111827]" />
                         {sc.university.name}
                       </p>
                     )}
@@ -343,7 +343,7 @@ export default function CourseDetailClient({
                   <div className="flex flex-wrap gap-1.5 items-center">
                     {sc.level && <LevelBadge level={sc.level} />}
                     {sc.tuitionFee && (
-                      <span className="text-[10px] font-bold text-black bg-[#FFD749] px-2 py-0.5 rounded-lg ml-auto border border-[#144272]/20">
+                      <span className="text-[10px] font-bold text-black bg-[#FBBF24] px-2 py-0.5 rounded-lg ml-auto border border-[#111827]/20">
                         {sc.tuitionFee}
                       </span>
                     )}

@@ -123,9 +123,9 @@ const Contact = () => {
             {/* 4 Contact Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {contactInfo.map((info, index) => (
-                    <GlassCard key={index} className="p-5 space-y-3 bg-white border border-[#144272]/20 hover:border-[#3FC1C9] rounded-lg transition-all">
-                        <div className="text-[#144272]">{info.icon}</div>
-                        <h3 className="font-black text-sm uppercase tracking-wider text-[#144272]">{info.title}</h3>
+                    <GlassCard key={index} className="p-5 space-y-3 bg-white border border-[#111827]/20 hover:border-[#10B981] rounded-lg transition-all">
+                        <div className="text-[#111827]">{info.icon}</div>
+                        <h3 className="font-black text-sm uppercase tracking-wider text-[#111827]">{info.title}</h3>
                         <div className="space-y-1">
                             {info.details.map((detail, idx) => (
                                 <p key={idx} className="text-black/75 text-xs font-medium">{detail}</p>
@@ -137,7 +137,7 @@ const Contact = () => {
 
             {/* Direct Leadership Contacts */}
             <div className="space-y-5">
-                <h2 className="text-2xl sm:text-3xl font-black text-[#144272] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#111827] tracking-tight">
                     Leadership Contacts
                 </h2>
 
@@ -145,47 +145,47 @@ const Contact = () => {
                     {TEAM_LIST.map((member) => (
                         <GlassCard
                             key={member.slug}
-                            className="p-5 space-y-4 bg-white border border-[#144272]/20 hover:border-[#3FC1C9] transition-all rounded-lg group flex flex-col justify-between"
+                            className="p-5 space-y-4 bg-white border border-[#111827]/20 hover:border-[#10B981] transition-all rounded-lg group flex flex-col justify-between"
                         >
                             <div className="space-y-3">
-                                <Link href={`/profile/${member.slug}`} className="block relative overflow-hidden rounded-lg bg-[#F5F5F5] aspect-[4/4] border border-[#144272]/15">
+                                <Link href={`/profile/${member.slug}`} className="block relative overflow-hidden rounded-lg bg-[#F5F5F4] aspect-[4/4] border border-[#111827]/15">
                                     <img
                                         src={member.image}
                                         alt={member.name}
                                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                     />
-                                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase bg-[#144272] text-[#FFD749]">
+                                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase bg-[#111827] text-[#FBBF24]">
                                         {member.role}
                                     </span>
                                 </Link>
 
                                 <div>
                                     <Link href={`/profile/${member.slug}`}>
-                                        <h3 className="text-lg font-black text-[#144272] group-hover:text-[#3FC1C9] transition-colors">
+                                        <h3 className="text-lg font-black text-[#111827] group-hover:text-[#10B981] transition-colors">
                                             {member.name}
                                         </h3>
                                     </Link>
-                                    <p className="text-xs font-bold text-[#3FC1C9] uppercase">{member.fullRole}</p>
+                                    <p className="text-xs font-bold text-[#10B981] uppercase">{member.fullRole}</p>
                                     <a
                                         href={`mailto:${member.email}`}
-                                        className="text-xs font-mono text-black/75 hover:text-[#3FC1C9] flex items-center gap-1.5 mt-1"
+                                        className="text-xs font-mono text-black/75 hover:text-[#10B981] flex items-center gap-1.5 mt-1"
                                     >
-                                        <FaEnvelope className="h-3 w-3 text-[#144272]" />
+                                        <FaEnvelope className="h-3 w-3 text-[#111827]" />
                                         <span>{member.email}</span>
                                     </a>
                                     <a
                                         href={`https://api.whatsapp.com/send?phone=${member.whatsapp}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-xs font-mono font-bold text-[#144272] hover:text-[#3FC1C9] flex items-center gap-1.5 mt-0.5"
+                                        className="text-xs font-mono font-bold text-[#111827] hover:text-[#10B981] flex items-center gap-1.5 mt-0.5"
                                     >
-                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#10B981]" />
                                         <span>{member.phone}</span>
                                     </a>
                                 </div>
                             </div>
 
-                            <div className="space-y-2 pt-2 border-t border-[#144272]/10">
+                            <div className="space-y-2 pt-2 border-t border-[#111827]/10">
                                 <div className="grid grid-cols-2 gap-2">
                                     <a
                                         href={`https://api.whatsapp.com/send?phone=${member.whatsapp}`}
@@ -194,7 +194,7 @@ const Contact = () => {
                                     >
                                         <Button
                                             type="button"
-                                            className="w-full bg-[#3FC1C9] hover:bg-[#34b0b8] text-[#144272] rounded-lg text-xs font-bold h-9 gap-1.5"
+                                            className="w-full bg-[#10B981] hover:bg-[#059669] text-[#111827] rounded-lg text-xs font-bold h-9 gap-1.5"
                                         >
                                             <FaWhatsapp className="h-3.5 w-3.5" />
                                             WhatsApp
@@ -204,7 +204,7 @@ const Contact = () => {
                                         <Button
                                             type="button"
                                             variant="outline"
-                                            className="w-full border-[#144272]/25 hover:bg-[#F5F5F5] rounded-lg text-xs font-bold h-9 gap-1.5 text-[#144272]"
+                                            className="w-full border-[#111827]/25 hover:bg-[#F5F5F4] rounded-lg text-xs font-bold h-9 gap-1.5 text-[#111827]"
                                         >
                                             <FaEnvelope className="h-3.5 w-3.5" />
                                             Email
@@ -216,7 +216,7 @@ const Contact = () => {
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="w-full border-[#144272]/25 text-[#144272] bg-[#F5F5F5] hover:bg-[#144272] hover:text-white rounded-lg text-xs font-bold h-9 gap-1.5"
+                                        className="w-full border-[#111827]/25 text-[#111827] bg-[#F5F5F4] hover:bg-[#111827] hover:text-white rounded-lg text-xs font-bold h-9 gap-1.5"
                                     >
                                         <span>View Profile</span>
                                         <FaArrowRight className="h-3 w-3" />
@@ -229,17 +229,17 @@ const Contact = () => {
             </div>
 
             {/* Office Location & Interactive Google Map */}
-            <GlassCard className="p-6 sm:p-8 bg-white border border-[#144272]/20 rounded-lg">
+            <GlassCard className="p-6 sm:p-8 bg-white border border-[#111827]/20 rounded-lg">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                     <div className="lg:col-span-1 space-y-4">
                         <div className="space-y-1.5">
-                            <h2 className="text-xl font-black text-[#144272]">Head Office</h2>
+                            <h2 className="text-xl font-black text-[#111827]">Head Office</h2>
                             <p className="text-xs sm:text-sm text-black/80 leading-relaxed font-medium">
                                 6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Mirpur, Dhaka - 1216.
                             </p>
                         </div>
 
-                        <div className="space-y-2.5 pt-2 border-t border-[#144272]/10 text-xs">
+                        <div className="space-y-2.5 pt-2 border-t border-[#111827]/10 text-xs">
                             <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-black/50 block font-mono">
                                     Hours
@@ -257,27 +257,27 @@ const Contact = () => {
                                         href="https://api.whatsapp.com/send?phone=8801410555054"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[#144272] hover:text-[#3FC1C9] font-bold flex items-center gap-1.5"
+                                        className="text-[#111827] hover:text-[#10B981] font-bold flex items-center gap-1.5"
                                     >
-                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#10B981]" />
                                         <span>Abu Siam Khan (Founder &amp; CEO): +880 1410-555054</span>
                                     </a>
                                     <a
                                         href="https://api.whatsapp.com/send?phone=8801999389199"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[#144272] hover:text-[#3FC1C9] font-bold flex items-center gap-1.5"
+                                        className="text-[#111827] hover:text-[#10B981] font-bold flex items-center gap-1.5"
                                     >
-                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#10B981]" />
                                         <span>Argha Biswas (CTO): +880 1999-389199</span>
                                     </a>
                                     <a
                                         href="https://api.whatsapp.com/send?phone=60175360551"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-[#144272] hover:text-[#3FC1C9] font-bold flex items-center gap-1.5"
+                                        className="text-[#111827] hover:text-[#10B981] font-bold flex items-center gap-1.5"
                                     >
-                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                                        <FaWhatsapp className="h-3.5 w-3.5 text-[#10B981]" />
                                         <span>Shahriar Hassan (Head of Marketing): +60 17-536 0551</span>
                                     </a>
                                 </div>
@@ -293,7 +293,7 @@ const Contact = () => {
                             >
                                 <Button
                                     type="button"
-                                    className="w-full bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] rounded-lg text-xs font-bold h-9 gap-1.5 uppercase tracking-wider"
+                                    className="w-full bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] rounded-lg text-xs font-bold h-9 gap-1.5 uppercase tracking-wider"
                                 >
                                     <FaLocationDot className="h-3.5 w-3.5" />
                                     Directions
@@ -307,7 +307,7 @@ const Contact = () => {
                             >
                                 <Button
                                     type="button"
-                                    className="w-full bg-[#3FC1C9] text-[#144272] hover:bg-[#34b0b8] rounded-lg text-xs font-bold h-9 gap-1.5 uppercase tracking-wider"
+                                    className="w-full bg-[#10B981] text-[#111827] hover:bg-[#059669] rounded-lg text-xs font-bold h-9 gap-1.5 uppercase tracking-wider"
                                 >
                                     <FaWhatsapp className="h-3.5 w-3.5" />
                                     CEO Desk
@@ -316,7 +316,7 @@ const Contact = () => {
                         </div>
                     </div>
 
-                    <div className="lg:col-span-2 w-full h-[360px] sm:h-[420px] rounded-lg overflow-hidden border border-[#144272]/20 bg-[#F5F5F5]">
+                    <div className="lg:col-span-2 w-full h-[360px] sm:h-[420px] rounded-lg overflow-hidden border border-[#111827]/20 bg-[#F5F5F4]">
                         <iframe
                             src="https://maps.google.com/maps?q=23.809391,90.368409+(GlobalPathwayHub+-+Jass+Nibash)&t=&z=18&ie=UTF8&iwloc=B&output=embed"
                             width="100%"
@@ -334,23 +334,23 @@ const Contact = () => {
 
             {/* Form + Quick FAQ */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <GlassCard className="p-6 sm:p-8 space-y-5 bg-white border border-[#144272]/20 rounded-lg">
-                    <h2 className="text-xl font-black text-[#144272]">Send a Message</h2>
+                <GlassCard className="p-6 sm:p-8 space-y-5 bg-white border border-[#111827]/20 rounded-lg">
+                    <h2 className="text-xl font-black text-[#111827]">Send a Message</h2>
                     {submitted ? (
                         <div className="text-center py-8 space-y-3">
-                            <FaCircleCheck className="w-10 h-10 text-[#3FC1C9] mx-auto" />
-                            <p className="text-base font-bold text-[#144272]">Received. We will reply within 24 hours.</p>
+                            <FaCircleCheck className="w-10 h-10 text-[#10B981] mx-auto" />
+                            <p className="text-base font-bold text-[#111827]">Received. We will reply within 24 hours.</p>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} className="space-y-3.5">
-                            <Input required name="name" value={formData.name} onChange={handleChange} placeholder="Full Name *" className="bg-[#F5F5F5] border-[#144272]/20 rounded-lg" />
+                            <Input required name="name" value={formData.name} onChange={handleChange} placeholder="Full Name *" className="bg-[#F5F5F4] border-[#111827]/20 rounded-lg" />
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <Input required type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" className="bg-[#F5F5F5] border-[#144272]/20 rounded-lg" />
-                                <Input name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp" className="bg-[#F5F5F5] border-[#144272]/20 rounded-lg" />
+                                <Input required type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" className="bg-[#F5F5F4] border-[#111827]/20 rounded-lg" />
+                                <Input name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp" className="bg-[#F5F5F4] border-[#111827]/20 rounded-lg" />
                             </div>
-                            <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="Target Country or Subject" className="bg-[#F5F5F5] border-[#144272]/20 rounded-lg" />
-                            <textarea required rows={3} name="message" value={formData.message} onChange={handleChange} placeholder="Your message or academic background *" className="w-full px-3 py-2 rounded-lg border border-[#144272]/20 bg-[#F5F5F5] text-sm focus:outline-none focus:ring-2 focus:ring-[#3FC1C9]" />
-                            <Button type="submit" disabled={submitting} className="w-full bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] font-bold rounded-lg h-10 gap-2">
+                            <Input name="subject" value={formData.subject} onChange={handleChange} placeholder="Target Country or Subject" className="bg-[#F5F5F4] border-[#111827]/20 rounded-lg" />
+                            <textarea required rows={3} name="message" value={formData.message} onChange={handleChange} placeholder="Your message or academic background *" className="w-full px-3 py-2 rounded-lg border border-[#111827]/20 bg-[#F5F5F4] text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
+                            <Button type="submit" disabled={submitting} className="w-full bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] font-bold rounded-lg h-10 gap-2">
                                 <FaPaperPlane className="w-3.5 h-3.5" />
                                 {submitting ? 'Sending...' : 'Send Message'}
                             </Button>
@@ -359,31 +359,31 @@ const Contact = () => {
                 </GlassCard>
 
                 <div className="space-y-6">
-                    <GlassCard className="p-6 space-y-4 bg-white border border-[#144272]/20 rounded-lg">
-                        <h2 className="text-xl font-black text-[#144272]">Quick Answers</h2>
+                    <GlassCard className="p-6 space-y-4 bg-white border border-[#111827]/20 rounded-lg">
+                        <h2 className="text-xl font-black text-[#111827]">Quick Answers</h2>
                         <div className="space-y-3">
                             {faqs.map((faq, index) => (
-                                <div key={index} className="pb-3 border-b border-[#144272]/10 last:border-0 last:pb-0">
-                                    <h3 className="font-bold text-[#144272] text-sm">{faq.question}</h3>
+                                <div key={index} className="pb-3 border-b border-[#111827]/10 last:border-0 last:pb-0">
+                                    <h3 className="font-bold text-[#111827] text-sm">{faq.question}</h3>
                                     <p className="text-black/70 text-xs mt-0.5">{faq.answer}</p>
                                 </div>
                             ))}
                         </div>
                     </GlassCard>
 
-                    <GlassCard className="p-5 bg-white border border-[#144272]/20 rounded-lg flex items-center justify-between">
-                        <span className="font-bold text-sm text-[#144272]">Follow Us</span>
+                    <GlassCard className="p-5 bg-white border border-[#111827]/20 rounded-lg flex items-center justify-between">
+                        <span className="font-bold text-sm text-[#111827]">Follow Us</span>
                         <div className="flex gap-2">
-                            <a href="https://www.facebook.com/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F5] border border-[#144272]/20 text-[#144272] hover:bg-[#3FC1C9] flex items-center justify-center" aria-label="Facebook">
+                            <a href="https://www.facebook.com/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F4] border border-[#111827]/20 text-[#111827] hover:bg-[#10B981] flex items-center justify-center" aria-label="Facebook">
                                 <FaFacebookF className="h-4 w-4" />
                             </a>
-                            <a href="https://www.instagram.com/globalpathwayhub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F5] border border-[#144272]/20 text-[#144272] hover:bg-[#3FC1C9] flex items-center justify-center" aria-label="Instagram">
+                            <a href="https://www.instagram.com/globalpathwayhub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F4] border border-[#111827]/20 text-[#111827] hover:bg-[#10B981] flex items-center justify-center" aria-label="Instagram">
                                 <FaInstagram className="h-4 w-4" />
                             </a>
-                            <a href="https://x.com/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F5] border border-[#144272]/20 text-[#144272] hover:bg-[#3FC1C9] flex items-center justify-center" aria-label="X">
+                            <a href="https://x.com/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F4] border border-[#111827]/20 text-[#111827] hover:bg-[#10B981] flex items-center justify-center" aria-label="X">
                                 <FaXTwitter className="h-4 w-4" />
                             </a>
-                            <a href="https://www.linkedin.com/company/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F5] border border-[#144272]/20 text-[#144272] hover:bg-[#3FC1C9] flex items-center justify-center" aria-label="LinkedIn">
+                            <a href="https://www.linkedin.com/company/GlobalPathwayHub" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-lg bg-[#F5F5F4] border border-[#111827]/20 text-[#111827] hover:bg-[#10B981] flex items-center justify-center" aria-label="LinkedIn">
                                 <FaLinkedinIn className="h-4 w-4" />
                             </a>
                         </div>

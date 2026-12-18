@@ -65,6 +65,14 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    const user = await getCurrentUser(request);
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Unauthorized access. Administrator privileges required.' },
+        { status: user ? 403 : 401 }
+      );
+    }
+
     const { ids } = await request.json();
 
     if (!Array.isArray(ids) || ids.length === 0) {
@@ -74,8 +82,16 @@ export async function DELETE(request: Request) {
       );
     }
 
-    // Set to inactive or delete
-    const res = await query("UPDATE users SET status = 'inactive' WHERE id = ANY($1)", [ids]);
+    const safeIds = ids.filter((id) => id !== user.id);
+    if (safeIds.length === 0) {
+      return NextResponse.json(
+        { success: false, message: 'Cannot deactivate your own administrator account.' },
+        { status: 400 }
+      );
+    }
+
+    // Set to inactive
+    const res = await query("UPDATE users SET status = 'inactive' WHERE id = ANY($1)", [safeIds]);
 
     return NextResponse.json({
       success: true,

@@ -56,7 +56,7 @@ export default function AgentsManagementPage() {
         branch: 'Dhaka Banani Branch',
         role: 'agent',
         commissionRate: 15.0,
-        password: 'Agent@GPH2026!',
+        password: '',
     });
 
     const [editingAgent, setEditingAgent] = useState<any>(null);
@@ -65,8 +65,10 @@ export default function AgentsManagementPage() {
     const loadAgents = async () => {
         try {
             setLoading(true);
-            const res = await fetch('/api/agents').then((r) => r.json());
-            if (res.success) setAgents(res.agents);
+            const r = await fetch('/api/agents');
+            const res = await r.json().catch(() => ({}));
+            if (r.ok && res.success) setAgents(res.agents || []);
+            else toast.error(res.message || 'Failed to load counselor directory');
         } catch (err) {
             console.error(err);
             toast.error('Failed to load counselor directory');
@@ -206,7 +208,7 @@ export default function AgentsManagementPage() {
                     branch: 'Dhaka Banani Branch',
                     role: 'agent',
                     commissionRate: 15.0,
-                    password: 'Agent@GPH2026!',
+                    password: '',
                 });
                 loadAgents();
             } else {
@@ -332,9 +334,12 @@ export default function AgentsManagementPage() {
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label className="text-xs text-slate-700">Initial Password</Label>
+                                    <Label className="text-xs text-slate-700">Initial Password (min 8 chars) *</Label>
                                     <Input
                                         type="password"
+                                        required
+                                        minLength={8}
+                                        placeholder="Enter secure password"
                                         value={form.password}
                                         onChange={(e) => setForm({ ...form, password: e.target.value })}
                                         className="bg-white border-slate-300 text-slate-800 text-xs focus:border-primary"
@@ -601,7 +606,7 @@ export default function AgentsManagementPage() {
                             setPageSize(s);
                             setCurrentPage(1);
                         }}
-                        className="bg-white/80 rounded-xl border border-slate-200 shadow-xs px-3"
+                        className="bg-white/80 rounded-xl border border-slate-200 shadow-sm px-3"
                     />
                 )}
             </div>

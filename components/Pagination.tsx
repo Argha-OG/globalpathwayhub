@@ -57,19 +57,19 @@ export default function Pagination({
             <div className="flex items-center gap-3">
                 {totalItems > 0 && (
                     <span>
-                        Showing <strong className="font-bold text-[#144272]">{startItem}</strong> to{' '}
-                        <strong className="font-bold text-[#144272]">{endItem}</strong> of{' '}
-                        <strong className="font-bold text-[#144272]">{totalItems}</strong> entries
+                        Showing <strong className="font-bold text-[#111827]">{startItem}</strong> to{' '}
+                        <strong className="font-bold text-[#111827]">{endItem}</strong> of{' '}
+                        <strong className="font-bold text-[#111827]">{totalItems}</strong> entries
                     </span>
                 )}
 
                 {onPageSizeChange && (
-                    <div className="flex items-center gap-1.5 ml-2 pl-3 border-l border-[#144272]/15">
+                    <div className="flex items-center gap-1.5 ml-2 pl-3 border-l border-[#111827]/15">
                         <span className="text-black/60">Rows:</span>
                         <select
                             value={pageSize}
                             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                            className="bg-white border border-[#144272]/20 rounded-lg px-2 py-1 text-xs text-black focus:outline-none focus:ring-1 focus:ring-[#3FC1C9] cursor-pointer"
+                            className="bg-white border border-[#111827]/20 rounded-lg px-2 py-1 text-xs text-black focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
                         >
                             {pageSizeOptions.map((opt) => (
                                 <option key={opt} value={opt}>
@@ -91,7 +91,7 @@ export default function Pagination({
                         size="sm"
                         onClick={() => onPageChange(1)}
                         disabled={currentPage <= 1}
-                        className="h-8 w-8 p-0 border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5] rounded-lg disabled:opacity-40"
+                        className="h-8 w-8 p-0 border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4] rounded-lg disabled:opacity-40"
                         title="First Page"
                     >
                         <FaAnglesLeft className="h-3 w-3" />
@@ -104,7 +104,7 @@ export default function Pagination({
                         size="sm"
                         onClick={() => onPageChange(currentPage - 1)}
                         disabled={currentPage <= 1}
-                        className="h-8 w-8 p-0 border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5] rounded-lg disabled:opacity-40"
+                        className="h-8 w-8 p-0 border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4] rounded-lg disabled:opacity-40"
                         title="Previous Page"
                     >
                         <FaChevronLeft className="h-3 w-3" />
@@ -122,8 +122,8 @@ export default function Pagination({
                                 onClick={() => onPageChange(p)}
                                 className={`h-8 w-8 p-0 text-xs font-bold rounded-lg ${
                                     isActive
-                                        ? 'bg-[#144272] text-[#FFD749] hover:bg-[#144272]/90 border-[#144272] shadow-sm'
-                                        : 'border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5]'
+                                        ? 'bg-[#111827] text-[#FBBF24] hover:bg-[#111827]/90 border-[#111827] shadow-sm'
+                                        : 'border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4]'
                                 }`}
                             >
                                 {p}
@@ -138,7 +138,7 @@ export default function Pagination({
                         size="sm"
                         onClick={() => onPageChange(currentPage + 1)}
                         disabled={currentPage >= totalPages}
-                        className="h-8 w-8 p-0 border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5] rounded-lg disabled:opacity-40"
+                        className="h-8 w-8 p-0 border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4] rounded-lg disabled:opacity-40"
                         title="Next Page"
                     >
                         <FaChevronRight className="h-3 w-3" />
@@ -151,7 +151,7 @@ export default function Pagination({
                         size="sm"
                         onClick={() => onPageChange(totalPages)}
                         disabled={currentPage >= totalPages}
-                        className="h-8 w-8 p-0 border-[#144272]/20 text-[#144272] hover:bg-[#F5F5F5] rounded-lg disabled:opacity-40"
+                        className="h-8 w-8 p-0 border-[#111827]/20 text-[#111827] hover:bg-[#F5F5F4] rounded-lg disabled:opacity-40"
                         title="Last Page"
                     >
                         <FaAnglesRight className="h-3 w-3" />

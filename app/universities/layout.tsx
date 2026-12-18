@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/universities`,
   },
   openGraph: {
-    title: 'Global Universities Directory | GlobalPathwayHub',
+    title: 'Global Universities Directory | Global Pathway Hub',
     description:
       'Search worldwide universities with real-time institutional lookup, location mapping, and direct application guidance.',
     url: `${SITE_URL}/universities`,

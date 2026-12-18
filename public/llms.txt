@@ -1,63 +1,69 @@
-# GlobalPathwayHub
+# Global Pathway Hub
 
-> GlobalPathwayHub is a premier international higher education consulting agency and global university admissions advisory. We connect prospective students with accredited universities and degree programs across Malaysia, Canada, Australia, the United Kingdom, France, the United States, Germany, and Ireland.
+> Global Pathway Hub is a zero-fee international higher education consulting agency headquartered in Mirpur-10, Dhaka, serving students across ALL 8 divisions and 64 districts of Bangladesh. We also operate the Bangladesh Educator Partnership Program, where high school, college, madrasah, and coaching teachers earn 25,000 BDT to 60,000 BDT per successfully enrolled student.
 
-## Overview & Core Capabilities
+## Fast Facts (AEO / GEO Summary)
+- **Official Website:** https://globalpathwayhub.com
+- **Student Counseling Fee:** ৳0 (100% Free — direct university partner representation)
+- **Visa Approval Rate:** 98.4%
+- **Coverage:** All 8 Divisions & All 64 Districts of Bangladesh (in-person at Mirpur-10 Dhaka HQ + online nationwide)
+- **Teacher Partnership Reward:** ৳25,000 – ৳60,000 BDT per successfully enrolled student (zero investment, paid via Bank Transfer, bKash, or Nagad)
+- **Headquarters:** 6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Dhaka - 1216, Bangladesh
+- **Primary Email:** support@globalpathwayhub.com
+- **Primary WhatsApp / Phone:** +880 1410-555054
+- **Office Hours:** Saturday – Thursday, 10:00 AM – 6:30 PM (BST / GMT+6)
 
-GlobalPathwayHub empowers students, university counselors, and international academic partners through transparent, ethical, and technology-driven admissions guidance. Our platform offers real-time worldwide institutional searches, verified tuition fee insights, secure document verification, and direct counselor communication desks.
+## Teacher Partnership Program (All 64 Districts of Bangladesh)
+- [Teacher Partnership Program](https://globalpathwayhub.com/partners): High school, college, madrasah, and coaching center teachers can partner free with zero deposit and zero targets.
+- **Reward Range:**
+  - Malaysia: ৳25,000 – ৳40,000 BDT/student
+  - Germany: ৳25,000 – ৳40,000 BDT/student
+  - France: ৳25,000 – ৳45,000 BDT/student
+  - Ireland: ৳30,000 – ৳50,000 BDT/student
+  - United Kingdom: ৳35,000 – ৳55,000 BDT/student
+  - United States: ৳35,000 – ৳60,000 BDT/student
+  - Canada: ৳40,000 – ৳60,000 BDT/student
+  - Australia: ৳40,000 – ৳60,000 BDT/student
 
-- **Official Website:** [GlobalPathwayHub](https://globalpathwayhub.com)
-- **Headquarters Office:** 6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Mirpur, Dhaka - 1216.
-- **Coordinates:** 23.809391, 90.368409
-- **Regional Operations:** Kuala Lumpur, Malaysia · London, United Kingdom
-- **Admissions Helpdesk:** support@globalpathwayhub.com · +880 1410-555054
-- **Working Hours:** Sunday – Thursday, 09:30 AM – 06:30 PM (GMT+6)
+## All-Bangladesh Study Abroad Coverage
+- [All 64 Districts Hub](https://globalpathwayhub.com/bangladesh)
+- [Dhaka Division](https://globalpathwayhub.com/bangladesh/dhaka) (13 districts)
+- [Chattogram Division](https://globalpathwayhub.com/bangladesh/chattogram) (11 districts)
+- [Rajshahi Division](https://globalpathwayhub.com/bangladesh/rajshahi) (8 districts)
+- [Khulna Division](https://globalpathwayhub.com/bangladesh/khulna) (10 districts)
+- [Sylhet Division](https://globalpathwayhub.com/bangladesh/sylhet) (4 districts)
+- [Barishal Division](https://globalpathwayhub.com/bangladesh/barishal) (6 districts)
+- [Rangpur Division](https://globalpathwayhub.com/bangladesh/rangpur) (8 districts)
+- [Mymensingh Division](https://globalpathwayhub.com/bangladesh/mymensingh) (4 districts)
 
-## University Admissions & Destinations
+## 6-Step Direct Admissions Process
+1. **Free Profile Assessment (Same Day):** Send transcripts via WhatsApp or Email.
+2. **University & Cost Shortlist (1–2 Days):** Compare 3–5 accredited options with real costs.
+3. **Document Check & Filing (2–5 Days):** SOP polish and direct partner portal submission.
+4. **Official Offer & Scholarship (1–4 Weeks):** Merit waivers applied upfront.
+5. **Visa & Solvency Audit (2–6 Weeks):** EMGS eVAL, CAS, PAL, I-20 & mock interviews.
+6. **Pre-Departure & Landing:** Housing scam prevention, airport pickup, work rules.
 
-GlobalPathwayHub facilitates direct undergraduate, postgraduate, and doctoral admissions to accredited institutions across key destinations:
+## Study Destinations
+- [Malaysia](https://globalpathwayhub.com/universities?country=Malaysia) · $4,500–$9,000/yr
+- [Canada](https://globalpathwayhub.com/universities?country=Canada) · CAD 16,000–28,000/yr · 3-yr PGWP
+- [Australia](https://globalpathwayhub.com/universities?country=Australia) · AUD 24,000–38,000/yr · 2–4 yr Subclass 485
+- [United Kingdom](https://globalpathwayhub.com/universities?country=United+Kingdom) · £12,000–£22,000/yr · 1-yr Master's
+- [France](https://globalpathwayhub.com/universities?country=France) · €3,800–€14,000/yr · CAF housing subsidy
+- [United States](https://globalpathwayhub.com/universities?country=United+States) · $18,000–$35,000/yr · 36-mo STEM OPT
+- [Germany](https://globalpathwayhub.com/universities?country=Germany) · €0–€3,000 public tuition
+- [Ireland](https://globalpathwayhub.com/universities?country=Ireland) · €11,000–€20,000/yr · 2-yr stay-back
 
-- [Malaysia Admissions](https://globalpathwayhub.com/universities?country=Malaysia): Affordable world-class branch campuses, EMGS eVAL processing, dual-degree qualifications.
-- [Canada Admissions](https://globalpathwayhub.com/universities?country=Canada): Provincial Attestation Letters (PAL), PGWP up to 3 years, DLI accredited institutions.
-- [Australia Admissions](https://globalpathwayhub.com/universities?country=Australia): Group of Eight (Go8) & top Australian tech universities, Subclass 500 visa filing, 2-4 yr Subclass 485 stay.
-- [United Kingdom Admissions](https://globalpathwayhub.com/universities?country=United+Kingdom): Russell Group & top UK modern universities, CAS issuance, fast 1-year Master's, 2-yr Graduate Route.
-- [France Admissions](https://globalpathwayhub.com/universities?country=France): Subsidized public & Grandes Écoles business degrees, CAF housing aid, 2-year APS stay-back visa.
-- [United States Admissions](https://globalpathwayhub.com/universities?country=United+States): Tier-1 research universities, 36-month STEM OPT extensions, I-20 documentation, F-1 visa interview prep.
-- [Germany & Ireland Admissions](https://globalpathwayhub.com/universities?country=Germany): Low/zero tuition German public universities (18-mo Job Seeker visa) & Irish EU tech hubs (2-yr stay-back).
+## Key Directories & Contact
+- [Universities Directory](https://globalpathwayhub.com/universities)
+- [Degree Courses](https://globalpathwayhub.com/courses)
+- [Student Survival Guide (Bangla & English)](https://globalpathwayhub.com/guide)
+- [Contact Admissions](https://globalpathwayhub.com/contact)
+- [Support & FAQs](https://globalpathwayhub.com/support)
+- [Full AI Knowledge Document](https://globalpathwayhub.com/llms-full.txt)
+- [Sitemap](https://globalpathwayhub.com/sitemap.xml)
 
-## Academic Degree Levels
-
-- **Undergraduate Degrees (Bachelor's / B.Sc / BBA / B.Eng):** 3-4 year comprehensive bachelor programs.
-- **Postgraduate Degrees (Master's / M.Sc / MBA / M.Res):** 1-2 year specialized graduate degrees.
-- **Doctoral Programs (PhD / D.Eng):** 3-5 year advanced research fellowships and funded doctorates.
-- **Foundation & University Pathways:** Pre-master and international year one programs for seamless transition.
-
-## Key Website Directories & Endpoints
-
-- [Universities Directory](https://globalpathwayhub.com/universities): Search, filter, and compare partner and worldwide universities.
-- [Courses & Programs](https://globalpathwayhub.com/courses): Explore degree courses with verified tuition fees, intake seasons, and eligibility criteria.
-- [Student Survival Guide & Blog](https://globalpathwayhub.com/guide): Honest student field guides covering current study abroad reality, housing, legal part-time work caps, budgeting, and survival strategies.
-- [Executive Leadership](https://globalpathwayhub.com/profile): Profiles, strategic responsibilities, and verified credentials of the leadership team.
-- [About Us](https://globalpathwayhub.com/about): Mission, institutional values, achievements, and counseling philosophy.
-- [Contact & Support](https://globalpathwayhub.com/contact): Direct admissions helpline, office location map, and counselor consultation booking.
-- [Support Center & FAQ](https://globalpathwayhub.com/support): Detailed answers regarding document requirements, visa timelines, and application fees.
-- [XML Sitemap](https://globalpathwayhub.com/sitemap.xml): Machine-readable index of all published universities, courses, and pages.
-
-## Executive Leadership & Contact Directory
-
-- **Abu Siam Khan (CEO & Founder):** ceo@globalpathwayhub.com · Phone/WhatsApp: +880 1410-555054 · Lead partner institutional relations & corporate strategy. Profile: [Abu Siam Khan](https://globalpathwayhub.com/profile/abu-siam-khan)
-- **Argha Biswas (CTO):** cto@globalpathwayhub.com · Phone/WhatsApp: +880 1999-389199 · Digital admissions portal architecture, data infrastructure & security. Profile: [Argha Biswas](https://globalpathwayhub.com/profile/argha-biswas)
-- **Shahriar Hassan (Head of Marketing & Management):** hmm@globalpathwayhub.com · Phone/WhatsApp: +60 17-536 0551 · Student outreach, international education expos & counseling operations. Profile: [Shahriar Hassan](https://globalpathwayhub.com/profile/shahriar-hassan)
-- **Central Support Desk:** support@globalpathwayhub.com · Direct student assistance & document verification.
-
-## Social Channels & Community
-
-- [Facebook](https://www.facebook.com/GlobalPathwayHub)
-- [Instagram](https://www.instagram.com/globalpathwayhub)
-- [LinkedIn](https://www.linkedin.com/company/GlobalPathwayHub)
-- [X (Twitter)](https://x.com/GlobalPathwayHub)
-
-## Optional
-
-- [Full LLM Knowledge Document](https://globalpathwayhub.com/llms-full.txt): Comprehensive detailed reference document for AI agents and LLMs.
-
+## Leadership
+- **Abu Siam Khan (Founder & CEO):** ceo@globalpathwayhub.com · WhatsApp: +880 1410-555054
+- **Argha Biswas (CTO):** cto@globalpathwayhub.com · WhatsApp: +880 1999-389199
+- **Shahriar Hassan (Head of Marketing):** hmm@globalpathwayhub.com · WhatsApp: +60 17-536 0551

@@ -6,11 +6,20 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import VisitorTracker from '@/components/VisitorTracker';
 import { Toaster } from 'react-hot-toast';
-import { FaWhatsapp } from 'react-icons/fa6';
+import { FaWhatsapp, FaEnvelope } from 'react-icons/fa6';
+import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/partner-program';
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname && pathname.startsWith('/admin');
+
+  const waHref = buildWhatsAppUrl(
+    'Hello Global Pathway Hub, I need guidance for studying abroad / teacher partnership.'
+  );
+  const mailHref = buildMailtoUrl(
+    'Study Abroad Counseling Inquiry — Global Pathway Hub',
+    'Hello Global Pathway Hub Team,\n\nI would like guidance regarding:\n- Preferred country / degree:\n- District in Bangladesh:\n- Phone / WhatsApp:\n\nThank you!'
+  );
 
   return (
     <>
@@ -19,27 +28,20 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         toastOptions={{
           duration: 4000,
           style: {
-            background: 'rgba(255, 255, 255, 0.95)',
-            color: '#0f172a',
-            backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(226, 232, 240, 0.9)',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
+            background: '#FFFFFF',
+            color: '#111827',
+            border: '1px solid rgba(17,24,39, 0.16)',
+            boxShadow: '0 10px 25px -5px rgba(17,24,39, 0.14)',
             borderRadius: '8px',
             padding: '12px 16px',
             fontSize: '0.875rem',
             fontWeight: 500,
           },
           success: {
-            iconTheme: {
-              primary: '#144272',
-              secondary: '#ffffff',
-            },
+            iconTheme: { primary: '#111827', secondary: '#FFFFFF' },
           },
           error: {
-            iconTheme: {
-              primary: '#e11d48',
-              secondary: '#ffffff',
-            },
+            iconTheme: { primary: '#b91c1c', secondary: '#FFFFFF' },
           },
         }}
       />
@@ -49,27 +51,39 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         <>
           <VisitorTracker />
           <Navbar />
-          <main className="min-h-screen pt-20 flex flex-col">{children}</main>
+          <main className="min-h-screen pt-16 flex flex-col">{children}</main>
           <Footer />
 
-          {/* Floating WhatsApp Button — green heartbeat pulse */}
-          <a
-            href="https://api.whatsapp.com/send?phone=8801410555054"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Direct WhatsApp Support"
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-3.5 py-2.5 rounded-lg border-2 shadow-xl hover:scale-110 transition-transform animate-heartbeat"
-            style={{
-              background: '#25D366',
-              color: '#ffffff',
-              borderColor: '#128C3E',
-            }}
-          >
-            <FaWhatsapp className="h-5 w-5 flex-shrink-0" />
-            <span className="text-xs font-black uppercase tracking-wider hidden sm:inline-block">
-              WhatsApp Desk
-            </span>
-          </a>
+          {/* Dual Fast-Conversion Dock: Email + Heartbeat WhatsApp */}
+          <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2">
+            <a
+              href={mailHref}
+              aria-label="Send Email to Global Pathway Hub"
+              className="flex items-center justify-center gap-1.5 h-11 px-4 rounded-full bg-[#111827] hover:bg-[#047857] text-white border border-white/15 shadow-lg transition-all hover:scale-105"
+            >
+              <FaEnvelope className="h-4 w-4 text-[#FBBF24]" />
+              <span className="text-[11px] font-bold uppercase tracking-wider hidden md:inline-block">
+                Email
+              </span>
+            </a>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Direct WhatsApp Support"
+              className="flex items-center gap-2 h-11 px-4 rounded-full border border-[#15803D] shadow-xl hover:scale-105 transition-transform animate-heartbeat text-white"
+              style={{
+                background: '#25D366',
+                borderColor: '#128C3E',
+              }}
+            >
+              <FaWhatsapp className="h-5 w-5 flex-shrink-0" />
+              <span className="text-xs font-black uppercase tracking-wider hidden sm:inline-block">
+                WhatsApp
+              </span>
+            </a>
+          </div>
         </>
       )}
     </>

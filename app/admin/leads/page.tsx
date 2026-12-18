@@ -91,13 +91,18 @@ export default function LeadsManagementPage() {
             if (statusFilter && statusFilter !== 'all') params.append('status', statusFilter);
             if (sourceFilter && sourceFilter !== 'all') params.append('source', sourceFilter);
 
+            const [leadsR, agentsR] = await Promise.all([
+                fetch(`/api/leads?${params.toString()}`),
+                fetch('/api/agents'),
+            ]);
             const [leadsRes, agentsRes] = await Promise.all([
-                fetch(`/api/leads?${params.toString()}`).then((r) => r.json()),
-                fetch('/api/agents').then((r) => r.json()),
+                leadsR.json().catch(() => ({})),
+                agentsR.json().catch(() => ({})),
             ]);
 
-            if (leadsRes.success) setLeads(leadsRes.leads);
-            if (agentsRes.success) setAgents(agentsRes.agents);
+            if (leadsR.ok && leadsRes.success) setLeads(leadsRes.leads || []);
+            if (agentsR.ok && agentsRes.success) setAgents(agentsRes.agents || []);
+            if (!leadsR.ok) toast.error(leadsRes.message || 'Failed to load lead pipeline');
         } catch (err) {
             console.error(err);
             toast.error('Failed to load lead pipeline');
@@ -273,11 +278,16 @@ export default function LeadsManagementPage() {
     const handleUpdateStatus = async (leadId, newStatus) => {
         const toastId = toast.loading('Updating stage...');
         try {
-            await fetch(`/api/leads/${leadId}`, {
+            const resp = await fetch(`/api/leads/${leadId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: newStatus }),
             });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok || data.success === false) {
+                toast.error(data.message || 'Failed to update stage', { id: toastId });
+                return;
+            }
             toast.success('Lead stage updated', { id: toastId });
             loadData();
         } catch (err) {

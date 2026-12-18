@@ -8,8 +8,8 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   try {
     const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json({ success: false, message: 'Unauthorized access' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Administrator privileges required' }, { status: user ? 403 : 401 });
     }
 
     // Run aggregated metric queries in parallel

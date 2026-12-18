@@ -1,215 +1,206 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-    FaFacebookF,
-    FaInstagram,
-    FaLinkedinIn,
-    FaXTwitter,
-    FaArrowRight,
-    FaLocationDot,
-    FaWhatsapp,
-    FaPhone,
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaArrowRight,
+  FaLocationDot,
+  FaWhatsapp,
+  FaEnvelope,
+  FaPhone,
 } from 'react-icons/fa6';
 import CountryFlag from '@/components/CountryFlag';
 import { DESTINATIONS } from '@/lib/destinations';
+import { BANGLADESH_DIVISIONS } from '@/lib/bangladesh';
+import { CONTACT_CHANNELS } from '@/lib/partner-program';
 
 const Footer = () => {
-    return (
-        <footer className="bg-[#144272] text-[#F5F5F5] border-t border-[#3FC1C9]/20 pt-16 pb-10 mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                            <img
-                                src="/logo-mark.png"
-                                alt="GlobalPathwayHub Logo"
-                                width={48}
-                                height={48}
-                                decoding="async"
-                                className="h-12 w-12 object-contain"
-                            />
-                            <span className="font-extrabold text-lg text-white tracking-tight">
-                                Global{' '}<span className="text-[#3FC1C9]">Pathway</span>{' '}Hub
-                            </span>
-                        </div>
-                        <p className="text-[#F5F5F5]/80 text-xs leading-relaxed max-w-sm">
-                            Direct university admissions and student visa advisory.
-                        </p>
-                        <div className="pt-2 text-xs text-[#F5F5F5] space-y-1.5 border-t border-[#3FC1C9]/20">
-                            <div className="flex items-start gap-2">
-                                <FaLocationDot className="h-3.5 w-3.5 text-[#FFD749] flex-shrink-0 mt-0.5" />
-                                <span className="text-[11px] leading-relaxed text-[#F5F5F5]/90">
-                                    6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Mirpur, Dhaka - 1216
-                                </span>
-                            </div>
-                        </div>
-
-                        {/* Active Destination Flags */}
-                        <div className="pt-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD749] block mb-2">
-                                Active Destinations
-                            </span>
-                            <div className="flex flex-wrap gap-1.5">
-                                {DESTINATIONS.map((dest) => (
-                                    <Link
-                                        key={dest.name}
-                                        href={`/universities?country=${encodeURIComponent(dest.name)}`}
-                                        title={`Study in ${dest.name}`}
-                                        className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-white/10 border border-[#3FC1C9]/30 hover:border-[#FFD749] transition-colors text-[10px] font-bold text-white"
-                                    >
-                                        <CountryFlag country={dest.name} size="xs" />
-                                        <span>{dest.code}</span>
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FFD749] mb-4">Quick Links</h3>
-                        <ul className="space-y-2.5 text-xs font-medium">
-                            <li>
-                                <Link href="/universities" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors flex items-center gap-1.5 group">
-                                    <FaArrowRight className="h-2.5 w-2.5 text-[#3FC1C9] group-hover:translate-x-0.5 transition-transform" />
-                                    Universities Directory
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/courses" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors flex items-center gap-1.5 group">
-                                    <FaArrowRight className="h-2.5 w-2.5 text-[#3FC1C9] group-hover:translate-x-0.5 transition-transform" />
-                                    Accredited Programs
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/guide" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors flex items-center gap-1.5 group">
-                                    <FaArrowRight className="h-2.5 w-2.5 text-[#3FC1C9] group-hover:translate-x-0.5 transition-transform" />
-                                    Student Survival Guide
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/about" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors flex items-center gap-1.5 group">
-                                    <FaArrowRight className="h-2.5 w-2.5 text-[#3FC1C9] group-hover:translate-x-0.5 transition-transform" />
-                                    About Our Advisory
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/contact" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors flex items-center gap-1.5 group">
-                                    <FaArrowRight className="h-2.5 w-2.5 text-[#3FC1C9] group-hover:translate-x-0.5 transition-transform" />
-                                    Contact Admissions
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FFD749] mb-4">Admissions & Support</h3>
-                        <ul className="space-y-2.5 text-xs font-medium">
-                            <li><Link href="/support?tab=faq" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors">Admissions FAQ</Link></li>
-                            <li><Link href="/support?tab=privacy" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors">Privacy Governance</Link></li>
-                            <li><Link href="/support?tab=terms" className="text-[#F5F5F5]/80 hover:text-[#3FC1C9] transition-colors">Terms of Representation</Link></li>
-                            <li>
-                                <a href="mailto:support@globalpathwayhub.com" className="text-[#3FC1C9] font-bold hover:underline">
-                                    support@globalpathwayhub.com
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FFD749] mb-4">Connect With Advisory</h3>
-                        <div className="flex gap-2">
-                            <a
-                                href="https://www.facebook.com/GlobalPathwayHub"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-lg bg-white/10 border border-[#3FC1C9]/30 text-[#F5F5F5] hover:bg-[#3FC1C9] hover:text-[#144272] transition-all flex items-center justify-center shadow-2xs"
-                                aria-label="Facebook"
-                            >
-                                <FaFacebookF className="h-3.5 w-3.5" />
-                            </a>
-                            <a
-                                href="https://www.instagram.com/globalpathwayhub"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-lg bg-white/10 border border-[#3FC1C9]/30 text-[#F5F5F5] hover:bg-[#3FC1C9] hover:text-[#144272] transition-all flex items-center justify-center shadow-2xs"
-                                aria-label="Instagram"
-                            >
-                                <FaInstagram className="h-3.5 w-3.5" />
-                            </a>
-                            <a
-                                href="https://x.com/GlobalPathwayHub"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-lg bg-white/10 border border-[#3FC1C9]/30 text-[#F5F5F5] hover:bg-[#3FC1C9] hover:text-[#144272] transition-all flex items-center justify-center shadow-2xs"
-                                aria-label="X (formerly Twitter)"
-                            >
-                                <FaXTwitter className="h-3.5 w-3.5" />
-                            </a>
-                            <a
-                                href="https://www.linkedin.com/company/GlobalPathwayHub"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="w-9 h-9 rounded-lg bg-white/10 border border-[#3FC1C9]/30 text-[#F5F5F5] hover:bg-[#3FC1C9] hover:text-[#144272] transition-all flex items-center justify-center shadow-2xs"
-                                aria-label="LinkedIn"
-                            >
-                                <FaLinkedinIn className="h-3.5 w-3.5" />
-                            </a>
-                        </div>
-
-                        <div className="mt-4 pt-3 border-t border-[#3FC1C9]/20 space-y-1.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD749] block">
-                                Direct WhatsApp Lines
-                            </span>
-                            <a
-                                href="https://api.whatsapp.com/send?phone=8801410555054"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[#3FC1C9] hover:text-[#FFD749] transition-colors flex items-center gap-1.5 font-medium text-[11px]"
-                            >
-                                <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9] flex-shrink-0" />
-                                <span>Abu Siam Khan (Founder &amp; CEO): +880 1410-555054</span>
-                            </a>
-                            <a
-                                href="https://api.whatsapp.com/send?phone=8801999389199"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[#3FC1C9] hover:text-[#FFD749] transition-colors flex items-center gap-1.5 font-medium text-[11px]"
-                            >
-                                <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9] flex-shrink-0" />
-                                <span>Argha Biswas (CTO): +880 1999-389199</span>
-                            </a>
-                            <a
-                                href="https://api.whatsapp.com/send?phone=60175360551"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[#3FC1C9] hover:text-[#FFD749] transition-colors flex items-center gap-1.5 font-medium text-[11px]"
-                            >
-                                <FaWhatsapp className="h-3.5 w-3.5 text-[#3FC1C9] flex-shrink-0" />
-                                <span>Shahriar Hassan (Head of Marketing): +60 17-536 0551</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="border-t border-[#3FC1C9]/20 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#F5F5F5]/70 gap-4">
-                    <p>&copy; {new Date().getFullYear()} Global Pathway Hub Education Advisory Ltd. All rights reserved.</p>
-                    <div className="flex items-center gap-4 text-[11px] text-[#F5F5F5]/80">
-                        <Link href="/about" className="hover:text-[#3FC1C9] transition-colors">
-                            About Us
-                        </Link>
-                        <span className="text-[#3FC1C9]/40">|</span>
-                        <Link href="/contact" className="hover:text-[#3FC1C9] transition-colors">
-                            Contact
-                        </Link>
-                        <span className="text-[#3FC1C9]/40">|</span>
-                        <Link href="/support" className="hover:text-[#3FC1C9] transition-colors">
-                            Support
-                        </Link>
-                    </div>
-                </div>
+  return (
+    <footer className="bg-[#111827] text-[#F5F5F4] border-t border-white/10 pt-14 pb-10 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+          {/* Column 1: Brand & Address */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo-mark.png"
+                alt="Global Pathway Hub Logo"
+                width={44}
+                height={44}
+                decoding="async"
+                className="h-11 w-11 object-contain"
+              />
+              <span className="font-extrabold text-lg text-white tracking-tight">
+                Global <span className="text-[#10B981]">Pathway</span> Hub
+              </span>
             </div>
-        </footer>
-    );
+            <p className="text-white/80 text-xs leading-relaxed max-w-sm">
+              Zero-fee direct university admissions, visa solvency advisory, and nationwide educator partnerships across all 64 districts of Bangladesh.
+            </p>
+            <div className="pt-2 text-xs space-y-2 border-t border-[#10B981]/20">
+              <div className="flex items-start gap-2">
+                <FaLocationDot className="h-3.5 w-3.5 text-[#FBBF24] flex-shrink-0 mt-0.5" />
+                <span className="text-[11px] leading-relaxed text-white/90">
+                  {CONTACT_CHANNELS.address}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <FaEnvelope className="h-3.5 w-3.5 text-[#10B981] flex-shrink-0" />
+                <a
+                  href={`mailto:${CONTACT_CHANNELS.email}`}
+                  className="text-xs font-bold text-[#FBBF24] hover:underline"
+                >
+                  {CONTACT_CHANNELS.email}
+                </a>
+              </div>
+            </div>
+
+            {/* Active Destination Flags */}
+            <div className="pt-1 flex flex-wrap gap-1.5">
+              {DESTINATIONS.map((dest) => (
+                <Link
+                  key={dest.name}
+                  href={`/universities?country=${encodeURIComponent(dest.name)}`}
+                  title={`Study in ${dest.name} from Bangladesh`}
+                  className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-white/10 border border-[#10B981]/25 hover:border-[#FBBF24] transition-colors text-[10px] font-bold text-white"
+                >
+                  <CountryFlag country={dest.name} size="xs" />
+                  <span>{dest.code}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div>
+            <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FBBF24] mb-4">
+              Platform
+            </h3>
+            <ul className="space-y-2.5 text-xs font-medium">
+              {[
+                { label: 'Universities Directory', href: '/universities' },
+                { label: 'Degree Courses', href: '/courses' },
+                { label: 'Student Survival Guide', href: '/guide' },
+                { label: 'Teacher Partners (৳25K–60K)', href: '/partners' },
+                { label: 'All-Bangladesh Reach', href: '/bangladesh' },
+                { label: 'About & Leadership', href: '/about' },
+                { label: 'Contact Admissions', href: '/contact' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-white/80 hover:text-[#10B981] transition-colors flex items-center gap-1.5 group"
+                  >
+                    <FaArrowRight className="h-2.5 w-2.5 text-[#10B981] group-hover:translate-x-0.5 transition-transform" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: All 8 Divisions of Bangladesh */}
+          <div>
+            <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FBBF24] mb-4">
+              Bangladesh Divisions
+            </h3>
+            <ul className="space-y-2 text-xs font-medium">
+              {BANGLADESH_DIVISIONS.map((div) => (
+                <li key={div.slug}>
+                  <Link
+                    href={`/bangladesh/${div.slug}`}
+                    className="text-white/80 hover:text-[#10B981] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <span>{div.name} ({div.bnName})</span>
+                    <span className="text-[10px] text-white/50 tabular-nums">{div.districtCount}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Direct WhatsApp & Social */}
+          <div className="space-y-4">
+            <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#FBBF24]">
+              Fast Conversion
+            </h3>
+            <div className="space-y-2 text-[11px]">
+              <a
+                href={`https://api.whatsapp.com/send?phone=${CONTACT_CHANNELS.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-white hover:bg-[#25D366] hover:text-white transition-colors font-bold"
+              >
+                <FaWhatsapp className="h-4 w-4 text-[#25D366]" />
+                <span>+880 1410-555054 (CEO)</span>
+              </a>
+              <a
+                href={`https://api.whatsapp.com/send?phone=${CONTACT_CHANNELS.ctoWhatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-[#10B981]/25 text-white hover:border-[#10B981] transition-colors"
+              >
+                <FaPhone className="h-3.5 w-3.5 text-[#10B981]" />
+                <span>+880 1999-389199 (CTO)</span>
+              </a>
+              <a
+                href={`https://api.whatsapp.com/send?phone=${CONTACT_CHANNELS.myWhatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-[#10B981]/25 text-white hover:border-[#10B981] transition-colors"
+              >
+                <FaWhatsapp className="h-3.5 w-3.5 text-[#10B981]" />
+                <span>+60 17-536 0551 (MY)</span>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              {[
+                { href: 'https://www.facebook.com/GlobalPathwayHub', label: 'Facebook', icon: <FaFacebookF className="h-3.5 w-3.5" /> },
+                { href: 'https://www.instagram.com/globalpathwayhub', label: 'Instagram', icon: <FaInstagram className="h-3.5 w-3.5" /> },
+                { href: 'https://x.com/GlobalPathwayHub', label: 'X', icon: <FaXTwitter className="h-3.5 w-3.5" /> },
+                { href: 'https://www.linkedin.com/company/GlobalPathwayHub', label: 'LinkedIn', icon: <FaLinkedinIn className="h-3.5 w-3.5" /> },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Global Pathway Hub on ${s.label}`}
+                  className="w-8 h-8 rounded-lg bg-white/10 border border-[#10B981]/25 flex items-center justify-center text-white hover:bg-[#10B981] hover:text-[#111827] transition-colors"
+                >
+                  {s.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-[#10B981]/20 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/70 gap-4">
+          <p>&copy; {new Date().getFullYear()} Global Pathway Hub Education Advisory Ltd. All rights reserved.</p>
+          <div className="flex items-center gap-4 text-[11px] text-white/80">
+            <Link href="/partners" className="hover:text-[#FBBF24] transition-colors">
+              Teacher Partners
+            </Link>
+            <span className="text-[#10B981]/40">|</span>
+            <Link href="/support?tab=privacy" className="hover:text-[#10B981] transition-colors">
+              Privacy
+            </Link>
+            <span className="text-[#10B981]/40">|</span>
+            <Link href="/support?tab=terms" className="hover:text-[#10B981] transition-colors">
+              Terms
+            </Link>
+            <span className="text-[#10B981]/40">|</span>
+            <Link href="/sitemap.xml" className="hover:text-[#10B981] transition-colors">
+              Sitemap
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;

@@ -86,19 +86,19 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white border border-[#144272]/20 rounded-lg p-5 space-y-4 shadow-xs">
+      <div className="bg-white border border-[#111827]/20 rounded-lg p-5 space-y-4 shadow-sm">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
           <div className="relative flex-1">
-            <FaMagnifyingGlass className="h-4 w-4 text-[#144272]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <FaMagnifyingGlass className="h-4 w-4 text-[#111827]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search articles on housing, jobs, CAF, PGWP, budgets..."
-              className="pl-10 bg-[#F5F5F5] border-[#144272]/20 rounded-lg text-sm text-black"
+              className="pl-10 bg-[#F5F5F4] border-[#111827]/20 rounded-lg text-sm text-black"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#F5F5F5] p-1 rounded-lg border border-[#144272]/15">
+          <div className="flex items-center gap-1.5 bg-[#F5F5F4] p-1 rounded-lg border border-[#111827]/15">
             {[
               { id: 'all', label: 'All' },
               { id: 'bn', label: 'বাংলা' },
@@ -110,8 +110,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                 onClick={() => setSelectedLang(lang.id as 'all' | 'bn' | 'en')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   selectedLang === lang.id
-                    ? 'bg-[#144272] text-[#FFD749]'
-                    : 'text-[#144272] hover:bg-white'
+                    ? 'bg-[#111827] text-[#FBBF24]'
+                    : 'text-[#111827] hover:bg-white'
                 }`}
               >
                 {lang.label}
@@ -128,7 +128,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                 setSelectedCountry('all');
                 setSelectedLang('all');
               }}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F5F5F5] text-[#144272] border border-[#144272]/25 hover:border-[#3FC1C9] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#F5F5F4] text-[#111827] border border-[#111827]/25 hover:border-[#10B981] transition-colors"
             >
               <FaXmark className="h-3.5 w-3.5" />
               Reset Filters
@@ -146,8 +146,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
             onClick={() => setSelectedCategory('all')}
             className={`px-3 py-1 rounded-lg text-xs font-bold border transition-all ${
               selectedCategory === 'all'
-                ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
-                : 'bg-[#F5F5F5] text-[#144272] border-[#144272]/15 hover:border-[#3FC1C9]'
+                ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
+                : 'bg-[#F5F5F4] text-[#111827] border-[#111827]/15 hover:border-[#10B981]'
             }`}
           >
             All Guides
@@ -161,8 +161,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                 onClick={() => setSelectedCategory(active ? 'all' : cat)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold border transition-all ${
                   active
-                    ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
-                    : 'bg-[#F5F5F5] text-[#144272] border-[#144272]/15 hover:border-[#3FC1C9]'
+                    ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
+                    : 'bg-[#F5F5F4] text-[#111827] border-[#111827]/15 hover:border-[#10B981]'
                 }`}
               >
                 {cat}
@@ -172,7 +172,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
         </div>
 
         {/* Country Filters with Flags */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#144272]/10">
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#111827]/10">
           <span className="text-[11px] font-bold uppercase tracking-wider text-black/55 mr-1 pt-2">
             Region:
           </span>
@@ -182,8 +182,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
               onClick={() => setSelectedCountry('all')}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
                 selectedCountry === 'all'
-                  ? 'bg-[#3FC1C9] text-[#144272] border-[#144272]'
-                  : 'bg-white text-[#144272] border-[#144272]/15 hover:border-[#3FC1C9]'
+                  ? 'bg-[#10B981] text-[#111827] border-[#111827]'
+                  : 'bg-white text-[#111827] border-[#111827]/15 hover:border-[#10B981]'
               }`}
             >
               All Regions
@@ -197,8 +197,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                   onClick={() => setSelectedCountry(active ? 'all' : c)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
                     active
-                      ? 'bg-[#3FC1C9] text-[#144272] border-[#144272]'
-                      : 'bg-white text-[#144272] border-[#144272]/15 hover:border-[#3FC1C9]'
+                      ? 'bg-[#10B981] text-[#111827] border-[#111827]'
+                      : 'bg-white text-[#111827] border-[#111827]/15 hover:border-[#10B981]'
                   }`}
                 >
                   {c !== 'Global' && <CountryFlag country={c} size="xs" />}
@@ -212,8 +212,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
 
       {/* Results */}
       {filteredGuides.length === 0 ? (
-        <div className="bg-white border border-dashed border-[#144272]/25 rounded-lg p-12 text-center space-y-4">
-          <h3 className="text-lg font-black text-[#144272]">No matching articles found</h3>
+        <div className="bg-white border border-dashed border-[#111827]/25 rounded-lg p-12 text-center space-y-4">
+          <h3 className="text-lg font-black text-[#111827]">No matching articles found</h3>
           <p className="text-sm text-black/65 max-w-md mx-auto">
             Try clearing your search or selecting another country or survival topic.
           </p>
@@ -226,7 +226,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                 setSelectedCountry('all');
                 setSelectedLang('all');
               }}
-              className="bg-[#144272] text-[#FFD749] rounded-lg text-xs font-bold uppercase tracking-wider px-5 h-9"
+              className="bg-[#111827] text-[#FBBF24] rounded-lg text-xs font-bold uppercase tracking-wider px-5 h-9"
             >
               Show All Articles
             </Button>
@@ -238,21 +238,21 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
           {featuredGuide && (
             <Link href={`/guide/${encodeURIComponent(featuredGuide.slug)}`} className="block group">
               <div
-                className={`rounded-lg border border-[#144272]/20 hover:border-[#3FC1C9] overflow-hidden shadow-sm transition-all ${
+                className={`rounded-lg border border-[#111827]/20 hover:border-[#10B981] overflow-hidden shadow-sm transition-all ${
                   featuredGuide.coverImage
                     ? 'bg-white grid grid-cols-1 lg:grid-cols-12'
-                    : 'bg-[#144272] text-white p-7 sm:p-10'
+                    : 'bg-[#111827] text-white p-7 sm:p-10'
                 }`}
               >
                 {featuredGuide.coverImage && (
-                  <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[240px] bg-[#F5F5F5]">
+                  <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto min-h-[240px] bg-[#F5F5F4]">
                     <img
                       src={featuredGuide.coverImage}
                       alt={featuredGuide.title}
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#FFD749] text-[#144272] text-[10px] font-black uppercase tracking-wider border border-[#144272]/20">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#FBBF24] text-[#111827] text-[10px] font-black uppercase tracking-wider border border-[#111827]/20">
                       Featured Brief
                     </span>
                   </div>
@@ -266,28 +266,28 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
                       {!featuredGuide.coverImage && (
-                        <span className="px-2.5 py-0.5 rounded-lg bg-[#FFD749] text-[#144272] text-[10px] font-black uppercase tracking-wider">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-[#FBBF24] text-[#111827] text-[10px] font-black uppercase tracking-wider">
                           Featured Brief
                         </span>
                       )}
                       <span
                         className={`px-2.5 py-0.5 rounded-lg text-xs font-bold border ${
                           featuredGuide.coverImage
-                            ? 'bg-[#3FC1C9]/20 text-[#144272] border-[#3FC1C9]/40'
-                            : 'bg-[#3FC1C9] text-[#144272] border-[#3FC1C9]'
+                            ? 'bg-[#10B981]/20 text-[#111827] border-[#10B981]/40'
+                            : 'bg-[#10B981] text-[#111827] border-[#10B981]'
                         }`}
                       >
                         {featuredGuide.category}
                       </span>
                       {featuredGuide.country && featuredGuide.country !== 'Global' && (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5F5F5] text-[#144272] border border-[#144272]/20">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F5F5F4] text-[#111827] border border-[#111827]/20">
                           <CountryFlag country={featuredGuide.country} size="xs" />
                           <span>{featuredGuide.country}</span>
                         </span>
                       )}
                       <span
                         className={`text-xs font-mono ${
-                          featuredGuide.coverImage ? 'text-black/55' : 'text-[#F5F5F5]/75'
+                          featuredGuide.coverImage ? 'text-black/55' : 'text-[#F5F5F4]/75'
                         }`}
                       >
                         {featuredGuide.readTime}
@@ -297,8 +297,8 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                     <h2
                       className={`text-2xl sm:text-3xl font-black leading-tight ${
                         featuredGuide.coverImage
-                          ? 'text-[#144272] group-hover:text-[#3FC1C9]'
-                          : 'text-white group-hover:text-[#FFD749]'
+                          ? 'text-[#111827] group-hover:text-[#10B981]'
+                          : 'text-white group-hover:text-[#FBBF24]'
                       } transition-colors`}
                     >
                       {featuredGuide.title}
@@ -306,7 +306,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
 
                     <p
                       className={`text-sm leading-relaxed ${
-                        featuredGuide.coverImage ? 'text-black/75' : 'text-[#F5F5F5]/85'
+                        featuredGuide.coverImage ? 'text-black/75' : 'text-[#F5F5F4]/85'
                       }`}
                     >
                       {featuredGuide.excerpt}
@@ -317,14 +317,14 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                     <div className="text-xs">
                       <span
                         className={`font-bold ${
-                          featuredGuide.coverImage ? 'text-[#144272]' : 'text-[#FFD749]'
+                          featuredGuide.coverImage ? 'text-[#111827]' : 'text-[#FBBF24]'
                         }`}
                       >
                         {featuredGuide.authorName}
                       </span>
                       <span
                         className={`ml-2 ${
-                          featuredGuide.coverImage ? 'text-black/50' : 'text-[#F5F5F5]/65'
+                          featuredGuide.coverImage ? 'text-black/50' : 'text-[#F5F5F4]/65'
                         }`}
                       >
                         • {formatGuideDate(featuredGuide.createdAt)}
@@ -333,7 +333,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
 
                     <span
                       className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider ${
-                        featuredGuide.coverImage ? 'text-[#144272]' : 'text-[#3FC1C9]'
+                        featuredGuide.coverImage ? 'text-[#111827]' : 'text-[#10B981]'
                       }`}
                     >
                       Read Full Guide
@@ -355,10 +355,10 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                   href={`/guide/${encodeURIComponent(guide.slug)}`}
                   className="block group h-full"
                 >
-                  <article className="h-full bg-white border border-[#144272]/20 hover:border-[#3FC1C9] rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+                  <article className="h-full bg-white border border-[#111827]/20 hover:border-[#10B981] rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                       {hasImage ? (
-                        <div className="relative aspect-[16/9] bg-[#F5F5F5] overflow-hidden border-b border-[#144272]/15">
+                        <div className="relative aspect-[16/9] bg-[#F5F5F4] overflow-hidden border-b border-[#111827]/15">
                           <img
                             src={guide.coverImage!}
                             alt={guide.title}
@@ -366,16 +366,16 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                             decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#144272] text-[#FFD749] text-[10px] font-bold uppercase tracking-wider">
+                          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-[#111827] text-[#FBBF24] text-[10px] font-bold uppercase tracking-wider">
                             {guide.category}
                           </span>
                         </div>
                       ) : (
-                        <div className="bg-[#144272] px-5 py-3 flex items-center justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded-lg bg-[#FFD749] text-[#144272] text-[10px] font-black uppercase tracking-wider">
+                        <div className="bg-[#111827] px-5 py-3 flex items-center justify-between gap-2">
+                          <span className="px-2 py-0.5 rounded-lg bg-[#FBBF24] text-[#111827] text-[10px] font-black uppercase tracking-wider">
                             {guide.category}
                           </span>
-                          <span className="text-[11px] font-mono text-[#3FC1C9] font-bold">
+                          <span className="text-[11px] font-mono text-[#10B981] font-bold">
                             Text Guideline • {guide.readTime}
                           </span>
                         </div>
@@ -385,17 +385,17 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <div className="flex items-center gap-1.5">
                             {guide.country && guide.country !== 'Global' ? (
-                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] font-bold border border-[#144272]/15">
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] font-bold border border-[#111827]/15">
                                 <CountryFlag country={guide.country} size="xs" />
                                 <span>{guide.country}</span>
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] font-bold border border-[#144272]/15">
+                              <span className="px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] font-bold border border-[#111827]/15">
                                 Global
                               </span>
                             )}
                             {isBanglaGuide(guide) && (
-                              <span className="px-2 py-0.5 rounded-lg bg-[#FFD749] text-[#144272] font-black">
+                              <span className="px-2 py-0.5 rounded-lg bg-[#FBBF24] text-[#111827] font-black">
                                 বাংলা
                               </span>
                             )}
@@ -405,7 +405,7 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                           </span>
                         </div>
 
-                        <h3 className="text-lg font-black text-[#144272] group-hover:text-[#3FC1C9] transition-colors leading-snug">
+                        <h3 className="text-lg font-black text-[#111827] group-hover:text-[#10B981] transition-colors leading-snug">
                           {guide.title}
                         </h3>
 
@@ -415,11 +415,11 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
                       </div>
                     </div>
 
-                    <div className="px-5 py-3.5 bg-[#F5F5F5] border-t border-[#144272]/10 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#144272] truncate">
+                    <div className="px-5 py-3.5 bg-[#F5F5F4] border-t border-[#111827]/10 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#111827] truncate">
                         {guide.authorName}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-black text-[#144272] group-hover:text-[#3FC1C9] uppercase tracking-wider flex-shrink-0">
+                      <span className="inline-flex items-center gap-1 font-black text-[#111827] group-hover:text-[#10B981] uppercase tracking-wider flex-shrink-0">
                         Read
                         <FaArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                       </span>
@@ -433,15 +433,15 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
       )}
 
       {/* Counselor CTA Banner */}
-      <div className="bg-[#144272] text-white rounded-lg p-7 sm:p-10 border border-[#3FC1C9]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="bg-[#064E3B] text-white rounded-2xl p-7 sm:p-10 shadow-sm border border-[#10B981]/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#FFD749]">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#FBBF24]">
             Personalized Advice
           </span>
           <h2 className="text-xl sm:text-2xl font-black">
             Have Questions About Living Costs or Visa Reality?
           </h2>
-          <p className="text-xs sm:text-sm text-[#F5F5F5]/85 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#F5F5F4]/85 leading-relaxed">
             Speak directly with our advisory desk for transparent country budgeting, housing prep, and legal work guidelines before you apply.
           </p>
         </div>
@@ -452,13 +452,13 @@ export default function GuideClient({ initialGuides }: { initialGuides: GuideArt
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button className="bg-[#FFD749] hover:bg-[#FFD749]/90 text-[#144272] font-black rounded-lg h-10 px-5 text-xs uppercase tracking-wider gap-2">
+            <Button className="bg-[#FBBF24] hover:bg-[#FBBF24]/90 text-[#111827] font-black rounded-lg h-10 px-5 text-xs uppercase tracking-wider gap-2">
               <FaWhatsapp className="h-4 w-4" />
               WhatsApp Advisory
             </Button>
           </a>
           <Link href="/contact">
-            <Button className="bg-[#3FC1C9] hover:bg-[#34b0b8] text-[#144272] font-bold rounded-lg h-10 px-5 text-xs uppercase tracking-wider">
+            <Button className="bg-[#10B981] hover:bg-[#059669] text-[#111827] font-bold rounded-lg h-10 px-5 text-xs uppercase tracking-wider">
               Book Consultation
             </Button>
           </Link>

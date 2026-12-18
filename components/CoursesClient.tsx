@@ -28,7 +28,7 @@ import { DESTINATIONS } from '@/lib/destinations';
 
 function LevelBadge({ level }: { level: string }) {
   return (
-    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border border-[#144272]/20 bg-[#F5F5F5] text-[#144272] whitespace-nowrap">
+    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border border-[#111827]/20 bg-[#F5F5F4] text-[#111827] whitespace-nowrap">
       {level}
     </span>
   );
@@ -133,8 +133,8 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
             onClick={() => setSelectedCountry('all')}
             className={`px-3 py-1 rounded-lg text-xs font-bold border transition-all ${
               selectedCountry === 'all'
-                ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
-                : 'bg-white text-[#144272] border-[#144272]/20 hover:border-[#3FC1C9]'
+                ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
+                : 'bg-white text-[#111827] border-[#111827]/20 hover:border-[#10B981]'
             }`}
           >
             All Countries
@@ -148,8 +148,8 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                 onClick={() => setSelectedCountry(isActive ? 'all' : dest.name)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
                   isActive
-                    ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
-                    : 'bg-white text-[#144272] border-[#144272]/20 hover:border-[#3FC1C9]'
+                    ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
+                    : 'bg-white text-[#111827] border-[#111827]/20 hover:border-[#10B981]'
                 }`}
               >
                 <CountryFlag country={dest.name} size="xs" />
@@ -161,14 +161,14 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
       </div>
 
       {/* Filter Bar */}
-      <div className="p-5 rounded-lg bg-white border border-[#144272]/15 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 text-[#144272] font-bold text-sm">
-          <FaFilter className="h-4 w-4 text-[#3FC1C9]" />
+      <div className="p-5 rounded-lg bg-white border border-[#111827]/15 shadow-sm space-y-4">
+        <div className="flex items-center gap-2 text-[#111827] font-bold text-sm">
+          <FaFilter className="h-4 w-4 text-[#10B981]" />
           Search &amp; Filter
           {hasFilters && (
             <button
               onClick={resetFilters}
-              className="ml-auto text-xs text-black/60 hover:text-[#144272] transition-colors flex items-center gap-1 font-medium"
+              className="ml-auto text-xs text-black/60 hover:text-[#111827] transition-colors flex items-center gap-1 font-medium"
             >
               <FaXmark className="h-3 w-3" />
               Clear filters
@@ -177,18 +177,18 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div className="sm:col-span-5 relative">
-            <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#144272]/50 h-4 w-4" />
+            <FaMagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#111827]/50 h-4 w-4" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search courses, programs, universities..."
-              className="pl-10 bg-white border-[#144272]/20 rounded-lg text-black"
+              className="pl-10 bg-white border-[#111827]/20 rounded-lg text-black"
             />
           </div>
 
           <div className="sm:col-span-3">
             <Select value={selectedLevel} onValueChange={setSelectedLevel}>
-              <SelectTrigger className="bg-white border-[#144272]/20 rounded-lg text-black">
+              <SelectTrigger className="bg-white border-[#111827]/20 rounded-lg text-black">
                 <SelectValue placeholder="All Levels" />
               </SelectTrigger>
               <SelectContent>
@@ -204,7 +204,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
 
           <div className="sm:col-span-3">
             <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-              <SelectTrigger className="bg-white border-[#144272]/20 rounded-lg text-black">
+              <SelectTrigger className="bg-white border-[#111827]/20 rounded-lg text-black">
                 <SelectValue placeholder="All Countries" />
               </SelectTrigger>
               <SelectContent>
@@ -219,7 +219,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
           </div>
 
           <div className="sm:col-span-1 flex items-center justify-center">
-            <span className="text-xs font-bold text-[#144272] bg-[#3FC1C9]/20 border border-[#3FC1C9]/50 px-3 py-2 rounded-lg whitespace-nowrap">
+            <span className="text-xs font-bold text-[#111827] bg-[#10B981]/20 border border-[#10B981]/50 px-3 py-2 rounded-lg whitespace-nowrap">
               {filtered.length}
             </span>
           </div>
@@ -229,11 +229,11 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
       {/* Results */}
       {filtered.length === 0 ? (
         <div className="text-center py-20 space-y-3">
-          <FaMagnifyingGlass className="h-12 w-12 text-[#144272]/20 mx-auto" />
-          <h3 className="text-lg font-bold text-[#144272]">No courses found</h3>
+          <FaMagnifyingGlass className="h-12 w-12 text-[#111827]/20 mx-auto" />
+          <h3 className="text-lg font-bold text-[#111827]">No courses found</h3>
           <p className="text-sm text-black/60">Try adjusting your search or filters.</p>
           {hasFilters && (
-            <button onClick={resetFilters} className="text-sm text-[#144272] hover:text-[#3FC1C9] hover:underline font-semibold">
+            <button onClick={resetFilters} className="text-sm text-[#111827] hover:text-[#10B981] hover:underline font-semibold">
               Clear all filters
             </button>
           )}
@@ -247,12 +247,12 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                 href={`/courses/${encodeURIComponent(course._id)}`}
                 className="group"
               >
-                <GlassCard className="p-6 bg-white hover:border-[#3FC1C9] border-[#144272]/15 transition-all h-full flex flex-col justify-between gap-4 rounded-lg">
+                <GlassCard className="p-6 bg-white hover:border-[#10B981] border-[#111827]/15 transition-all h-full flex flex-col justify-between gap-4 rounded-lg">
                   <div className="space-y-3">
                     <div className="flex flex-wrap gap-1.5 items-center">
                       {course.level && <LevelBadge level={course.level} />}
                       {course.duration && (
-                        <span className="text-[10px] text-[#144272] flex items-center gap-1 bg-[#F5F5F5] border border-[#144272]/20 px-2 py-0.5 rounded-lg">
+                        <span className="text-[10px] text-[#111827] flex items-center gap-1 bg-[#F5F5F4] border border-[#111827]/20 px-2 py-0.5 rounded-lg">
                           <FaClock className="h-2.5 w-2.5" />
                           {course.duration}
                         </span>
@@ -260,10 +260,10 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                     </div>
 
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base font-bold text-[#144272] group-hover:text-[#3FC1C9] transition-colors leading-snug">
+                      <h3 className="text-base font-bold text-[#111827] group-hover:text-[#10B981] transition-colors leading-snug">
                         {course.name}
                       </h3>
-                      <FaChevronRight className="h-4 w-4 text-[#144272]/40 group-hover:text-[#3FC1C9] flex-shrink-0 mt-0.5 transition-colors" />
+                      <FaChevronRight className="h-4 w-4 text-[#111827]/40 group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" />
                     </div>
 
                     {course.description && (
@@ -273,14 +273,14 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                     )}
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-[#144272]/10">
+                  <div className="space-y-3 pt-3 border-t border-[#111827]/10">
                     {course.university?.name && (
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#144272] text-[#FFD749] text-[10px] font-black flex-shrink-0">
+                        <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#111827] text-[#FBBF24] text-[10px] font-black flex-shrink-0">
                           {course.university.name.slice(0, 2).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[#144272] truncate">
+                          <p className="text-xs font-semibold text-[#111827] truncate">
                             {course.university.name}
                           </p>
                           {course.university.country && (
@@ -299,7 +299,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                           <span className="text-[10px] uppercase tracking-wider font-bold text-black/50 block">
                             Tuition Fee
                           </span>
-                          <span className="text-sm font-black text-[#144272]">
+                          <span className="text-sm font-black text-[#111827]">
                             {course.tuitionFee}
                           </span>
                         </div>
@@ -313,8 +313,8 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                         title="Copy course & university details for WhatsApp / Messaging"
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ${
                           copiedCourseId === course._id
-                            ? 'bg-[#3FC1C9] text-[#144272] shadow-xs'
-                            : 'bg-[#F5F5F5] hover:bg-[#3FC1C9]/20 text-[#144272] border border-[#144272]/20'
+                            ? 'bg-[#10B981] text-[#111827] shadow-sm'
+                            : 'bg-[#F5F5F4] hover:bg-[#10B981]/20 text-[#111827] border border-[#111827]/20'
                         }`}
                       >
                         {copiedCourseId === course._id ? (
@@ -352,7 +352,7 @@ export default function CoursesClient({ initialCourses }: { initialCourses: any[
                   setPageSize(newSize);
                   setCurrentPage(1);
                 }}
-                className="bg-white rounded-lg border border-[#144272]/15 p-4 shadow-xs"
+                className="bg-white rounded-lg border border-[#111827]/15 p-4 shadow-sm"
               />
             </div>
           )}

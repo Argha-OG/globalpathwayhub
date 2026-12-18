@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Apply Online | Global University Admissions',
   description:
-    'Submit your university application online with GlobalPathwayHub certified counselor guidance.',
+    'Submit your university application online with Global Pathway Hub certified counselor guidance.',
   robots: {
     index: false,
     follow: true,

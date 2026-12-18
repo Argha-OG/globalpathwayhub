@@ -98,13 +98,18 @@ export default function StudentManagementPage() {
             if (search) params.append('search', search);
             if (statusFilter && statusFilter !== 'all') params.append('status', statusFilter);
 
+            const [stuR, agtR] = await Promise.all([
+                fetch(`/api/students?${params.toString()}`),
+                fetch('/api/agents'),
+            ]);
             const [stuRes, agtRes] = await Promise.all([
-                fetch(`/api/students?${params.toString()}`).then((r) => r.json()),
-                fetch('/api/agents').then((r) => r.json()),
+                stuR.json().catch(() => ({})),
+                agtR.json().catch(() => ({})),
             ]);
 
-            if (stuRes.success) setStudents(stuRes.students);
-            if (agtRes.success) setAgents(agtRes.agents);
+            if (stuR.ok && stuRes.success) setStudents(stuRes.students || []);
+            if (agtR.ok && agtRes.success) setAgents(agtRes.agents || []);
+            if (!stuR.ok) toast.error(stuRes.message || 'Failed to load student dossiers');
         } catch (err) {
             console.error('Error fetching student data:', err);
             toast.error('Failed to load student dossiers');
@@ -307,9 +312,12 @@ export default function StudentManagementPage() {
         setSelectedStudent(student);
         setOpenDocsModal(true);
         try {
-            const res = await fetch(`/api/students/${student.id}`).then((r) => r.json());
-            if (res.success) {
+            const r = await fetch(`/api/students/${student.id}`);
+            const res = await r.json().catch(() => ({}));
+            if (r.ok && res.success) {
                 setStudentDocs(res.documents || []);
+            } else {
+                toast.error(res.message || 'Failed to load document vault');
             }
         } catch (err) {
             console.error(err);
@@ -339,8 +347,9 @@ export default function StudentManagementPage() {
                 setDocFile(null);
                 setDocTitle('');
                 // Refresh docs
-                const updated = await fetch(`/api/students/${selectedStudent.id}`).then((r) => r.json());
-                if (updated.success) setStudentDocs(updated.documents || []);
+                const updR = await fetch(`/api/students/${selectedStudent.id}`);
+                const updated = await updR.json().catch(() => ({}));
+                if (updR.ok && updated.success) setStudentDocs(updated.documents || []);
             } else {
                 toast.error(result.message || 'Upload failed', { id: toastId });
             }
@@ -359,8 +368,9 @@ export default function StudentManagementPage() {
             const data = await res.json();
             if (data.success) {
                 toast.success('Document deleted', { id: toastId });
-                const updated = await fetch(`/api/students/${selectedStudent.id}`).then((r) => r.json());
-                if (updated.success) setStudentDocs(updated.documents || []);
+                const updR = await fetch(`/api/students/${selectedStudent.id}`);
+                const updated = await updR.json().catch(() => ({}));
+                if (updR.ok && updated.success) setStudentDocs(updated.documents || []);
             } else {
                 toast.error(data.message || 'Failed to delete document', { id: toastId });
             }

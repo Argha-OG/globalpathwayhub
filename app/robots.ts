@@ -7,31 +7,25 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/admin',
-          '/admin/',
-          '/admin/*',
-          '/api/',
-          '/api/*',
-          '/*?*preview=*',
-        ],
+        disallow: ['/admin', '/admin/', '/admin/*', '/api/', '/api/*', '/*?*preview=*'],
       },
-      // Search engine crawlers
       {
         userAgent: ['Googlebot', 'Bingbot', 'Slurp', 'DuckDuckBot', 'Baiduspider', 'YandexBot'],
         allow: '/',
         disallow: ['/admin/', '/api/'],
       },
-      // AI Search & Generative Engine Crawlers (AEO / GEO)
+      // AI Answer Engine & Generative Engine Optimization (AEO / GEO)
       {
         userAgent: [
           'GPTBot',
           'OAI-SearchBot',
           'ClaudeBot',
           'Claude-SearchBot',
+          'anthropic-ai',
           'PerplexityBot',
           'Applebot-Extended',
           'Google-Extended',
+          'cohere-ai',
         ],
         allow: '/',
         disallow: ['/admin/', '/api/'],
@@ -41,4 +35,3 @@ export default function robots(): MetadataRoute.Robots {
     host: SITE_URL,
   };
 }
-

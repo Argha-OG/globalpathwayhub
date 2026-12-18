@@ -101,13 +101,13 @@ export default function Hero3DGallery() {
           {/* Architectural Backplate in Deep Z-Plane */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute w-[76%] h-[82%] bg-[#F5F5F5] rounded-lg border border-[#144272]/10"
+            className="hidden sm:block absolute w-[76%] h-[82%] bg-[#F5F5F4] rounded-lg border border-[#111827]/10"
             style={{
               transform: 'translate3d(0px, 6px, -110px)',
             }}
           >
-            <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#3FC1C9] rounded-none" />
-            <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#FFD749] rounded-none" />
+            <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#10B981] rounded-none" />
+            <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#FBBF24] rounded-none" />
           </div>
 
           {GALLERY_DESTINATIONS.map((dest, idx) => {
@@ -177,11 +177,11 @@ export default function Hero3DGallery() {
                 <div
                   className={`bg-white p-2 rounded-lg transition-shadow duration-500 ${
                     isCenter
-                      ? 'shadow-[0_28px_56px_-14px_rgba(20,66,114,0.28)]'
-                      : 'shadow-[0_16px_32px_-12px_rgba(20,66,114,0.18)]'
+                      ? 'shadow-[0_28px_56px_-14px_rgba(17,24,39,0.28)]'
+                      : 'shadow-[0_16px_32px_-12px_rgba(17,24,39,0.18)]'
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F5F5F5]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#F5F5F4]">
                     <img
                       src={dest.image}
                       alt={`${dest.name} university campus`}
@@ -202,11 +202,11 @@ export default function Hero3DGallery() {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <CountryFlag country={dest.name} size={isCenter ? 'md' : 'sm'} />
                       <div className="min-w-0">
-                        <p className="text-sm sm:text-base font-black text-[#144272] leading-tight truncate">
+                        <p className="text-sm sm:text-base font-black text-[#111827] leading-tight truncate">
                           {dest.name}
                         </p>
                         {isCenter && (
-                          <p className="text-[11px] font-medium text-[#144272]/70 truncate">
+                          <p className="text-[11px] font-medium text-[#111827]/70 truncate">
                             {dest.tuition} · {dest.postStudyWork}
                           </p>
                         )}
@@ -217,7 +217,7 @@ export default function Hero3DGallery() {
                       <Link
                         href={`/universities?country=${encodeURIComponent(dest.name)}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFD749] hover:bg-[#f5cb35] text-[#144272] text-[11px] font-black uppercase tracking-wider flex-shrink-0 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBBF24] hover:bg-[#F59E0B] text-[#111827] text-[11px] font-black uppercase tracking-wider flex-shrink-0 transition-colors"
                       >
                         <span>Explore</span>
                         <FaArrowRight className="h-2.5 w-2.5" />
@@ -237,7 +237,7 @@ export default function Hero3DGallery() {
           type="button"
           onClick={() => handleStep(-1)}
           aria-label="Previous study destination"
-          className="w-8 h-8 rounded-lg bg-[#F5F5F5] hover:bg-[#144272] text-[#144272] hover:text-white flex items-center justify-center transition-colors"
+          className="w-8 h-8 rounded-lg bg-[#F5F5F4] hover:bg-[#111827] text-[#111827] hover:text-white flex items-center justify-center transition-colors"
         >
           <FaChevronLeft className="h-3 w-3" />
         </button>
@@ -255,8 +255,8 @@ export default function Hero3DGallery() {
                 onClick={() => setActiveIndex(idx)}
                 className={`h-2 rounded-lg transition-all duration-300 ${
                   active
-                    ? 'w-8 bg-[#144272]'
-                    : 'w-2.5 bg-[#144272]/20 hover:bg-[#3FC1C9]'
+                    ? 'w-8 bg-[#111827]'
+                    : 'w-2.5 bg-[#111827]/20 hover:bg-[#10B981]'
                 }`}
               />
             );
@@ -267,12 +267,12 @@ export default function Hero3DGallery() {
           type="button"
           onClick={() => handleStep(1)}
           aria-label="Next study destination"
-          className="w-8 h-8 rounded-lg bg-[#F5F5F5] hover:bg-[#144272] text-[#144272] hover:text-white flex items-center justify-center transition-colors"
+          className="w-8 h-8 rounded-lg bg-[#F5F5F4] hover:bg-[#111827] text-[#111827] hover:text-white flex items-center justify-center transition-colors"
         >
           <FaChevronRight className="h-3 w-3" />
         </button>
 
-        <span className="hidden sm:inline-block text-[11px] font-bold text-[#144272]/60 ml-2 tabular-nums">
+        <span className="hidden sm:inline-block text-[11px] font-bold text-[#111827]/60 ml-2 tabular-nums">
           {activeDest.shortName}
         </span>
       </div>

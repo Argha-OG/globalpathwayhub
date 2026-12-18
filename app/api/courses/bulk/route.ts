@@ -7,11 +7,7 @@ export const dynamic = 'force-dynamic';
 
 async function checkAuth(req: Request) {
   const user = await getCurrentUser(req);
-  if (user) return true;
-  const authHeader = req.headers?.get ? req.headers.get('authorization') : null;
-  if (!authHeader) return false;
-  const token = authHeader.replace(/^Bearer\s+/i, '');
-  return token === 'siam-secret-token';
+  return Boolean(user && user.role === 'admin');
 }
 
 export async function DELETE(request: Request) {

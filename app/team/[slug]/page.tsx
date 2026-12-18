@@ -53,11 +53,11 @@ export default function TeamMemberDetailPage() {
       <div className="container mx-auto px-4 py-28 text-center space-y-6 max-w-xl">
         <div
           className="w-16 h-16 rounded-lg flex items-center justify-center mx-auto text-2xl font-black border"
-          style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+          style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
         >
           ?
         </div>
-        <h1 className="text-3xl font-black" style={{ color: '#144272' }}>Team Profile Not Found</h1>
+        <h1 className="text-3xl font-black" style={{ color: '#111827' }}>Team Profile Not Found</h1>
         <p className="text-sm text-black/70">
           The requested leadership profile does not exist or has been relocated.
         </p>
@@ -65,7 +65,7 @@ export default function TeamMemberDetailPage() {
           <Link href="/about">
             <Button
               className="text-white rounded-lg text-xs font-bold px-5 border"
-              style={{ background: '#144272', borderColor: '#144272' }}
+              style={{ background: '#111827', borderColor: '#111827' }}
             >
               Back to About Us
             </Button>
@@ -74,7 +74,7 @@ export default function TeamMemberDetailPage() {
             <Button
               variant="outline"
               className="rounded-lg text-xs font-bold px-5 border"
-              style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+              style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
             >
               Contact Us
             </Button>
@@ -151,7 +151,7 @@ export default function TeamMemberDetailPage() {
 
       {/* Navigation Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-        <div className="flex items-center gap-2 font-semibold" style={{ color: '#144272' }}>
+        <div className="flex items-center gap-2 font-semibold" style={{ color: '#111827' }}>
           <Link href="/" className="hover:underline">
             Home
           </Link>
@@ -166,7 +166,7 @@ export default function TeamMemberDetailPage() {
         <Link
           href="/about"
           className="inline-flex items-center gap-1.5 text-xs font-bold hover:underline transition-colors"
-          style={{ color: '#144272' }}
+          style={{ color: '#111827' }}
         >
           <FaArrowLeft className="h-3 w-3" />
           Back to Leadership Team
@@ -175,15 +175,15 @@ export default function TeamMemberDetailPage() {
 
       {/* Main Profile Header Card */}
       <GlassCard
-        className="p-6 sm:p-8 border shadow-xs rounded-lg overflow-hidden"
-        style={{ background: '#FFFFFF', borderColor: '#144272' }}
+        className="p-6 sm:p-8 border shadow-sm rounded-lg overflow-hidden"
+        style={{ background: '#FFFFFF', borderColor: '#111827' }}
       >
         <div className="flex flex-col md:flex-row gap-8 items-start">
           {/* Photo Frame */}
           <div className="w-full md:w-72 flex-shrink-0">
             <div
               className="relative aspect-[4/5] rounded-lg overflow-hidden border shadow-sm"
-              style={{ background: '#F5F5F5', borderColor: '#144272' }}
+              style={{ background: '#F5F5F4', borderColor: '#111827' }}
             >
               <img
                 src={member.image}
@@ -192,8 +192,8 @@ export default function TeamMemberDetailPage() {
               />
               <div className="absolute top-2.5 right-2.5">
                 <span
-                  className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black uppercase tracking-wider border shadow-xs"
-                  style={{ background: '#FFD749', color: '#144272', borderColor: '#144272' }}
+                  className="px-2.5 py-0.5 rounded-lg text-[10px] font-mono font-black uppercase tracking-wider border shadow-sm"
+                  style={{ background: '#FBBF24', color: '#111827', borderColor: '#111827' }}
                 >
                   {member.role}
                 </span>
@@ -207,27 +207,27 @@ export default function TeamMemberDetailPage() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
                   className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold font-mono uppercase tracking-wider border"
-                  style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                 >
                   {member.badge}
                 </span>
                 <span
                   className="px-2.5 py-0.5 rounded-lg text-[10px] font-semibold border flex items-center gap-1"
-                  style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
                 >
-                  <FaCircleCheck className="h-2.5 w-2.5" style={{ color: '#144272' }} />
+                  <FaCircleCheck className="h-2.5 w-2.5" style={{ color: '#111827' }} />
                   Verified Executive
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black pt-1" style={{ color: '#144272' }}>
+              <h1 className="text-2xl sm:text-3xl font-black pt-1" style={{ color: '#111827' }}>
                 {member.name}
               </h1>
-              <p className="text-sm sm:text-base font-bold" style={{ color: '#144272' }}>
+              <p className="text-sm sm:text-base font-bold" style={{ color: '#111827' }}>
                 {member.fullRole}
               </p>
               <p className="text-xs flex items-center gap-1.5 pt-0.5 text-black/70">
-                <FaLocationDot className="h-3 w-3" style={{ color: '#144272' }} />
+                <FaLocationDot className="h-3 w-3" style={{ color: '#111827' }} />
                 {member.location}
               </p>
             </div>
@@ -246,8 +246,8 @@ export default function TeamMemberDetailPage() {
                 rel="noopener noreferrer"
               >
                 <Button
-                  className="font-bold rounded-lg h-9 px-3.5 text-xs uppercase tracking-wider gap-1.5 shadow-xs border"
-                  style={{ background: '#FFD749', color: '#144272', borderColor: '#144272' }}
+                  className="font-bold rounded-lg h-9 px-3.5 text-xs uppercase tracking-wider gap-1.5 shadow-sm border"
+                  style={{ background: '#FBBF24', color: '#111827', borderColor: '#111827' }}
                 >
                   <FaWhatsapp className="h-3.5 w-3.5" />
                   WhatsApp
@@ -258,7 +258,7 @@ export default function TeamMemberDetailPage() {
                 <Button
                   variant="outline"
                   className="font-bold rounded-lg h-9 px-3.5 text-xs uppercase tracking-wider gap-1.5 border"
-                  style={{ background: '#FFFFFF', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#FFFFFF', color: '#111827', borderColor: '#111827' }}
                 >
                   <FaEnvelope className="h-3 w-3" />
                   Email
@@ -270,7 +270,7 @@ export default function TeamMemberDetailPage() {
                 variant="outline"
                 onClick={handleCopyContact}
                 className="font-bold rounded-lg h-9 px-3.5 text-xs uppercase tracking-wider gap-1.5 border"
-                style={{ background: '#F5F5F5', color: '#144272', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', color: '#111827', borderColor: '#111827' }}
               >
                 {copied ? <FaCheck className="h-3 w-3" /> : <FaCopy className="h-3 w-3" />}
                 {copied ? 'Copied' : 'Copy Contact'}
@@ -280,7 +280,7 @@ export default function TeamMemberDetailPage() {
                 <Button
                   variant="outline"
                   className="font-bold rounded-lg h-9 px-3.5 text-xs uppercase tracking-wider gap-1.5 border"
-                  style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                 >
                   Book Consultation
                 </Button>
@@ -296,11 +296,11 @@ export default function TeamMemberDetailPage() {
         <div className="lg:col-span-2 space-y-8">
           {/* Executive Biography */}
           <GlassCard
-            className="p-6 sm:p-8 space-y-4 border shadow-xs rounded-lg"
-            style={{ background: '#FFFFFF', borderColor: '#144272' }}
+            className="p-6 sm:p-8 space-y-4 border shadow-sm rounded-lg"
+            style={{ background: '#FFFFFF', borderColor: '#111827' }}
           >
-            <h2 className="text-lg font-black flex items-center gap-2" style={{ color: '#144272' }}>
-              <FaUserTie className="h-4 w-4" style={{ color: '#144272' }} />
+            <h2 className="text-lg font-black flex items-center gap-2" style={{ color: '#111827' }}>
+              <FaUserTie className="h-4 w-4" style={{ color: '#111827' }} />
               Executive Biography
             </h2>
             <div className="space-y-3 text-black/75 leading-relaxed text-xs sm:text-sm">
@@ -312,11 +312,11 @@ export default function TeamMemberDetailPage() {
 
           {/* Key Strategic Initiatives & Responsibilities */}
           <GlassCard
-            className="p-6 sm:p-8 space-y-4 border shadow-xs rounded-lg"
-            style={{ background: '#FFFFFF', borderColor: '#144272' }}
+            className="p-6 sm:p-8 space-y-4 border shadow-sm rounded-lg"
+            style={{ background: '#FFFFFF', borderColor: '#111827' }}
           >
-            <h2 className="text-lg font-black flex items-center gap-2" style={{ color: '#144272' }}>
-              <FaAward className="h-4 w-4" style={{ color: '#144272' }} />
+            <h2 className="text-lg font-black flex items-center gap-2" style={{ color: '#111827' }}>
+              <FaAward className="h-4 w-4" style={{ color: '#111827' }} />
               Key Strategic Responsibilities
             </h2>
             <div className="space-y-2">
@@ -324,9 +324,9 @@ export default function TeamMemberDetailPage() {
                 <div
                   key={i}
                   className="flex items-start gap-2.5 p-2.5 rounded-lg border"
-                  style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                  style={{ background: '#F5F5F4', borderColor: '#111827' }}
                 >
-                  <FaCircleCheck className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" style={{ color: '#144272' }} />
+                  <FaCircleCheck className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" style={{ color: '#111827' }} />
                   <span className="text-xs font-semibold leading-normal" style={{ color: '#000000' }}>
                     {resp}
                   </span>
@@ -339,17 +339,17 @@ export default function TeamMemberDetailPage() {
           {member.quote && (
             <div
               className="p-6 sm:p-8 rounded-lg border text-white shadow-md space-y-3 relative overflow-hidden"
-              style={{ background: '#144272', borderColor: '#144272' }}
+              style={{ background: '#111827', borderColor: '#111827' }}
             >
               <FaQuoteLeft className="h-10 w-10 text-white/10 absolute -top-1 -left-1" />
               <div
                 className="relative z-10 space-y-2 pl-4 border-l-2"
-                style={{ borderColor: '#FFD749' }}
+                style={{ borderColor: '#FBBF24' }}
               >
                 <p className="text-sm sm:text-base italic font-medium leading-relaxed text-white/90">
                   &ldquo;{member.quote}&rdquo;
                 </p>
-                <p className="text-xs font-bold" style={{ color: '#FFD749' }}>
+                <p className="text-xs font-bold" style={{ color: '#FBBF24' }}>
                   — {member.name}, {member.role}
                 </p>
               </div>
@@ -361,25 +361,25 @@ export default function TeamMemberDetailPage() {
         <div className="space-y-6">
           {/* Direct Executive Contact Info */}
           <GlassCard
-            className="p-6 space-y-4 border shadow-xs rounded-lg"
-            style={{ background: '#FFFFFF', borderColor: '#144272' }}
+            className="p-6 space-y-4 border shadow-sm rounded-lg"
+            style={{ background: '#FFFFFF', borderColor: '#111827' }}
           >
-            <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#144272' }}>
-              <FaEnvelope className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+            <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+              <FaEnvelope className="h-3.5 w-3.5" style={{ color: '#111827' }} />
               Direct Executive Contact
             </h3>
             <div className="space-y-2.5 text-xs">
               <div
                 className="p-2.5 rounded-lg border space-y-0.5"
-                style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', borderColor: '#111827' }}
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#144272' }}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#111827' }}>
                   Official Email
                 </span>
                 <a
                   href={`mailto:${member.email}`}
                   className="font-mono font-bold hover:underline break-all block"
-                  style={{ color: '#144272' }}
+                  style={{ color: '#111827' }}
                 >
                   {member.email}
                 </a>
@@ -387,15 +387,15 @@ export default function TeamMemberDetailPage() {
 
               <div
                 className="p-2.5 rounded-lg border space-y-0.5"
-                style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', borderColor: '#111827' }}
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#144272' }}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#111827' }}>
                   Support &amp; General Inquiries
                 </span>
                 <a
                   href="mailto:support@globalpathwayhub.com"
                   className="font-mono font-bold hover:underline break-all block"
-                  style={{ color: '#144272' }}
+                  style={{ color: '#111827' }}
                 >
                   support@globalpathwayhub.com
                 </a>
@@ -403,9 +403,9 @@ export default function TeamMemberDetailPage() {
 
               <div
                 className="p-2.5 rounded-lg border space-y-0.5"
-                style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', borderColor: '#111827' }}
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#144272' }}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#111827' }}>
                   Phone &amp; WhatsApp
                 </span>
                 <a
@@ -413,9 +413,9 @@ export default function TeamMemberDetailPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold flex items-center gap-1.5 hover:underline"
-                  style={{ color: '#144272' }}
+                  style={{ color: '#111827' }}
                 >
-                  <FaWhatsapp className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+                  <FaWhatsapp className="h-3.5 w-3.5" style={{ color: '#111827' }} />
                   {member.phone}
                 </a>
               </div>
@@ -424,11 +424,11 @@ export default function TeamMemberDetailPage() {
 
           {/* Areas of Expertise */}
           <GlassCard
-            className="p-6 space-y-4 border shadow-xs rounded-lg"
-            style={{ background: '#FFFFFF', borderColor: '#144272' }}
+            className="p-6 space-y-4 border shadow-sm rounded-lg"
+            style={{ background: '#FFFFFF', borderColor: '#111827' }}
           >
-            <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#144272' }}>
-              <Sparkles className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+            <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+              <Sparkles className="h-3.5 w-3.5" style={{ color: '#111827' }} />
               Core Competencies
             </h3>
             <div className="flex flex-wrap gap-1.5">
@@ -436,19 +436,19 @@ export default function TeamMemberDetailPage() {
                 <span
                   key={i}
                   className="px-2.5 py-1 rounded-lg text-xs font-bold border"
-                  style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                 >
                   {exp}
                 </span>
               ))}
             </div>
 
-            <div className="pt-3 border-t space-y-1" style={{ borderColor: 'rgba(20,66,114,0.15)' }}>
-              <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#144272' }}>
+            <div className="pt-3 border-t space-y-1" style={{ borderColor: 'rgba(17,24,39,0.15)' }}>
+              <span className="text-[10px] font-bold uppercase tracking-wider block font-mono" style={{ color: '#111827' }}>
                 Academic Background
               </span>
               <p className="text-xs font-semibold flex items-center gap-1.5" style={{ color: '#000000' }}>
-                <FaGraduationCap className="h-3.5 w-3.5 flex-shrink-0" style={{ color: '#144272' }} />
+                <FaGraduationCap className="h-3.5 w-3.5 flex-shrink-0" style={{ color: '#111827' }} />
                 {member.education}
               </p>
             </div>
@@ -457,11 +457,11 @@ export default function TeamMemberDetailPage() {
           {/* Direct Inquiry Form to this person */}
           <GlassCard
             className="p-6 space-y-4 border shadow-sm rounded-lg"
-            style={{ background: '#FFFFFF', borderColor: '#144272' }}
+            style={{ background: '#FFFFFF', borderColor: '#111827' }}
           >
             <div className="space-y-1">
-              <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#144272' }}>
-                <FaPaperPlane className="h-3.5 w-3.5" style={{ color: '#144272' }} />
+              <h3 className="text-sm font-black flex items-center gap-2 uppercase tracking-wider" style={{ color: '#111827' }}>
+                <FaPaperPlane className="h-3.5 w-3.5" style={{ color: '#111827' }} />
                 Message {member.name.split(' ')[0]}
               </h3>
               <p className="text-xs text-black/60">
@@ -472,10 +472,10 @@ export default function TeamMemberDetailPage() {
             {sent ? (
               <div
                 className="p-4 rounded-lg border text-center space-y-2 text-xs"
-                style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                style={{ background: '#F5F5F4', borderColor: '#111827' }}
               >
-                <FaCircleCheck className="h-6 w-6 mx-auto" style={{ color: '#144272' }} />
-                <p className="font-bold" style={{ color: '#144272' }}>Message Delivered!</p>
+                <FaCircleCheck className="h-6 w-6 mx-auto" style={{ color: '#111827' }} />
+                <p className="font-bold" style={{ color: '#111827' }}>Message Delivered!</p>
                 <p style={{ color: '#000000' }}>
                   Thank you for reaching out. We will get back to you shortly.
                 </p>
@@ -485,7 +485,7 @@ export default function TeamMemberDetailPage() {
                   size="sm"
                   onClick={() => setSent(false)}
                   className="text-xs font-bold mt-2 rounded-lg border"
-                  style={{ background: '#FFFFFF', color: '#144272', borderColor: '#144272' }}
+                  style={{ background: '#FFFFFF', color: '#111827', borderColor: '#111827' }}
                 >
                   Send Another
                 </Button>
@@ -498,7 +498,7 @@ export default function TeamMemberDetailPage() {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
                   className="bg-white rounded-lg text-xs h-9 border"
-                  style={{ borderColor: '#144272' }}
+                  style={{ borderColor: '#111827' }}
                 />
                 <Input
                   type="email"
@@ -507,21 +507,21 @@ export default function TeamMemberDetailPage() {
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
                   className="bg-white rounded-lg text-xs h-9 border"
-                  style={{ borderColor: '#144272' }}
+                  style={{ borderColor: '#111827' }}
                 />
                 <Input
                   placeholder="Phone / WhatsApp"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="bg-white rounded-lg text-xs h-9 border"
-                  style={{ borderColor: '#144272' }}
+                  style={{ borderColor: '#111827' }}
                 />
                 <Input
                   placeholder="Subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   className="bg-white rounded-lg text-xs h-9 border"
-                  style={{ borderColor: '#144272' }}
+                  style={{ borderColor: '#111827' }}
                 />
                 <Textarea
                   placeholder={`Write your inquiry for ${member.name}... *`}
@@ -530,13 +530,13 @@ export default function TeamMemberDetailPage() {
                   required
                   rows={3}
                   className="bg-white rounded-lg text-xs resize-none border"
-                  style={{ borderColor: '#144272' }}
+                  style={{ borderColor: '#111827' }}
                 />
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="w-full text-white rounded-lg text-xs font-bold uppercase tracking-wider h-9 shadow-xs border"
-                  style={{ background: '#144272', borderColor: '#144272' }}
+                  className="w-full text-white rounded-lg text-xs font-bold uppercase tracking-wider h-9 shadow-sm border"
+                  style={{ background: '#111827', borderColor: '#111827' }}
                 >
                   {submitting ? 'Sending...' : 'Send Direct Message'}
                 </Button>
@@ -547,16 +547,16 @@ export default function TeamMemberDetailPage() {
       </div>
 
       {/* Switcher: Other Leadership Profiles */}
-      <div className="pt-8 border-t space-y-4" style={{ borderColor: 'rgba(20,66,114,0.2)' }}>
+      <div className="pt-8 border-t space-y-4" style={{ borderColor: 'rgba(17,24,39,0.2)' }}>
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-black" style={{ color: '#144272' }}>Other Leadership Members</h3>
+            <h3 className="text-lg font-black" style={{ color: '#111827' }}>Other Leadership Members</h3>
             <p className="text-xs text-black/60">Explore the rest of the executive team</p>
           </div>
           <Link
             href="/about"
             className="text-xs font-bold flex items-center gap-1 uppercase tracking-wider hover:underline"
-            style={{ color: '#144272' }}
+            style={{ color: '#111827' }}
           >
             All Leadership <FaArrowRight className="h-3 w-3" />
           </Link>
@@ -566,12 +566,12 @@ export default function TeamMemberDetailPage() {
           {otherMembers.map((other) => (
             <Link key={other.slug} href={`/profile/${other.slug}`} className="block group">
               <GlassCard
-                className="p-4 transition-all shadow-2xs hover:shadow-sm rounded-lg flex items-center gap-4 border"
-                style={{ background: '#FFFFFF', borderColor: '#144272' }}
+                className="p-4 transition-all shadow-sm hover:shadow-sm rounded-lg flex items-center gap-4 border"
+                style={{ background: '#FFFFFF', borderColor: '#111827' }}
               >
                 <div
                   className="w-16 h-20 rounded-lg overflow-hidden flex-shrink-0 border"
-                  style={{ background: '#F5F5F5', borderColor: '#144272' }}
+                  style={{ background: '#F5F5F4', borderColor: '#111827' }}
                 >
                   <img
                     src={other.image}
@@ -582,19 +582,19 @@ export default function TeamMemberDetailPage() {
                 <div className="flex-1 min-w-0">
                   <span
                     className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border inline-block"
-                    style={{ background: '#3FC1C9', color: '#144272', borderColor: '#144272' }}
+                    style={{ background: '#10B981', color: '#111827', borderColor: '#111827' }}
                   >
                     {other.role}
                   </span>
                   <h4
                     className="text-base font-black truncate mt-1 group-hover:underline"
-                    style={{ color: '#144272' }}
+                    style={{ color: '#111827' }}
                   >
                     {other.name}
                   </h4>
                   <p className="text-xs truncate font-medium text-black/70">{other.fullRole}</p>
                 </div>
-                <FaArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 flex-shrink-0" style={{ color: '#144272' }} />
+                <FaArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 flex-shrink-0" style={{ color: '#111827' }} />
               </GlassCard>
             </Link>
           ))}

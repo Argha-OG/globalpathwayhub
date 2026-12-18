@@ -106,6 +106,14 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const user = await getCurrentUser(request);
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Unauthorized access. Administrator privileges required.' },
+        { status: user ? 403 : 401 }
+      );
+    }
+
     const { id } = params;
     await query('DELETE FROM students WHERE id = $1', [id]);
     return NextResponse.json({ success: true, message: 'Student file deleted' });

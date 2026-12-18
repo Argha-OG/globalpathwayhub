@@ -2,108 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Modern Minimal Editorial Design Tokens
+ * Clean warm stone ground, crisp white surfaces, deep charcoal ink,
+ * royal emerald brand accent, and restrained amber highlights.
+ * Zero background grid lines. Soft layered shadows. 12px cards & true pills.
+ */
 @layer base {
   :root {
     --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    /* Strict Brand Colors: #144272, #3FC1C9, #F5F5F5, #FFD749 */
-    --background: 0 0% 96.1%; /* #F5F5F5 */
-    --foreground: 0 0% 5%; /* Deep Black */
 
+    --surface-ground: #FAFAF9;
+    --surface-card: #FFFFFF;
+    --surface-inset: #F5F5F4;
+    --surface-brand: #047857;
+    --surface-brand-deep: #064E3B;
+
+    --ink-primary: #111827;
+    --ink-brand: #047857;
+    --ink-muted: #57534E;
+    --ink-inverse: #FFFFFF;
+
+    --accent-emerald: #047857;
+    --accent-emerald-light: #10B981;
+    --accent-amber: #F59E0B;
+    --accent-amber-soft: #FEF3C7;
+    --accent-whatsapp: #16A34A;
+
+    --line-subtle: #E7E5E4;
+    --line-strong: #D6D3D1;
+
+    /* Semantic Tailwind/Radix Tokens */
+    --background: 60 9% 98%;          /* #FAFAF9 */
+    --foreground: 221 39% 11%;        /* #111827 */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 5%;
-
+    --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 5%;
-
-    --primary: 211 70% 26%; /* #144272 */
+    --popover-foreground: 221 39% 11%;
+    --primary: 163 94% 24%;           /* #047857 */
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 183 58% 52%; /* #3FC1C9 */
-    --secondary-foreground: 211 70% 26%;
-
-    --muted: 0 0% 93%;
-    --muted-foreground: 211 70% 26%;
-
-    --accent: 47 100% 64%; /* #FFD749 */
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 211 70% 26%;
+    --secondary: 60 5% 96%;           /* #F5F5F4 */
+    --secondary-foreground: 221 39% 11%;
+    --muted: 60 5% 96%;
+    --muted-foreground: 25 5% 32%;    /* #57534E */
+    --accent: 48 96% 89%;             /* #FEF3C7 */
+    --accent-foreground: 26 90% 26%;  /* #78350F */
+    --destructive: 347 77% 41%;
     --destructive-foreground: 0 0% 100%;
+    --border: 20 6% 90%;              /* #E7E5E4 */
+    --input: 24 6% 83%;               /* #D6D3D1 */
+    --ring: 163 94% 24%;              /* #047857 */
 
-    --border: 211 25% 86%;
-    --input: 211 25% 86%;
-    --ring: 183 58% 52%; /* #3FC1C9 */
-
-    /* User Required: Must be 8px everywhere */
-    --radius: 8px;
+    --radius: 0.75rem;
   }
 
-  .dark {
-    --background: 211 70% 18%;
-    --foreground: 0 0% 96.1%;
-
-    --card: 211 70% 22%;
-    --card-foreground: 0 0% 96.1%;
-
-    --popover: 211 70% 22%;
-    --popover-foreground: 0 0% 96.1%;
-
-    --primary: 183 58% 52%;
-    --primary-foreground: 211 70% 26%;
-
-    --secondary: 47 100% 64%;
-    --secondary-foreground: 0 0% 0%;
-
-    --muted: 211 60% 24%;
-    --muted-foreground: 0 0% 80%;
-
-    --accent: 47 100% 64%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 211 70% 26%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 211 50% 30%;
-    --input: 211 50% 30%;
-    --ring: 183 58% 52%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
-  ::selection {
-    background-color: #3FC1C9;
-    color: #144272;
-  }
-
-  /* Custom Sleek 8px Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #F5F5F5;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #144272;
-    border-radius: 8px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3FC1C9;
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
     font-family: var(--font-outfit), var(--font-bangla), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #F5F5F5;
-    /* Soft architectural grid using #144272 tone */
-    background-image: 
-      linear-gradient(to right, rgba(20,66,114, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20,66,114, 0.04) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-color: var(--surface-ground);
+    color: var(--ink-primary);
   }
 
   .tabular-nums {
@@ -111,38 +77,73 @@
   }
 }
 
-/* ── Moving gradient title ───────────────────────────────────────── */
+/* ── Moving Gradient Display Title (Charcoal → Royal Emerald → Teal) ── */
 @keyframes gradient-flow {
-  0%   { background-position: 0%   50%; }
+  0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
-  100% { background-position: 0%   50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Hairline SVG Dash Flow (zero-dep pathway line animation) ────── */
+@keyframes hairline-dash {
+  0%   { stroke-dashoffset: 32; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes hairline-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.18); }
 }
 
 @layer utilities {
-  .card-8px {
-    @apply bg-white border border-slate-200/90 rounded-lg shadow-xs transition-all duration-200 hover:border-blue-400 hover:shadow-md;
+  .card-8px,
+  .card-editorial {
+    @apply bg-white border border-[#E7E5E4] rounded-xl shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-all duration-200 hover:border-[#A7F3D0] hover:shadow-[0_12px_28px_-10px_rgba(17,24,39,0.1)];
   }
 
   .badge-8px {
-    @apply inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-lg border;
+    @apply inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full border;
   }
 
-  /* Apply to any h1/h2 to get the animated brand gradient */
+  /* Refined high-contrast animated editorial gradient */
   .gradient-title {
     background: linear-gradient(
       270deg,
-      #144272 0%,
-      #1a6fa8 20%,
-      #3FC1C9 40%,
-      #FFD749 60%,
-      #3FC1C9 80%,
-      #144272 100%
+      #111827 0%,
+      #065F46 28%,
+      #047857 52%,
+      #0F766E 76%,
+      #111827 100%
     );
-    background-size: 300% 300%;
+    background-size: 260% 260%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    animation: gradient-flow 5s ease infinite;
+    animation: gradient-flow 7s ease infinite;
+  }
+
+  .hairline-flow {
+    stroke-dasharray: 6 6;
+    animation: hairline-dash 1.8s linear infinite;
+  }
+
+  .hairline-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hairline-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-title,
+  .hairline-flow,
+  .hairline-node,
+  .animate-shine,
+  .animate-heartbeat {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

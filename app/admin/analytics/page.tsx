@@ -24,9 +24,12 @@ export default function AnalyticsManagementPage() {
     const loadAnalytics = async () => {
         try {
             setLoading(true);
-            const res = await fetch('/api/visitors').then((r) => r.json());
-            if (res.success) {
+            const r = await fetch('/api/visitors');
+            const res = await r.json().catch(() => ({}));
+            if (r.ok && res.success) {
                 setAnalytics(res.stats);
+            } else {
+                toast.error(res.message || 'Failed to load visitor analytics');
             }
         } catch (err) {
             console.error(err);

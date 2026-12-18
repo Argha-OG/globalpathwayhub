@@ -1,11 +1,25 @@
 import { NextResponse } from 'next/server';
 import { query, formatApplication } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import {
+  checkRateLimit,
+  cleanText,
+  getClientIp,
+  isValidEmail,
+  rateLimitedResponse,
+  validateUploadBuffer,
+} from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`app:${ip}`, 8, 15 * 60 * 1000);
+    if (!limit.allowed) {
+      return rateLimitedResponse(limit.retryAfterSec);
+    }
+
     const id = Date.now().toString() + Math.random().toString(36).substring(2, 8);
     const contentType = request.headers.get('content-type') || '';
 
@@ -19,31 +33,32 @@ export async function POST(request: Request) {
 
     if (contentType.includes('multipart/form-data')) {
       const formData = await request.formData();
-      fullName = (formData.get('fullName') as string) || '';
-      email = (formData.get('email') as string) || '';
-      phone = (formData.get('phone') as string) || '';
-      country = (formData.get('country') as string) || 'Bangladesh';
-      universityId = (formData.get('universityId') as string) || '';
-      courseId = (formData.get('courseId') as string) || '';
+      fullName = cleanText(formData.get('fullName'), 120);
+      email = cleanText(formData.get('email'), 254).toLowerCase();
+      phone = cleanText(formData.get('phone'), 40);
+      country = cleanText(formData.get('country'), 80) || 'Bangladesh';
+      universityId = cleanText(formData.get('universityId'), 120);
+      courseId = cleanText(formData.get('courseId'), 120);
 
       const uploadedDocs: Record<string, string> = {};
 
-      // Helper to upload files to R2 safely
       const tryUpload = async (field: string) => {
         const file = formData.get(field);
         if (file && typeof file === 'object' && 'name' in file && (file as File).size > 0) {
+          const fileObj = file as File;
+          const buffer = Buffer.from(await fileObj.arrayBuffer());
+          const check = validateUploadBuffer(buffer, fileObj.type || '', 'document', 5 * 1024 * 1024);
+          if (!check.ok) {
+            throw new Error(`Invalid file for ${field}: ${check.error}`);
+          }
           try {
             const { uploadToR2 } = await import('@/lib/r2');
-            const fileObj = file as File;
-            const buffer = Buffer.from(await fileObj.arrayBuffer());
-            const ext = fileObj.name.split('.').pop() || 'dat';
-            const safeName = fileObj.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-            const key = `applications/${Date.now()}-${safeName}`;
-            const url = await uploadToR2(buffer, key, fileObj.type || 'application/octet-stream');
+            const key = `applications/${id}-${field}.${check.ext}`;
+            const url = await uploadToR2(buffer, key, check.mime);
             uploadedDocs[field] = url;
           } catch (r2Err) {
-            console.warn(`Could not upload ${field} to R2, saving filename reference:`, r2Err);
-            uploadedDocs[field] = (file as File).name;
+            console.warn(`Could not upload ${field} to R2, saving reference only`);
+            uploadedDocs[field] = `pending_${field}.${check.ext}`;
           }
         }
       };
@@ -54,27 +69,35 @@ export async function POST(request: Request) {
       await tryUpload('passportFile');
       await tryUpload('additionalFile');
 
-      // Collect all text entries into payloadData
       formData.forEach((value, key) => {
         if (typeof value === 'string') {
-          payloadData[key] = value;
+          payloadData[cleanText(key, 60)] = cleanText(value, 1000);
         }
       });
 
       payloadData.uploadedDocuments = uploadedDocs;
     } else {
-      payloadData = await request.json();
-      fullName = payloadData.fullName || '';
-      email = payloadData.email || '';
-      phone = payloadData.phone || '';
-      country = payloadData.country || 'Bangladesh';
-      universityId = payloadData.universityId || '';
-      courseId = payloadData.courseId || '';
+      const raw = await request.json();
+      fullName = cleanText(raw?.fullName, 120);
+      email = cleanText(raw?.email, 254).toLowerCase();
+      phone = cleanText(raw?.phone, 40);
+      country = cleanText(raw?.country, 80) || 'Bangladesh';
+      universityId = cleanText(raw?.universityId, 120);
+      courseId = cleanText(raw?.courseId, 120);
+      payloadData = {
+        fullName,
+        email,
+        phone,
+        country,
+        universityId,
+        courseId,
+        notes: cleanText(raw?.notes, 2000),
+      };
     }
 
-    if (!fullName || !phone || !email) {
+    if (!fullName || !phone || !email || !isValidEmail(email)) {
       return NextResponse.json(
-        { success: false, message: 'Name, Contact Number, and Email Address are mandatory.' },
+        { success: false, message: 'Valid name, contact number, and email address are mandatory.' },
         { status: 400 }
       );
     }
@@ -85,7 +108,7 @@ export async function POST(request: Request) {
       RETURNING *
     `;
 
-    const result = await query(insertSql, [
+    await query(insertSql, [
       id,
       fullName,
       email,
@@ -97,27 +120,32 @@ export async function POST(request: Request) {
       JSON.stringify(payloadData),
     ]);
 
-    const newApplication = formatApplication(result.rows[0]);
-
     return NextResponse.json(
       {
         success: true,
         message: 'Application submitted successfully',
-        data: newApplication,
+        data: { id, status: 'pending' },
       },
       { status: 201 }
     );
   } catch (err: any) {
     console.error('Error in POST /api/applications:', err);
-    return NextResponse.json({ success: false, message: err.message }, { status: 400 });
+    const isValidation = typeof err?.message === 'string' && err.message.startsWith('Invalid file for');
+    return NextResponse.json(
+      { success: false, message: isValidation ? err.message : 'Unable to submit application.' },
+      { status: 400 }
+    );
   }
 }
 
 export async function GET(request: Request) {
   try {
     const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json({ success: false, message: 'Unauthorized access' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Unauthorized access' },
+        { status: user ? 403 : 401 }
+      );
     }
 
     const result = await query('SELECT * FROM applications ORDER BY submitted_at DESC');
@@ -125,6 +153,6 @@ export async function GET(request: Request) {
     return NextResponse.json(formatted);
   } catch (err: any) {
     console.error('Error in GET /api/applications:', err);
-    return NextResponse.json({ message: err.message }, { status: 500 });
+    return NextResponse.json({ message: 'Failed to load applications' }, { status: 500 });
   }
 }

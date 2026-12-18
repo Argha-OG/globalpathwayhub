@@ -1,7 +1,8 @@
 import { TEAM_LIST } from '@/lib/team';
+import { BANGLADESH_DIVISIONS } from '@/lib/bangladesh';
 
 export const SITE_URL = 'https://globalpathwayhub.com';
-export const SITE_NAME = 'GlobalPathwayHub';
+export const SITE_NAME = 'Global Pathway Hub';
 
 export const SOCIAL_PROFILES = [
   'https://www.facebook.com/GlobalPathwayHub',
@@ -11,7 +12,8 @@ export const SOCIAL_PROFILES = [
 ];
 
 /**
- * Generates Schema.org EducationalOrganization structured data.
+ * Generates Schema.org EducationalOrganization structured data
+ * covering all 8 divisions & 64 districts of Bangladesh.
  */
 export function getEducationalOrganizationSchema() {
   return {
@@ -19,16 +21,17 @@ export function getEducationalOrganizationSchema() {
     '@type': 'EducationalOrganization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    legalName: 'GlobalPathwayHub Education Advisory Ltd.',
+    alternateName: ['GlobalPathwayHub', 'Global Pathway Hub Bangladesh'],
+    legalName: 'Global Pathway Hub Education Advisory Ltd.',
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/globalpathwayhub-logo.png`,
-      caption: 'GlobalPathwayHub Official Logo',
+      caption: 'Global Pathway Hub Official Logo',
     },
-    image: `${SITE_URL}/globalpathwayhub-logo.png`,
+    image: `${SITE_URL}/og-image.png`,
     description:
-      'Premier international higher education consulting agency and global university admissions advisory connecting students with accredited universities across Malaysia, Canada, Australia, the UK, France, the USA, Germany, and Ireland.',
+      'Zero-fee international higher education advisory serving students across all 64 districts of Bangladesh for admissions in Malaysia, Canada, Australia, the UK, France, the USA, Germany, and Ireland. Also operates the Bangladesh Educator Partnership Program where high school and college teachers earn 25,000 BDT to 60,000 BDT per successfully enrolled student.',
     telephone: '+880 1410-555054',
     email: 'support@globalpathwayhub.com',
     sameAs: SOCIAL_PROFILES,
@@ -42,14 +45,21 @@ export function getEducationalOrganizationSchema() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '23.809391',
-      longitude: '90.368409',
+      latitude: 23.809391,
+      longitude: 90.368409,
     },
+    areaServed: [
+      { '@type': 'Country', name: 'Bangladesh' },
+      ...BANGLADESH_DIVISIONS.map((d) => ({
+        '@type': 'AdministrativeArea',
+        name: `${d.name} Division, Bangladesh`,
+      })),
+    ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
         telephone: '+880 1410-555054',
-        contactType: 'executive office & admissions advisory (Abu Siam Khan, Founder & CEO)',
+        contactType: 'admissions & teacher partnerships (Abu Siam Khan, Founder & CEO)',
         email: 'ceo@globalpathwayhub.com',
         areaServed: ['BD', 'MY', 'CA', 'AU', 'GB', 'FR', 'US', 'DE', 'IE'],
         availableLanguage: ['English', 'Bengali'],
@@ -65,7 +75,7 @@ export function getEducationalOrganizationSchema() {
       {
         '@type': 'ContactPoint',
         telephone: '+60 17-536 0551',
-        contactType: 'marketing & student operations (Shahriar Hassan, Head of Marketing)',
+        contactType: 'marketing & Malaysia operations (Shahriar Hassan, Head of Marketing)',
         email: 'hmm@globalpathwayhub.com',
         areaServed: ['BD', 'MY', 'CA', 'AU', 'GB', 'FR', 'US', 'DE', 'IE'],
         availableLanguage: ['English', 'Malay', 'Bengali'],
@@ -80,19 +90,16 @@ export function getEducationalOrganizationSchema() {
       image: `${SITE_URL}${m.image}`,
     })),
     knowsAbout: [
-      'Higher Education Admissions',
-      'Study Abroad Consulting',
-      'International University Partnerships',
-      'Student Visa Guidance',
-      'Merit Scholarship Applications',
-      'IELTS & English Language Proficiency',
+      'Study Abroad from Bangladesh',
+      'Zero-Fee University Admissions',
+      'Teacher Partnership Program Bangladesh (25,000 to 60,000 BDT)',
+      'Student Visa Filing (EMGS, CAS, PAL, Subclass 500, F-1)',
+      'Scholarship Screening & Tuition Waivers',
+      'Bangladesh 64 Districts Education Advisory',
     ],
   };
 }
 
-/**
- * Generates Schema.org WebSite with SearchAction.
- */
 export function getWebSiteSchema() {
   return {
     '@context': 'https://schema.org',
@@ -100,11 +107,11 @@ export function getWebSiteSchema() {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    alternateName: 'GlobalPathwayHub',
+    inLanguage: ['en', 'bn'],
     description:
-      'Explore accredited worldwide universities and academic programs with 1-click admissions advice.',
-    publisher: {
-      '@id': `${SITE_URL}/#organization`,
-    },
+      'Direct study abroad admissions for students across all 64 districts of Bangladesh and educator partnerships paying ৳25,000–৳60,000 BDT per student.',
+    publisher: { '@id': `${SITE_URL}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -116,9 +123,6 @@ export function getWebSiteSchema() {
   };
 }
 
-/**
- * Generates Schema.org BreadcrumbList.
- */
 export function getBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
@@ -132,9 +136,78 @@ export function getBreadcrumbSchema(items: Array<{ name: string; url: string }>)
   };
 }
 
-/**
- * Generates Schema.org ProfilePage + Person for leadership.
- */
+export function getHowToSchema(
+  name: string,
+  description: string,
+  steps: Array<{ name: string; text: string }>
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description,
+    step: steps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  };
+}
+
+export function getTeacherPartnerServiceSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Global Pathway Hub Teacher Partnership Program (Bangladesh)',
+    serviceType: 'Education Referral & Educator Partnership Program',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: { '@type': 'Country', name: 'Bangladesh' },
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'teacher',
+    },
+    description:
+      'High school, college, madrasah, and coaching center teachers across all 64 districts of Bangladesh earn 25,000 BDT to 60,000 BDT per successfully enrolled student by referring study abroad aspirants with zero investment.',
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'BDT',
+      lowPrice: 25000,
+      highPrice: 60000,
+      offerCount: 8,
+      description: 'Per-student partner honorarium paid via Bank Transfer, bKash, or Nagad.',
+      url: `${SITE_URL}/partners`,
+    },
+  };
+}
+
+export function getBangladeshAreaSchema(area: {
+  name: string;
+  division: string;
+  slug: string;
+  bnName: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Study Abroad Advisory — ${area.name} (${area.bnName}), ${area.division}, Bangladesh`,
+    serviceType: 'International University Admissions & Visa Counseling',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    url: `${SITE_URL}/bangladesh/${area.slug}`,
+    areaServed: {
+      '@type': 'City',
+      name: `${area.name}, ${area.division}, Bangladesh`,
+    },
+    description: `Zero-fee study abroad counseling for students in ${area.name} (${area.bnName}) plus educator partnerships paying ৳25,000–৳60,000 BDT per successful student.`,
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'BDT',
+      description: 'Free student counseling and direct university application submission.',
+    },
+  };
+}
+
 export function getPersonProfileSchema(slug: string) {
   const member = TEAM_LIST.find((m) => m.slug === slug);
   if (!member) return null;
@@ -147,9 +220,7 @@ export function getPersonProfileSchema(slug: string) {
       '@id': `${SITE_URL}/profile/${member.slug}#person`,
       name: member.name,
       jobTitle: member.fullRole,
-      worksFor: {
-        '@id': `${SITE_URL}/#organization`,
-      },
+      worksFor: { '@id': `${SITE_URL}/#organization` },
       email: member.email,
       telephone: member.phone,
       image: `${SITE_URL}${member.image}`,
@@ -162,9 +233,6 @@ export function getPersonProfileSchema(slug: string) {
   };
 }
 
-/**
- * Generates Schema.org FAQPage for FAQ sections.
- */
 export function getFaqSchema(faqs: Array<{ question: string; answer: string }>) {
   return {
     '@context': 'https://schema.org',
@@ -180,9 +248,6 @@ export function getFaqSchema(faqs: Array<{ question: string; answer: string }>) 
   };
 }
 
-/**
- * Generates Schema.org CollegeOrUniversity.
- */
 export function getCollegeOrUniversitySchema(uni: {
   name: string;
   country?: string;
@@ -199,7 +264,7 @@ export function getCollegeOrUniversitySchema(uni: {
     url: uni.website || `${SITE_URL}/universities/${uni.id || uni.slug}`,
     description:
       uni.description ||
-      `Accredited higher education institution in ${uni.country || 'worldwide'}. Discover admissions and programs via GlobalPathwayHub.`,
+      `Accredited higher education institution in ${uni.country || 'worldwide'}. Discover admissions and programs via Global Pathway Hub.`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: uni.city || undefined,
@@ -208,9 +273,6 @@ export function getCollegeOrUniversitySchema(uni: {
   };
 }
 
-/**
- * Generates Schema.org Course.
- */
 export function getCourseSchema(course: {
   id?: string;
   name: string;
@@ -245,4 +307,3 @@ export function getCourseSchema(course: {
       : undefined,
   };
 }
-

@@ -69,12 +69,12 @@ export default async function GuideDetailPage({
   if (!guide) {
     return (
       <div className="container mx-auto px-4 py-28 max-w-xl text-center space-y-5">
-        <h1 className="text-2xl font-black text-[#144272]">Article Not Found</h1>
+        <h1 className="text-2xl font-black text-[#111827]">Article Not Found</h1>
         <p className="text-sm text-black/70">
           The requested student guide could not be located.
         </p>
         <Link href="/guide">
-          <Button className="bg-[#144272] text-[#FFD749] rounded-lg text-xs font-bold uppercase tracking-wider px-5 h-10">
+          <Button className="bg-[#111827] text-[#FBBF24] rounded-lg text-xs font-bold uppercase tracking-wider px-5 h-10">
             Back to All Guides
           </Button>
         </Link>
@@ -94,10 +94,10 @@ export default async function GuideDetailPage({
   return (
     <div className="container mx-auto px-4 py-10 pt-28 max-w-4xl space-y-8 pb-24" style={{ color: '#000000' }}>
       {/* Navigation Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-[#144272]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-[#111827]">
         <Link
           href="/guide"
-          className="inline-flex items-center gap-1.5 hover:text-[#3FC1C9] transition-colors"
+          className="inline-flex items-center gap-1.5 hover:text-[#10B981] transition-colors"
         >
           <FaArrowLeft className="h-3 w-3" />
           Back to Student Guides
@@ -109,7 +109,7 @@ export default async function GuideDetailPage({
           <a href={shareHref} target="_blank" rel="noopener noreferrer">
             <Button
               type="button"
-              className="h-8 px-3 rounded-lg text-xs font-bold bg-[#3FC1C9] hover:bg-[#34b0b8] text-[#144272] gap-1.5"
+              className="h-8 px-3 rounded-lg text-xs font-bold bg-[#10B981] hover:bg-[#059669] text-[#111827] gap-1.5"
             >
               <FaWhatsapp className="h-3.5 w-3.5" />
               Share
@@ -119,9 +119,9 @@ export default async function GuideDetailPage({
       </div>
 
       {/* Article Container */}
-      <article className="bg-white border border-[#144272]/20 rounded-lg overflow-hidden shadow-sm">
+      <article className="bg-white border border-[#111827]/20 rounded-lg overflow-hidden shadow-sm">
         {guide.coverImage ? (
-          <div className="relative aspect-[16/9] bg-[#F5F5F5] border-b border-[#144272]/15">
+          <div className="relative aspect-[16/9] bg-[#F5F5F4] border-b border-[#111827]/15">
             <img
               src={guide.coverImage}
               alt={guide.title}
@@ -130,38 +130,38 @@ export default async function GuideDetailPage({
             />
           </div>
         ) : (
-          <div className="h-2 bg-[#144272] w-full" />
+          <div className="h-2 bg-[#111827] w-full" />
         )}
 
         <div className="p-6 sm:p-10 space-y-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-lg bg-[#FFD749] text-[#144272] text-xs font-black uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-lg bg-[#FBBF24] text-[#111827] text-xs font-black uppercase tracking-wider">
               {guide.category}
             </span>
             {guide.country && guide.country !== 'Global' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F5F5F5] text-[#144272] text-xs font-bold border border-[#144272]/20">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F5F5F4] text-[#111827] text-xs font-bold border border-[#111827]/20">
                 <CountryFlag country={guide.country} size="xs" />
                 <span>{guide.country}</span>
               </span>
             )}
-            <span className="text-xs font-mono text-black/55 px-2 py-1 bg-[#F5F5F5] rounded-lg">
+            <span className="text-xs font-mono text-black/55 px-2 py-1 bg-[#F5F5F4] rounded-lg">
               {guide.readTime}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black text-[#144272] tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#111827] tracking-tight leading-tight">
             {guide.title}
           </h1>
 
           {guide.excerpt && (
-            <p className="text-base sm:text-lg text-black/80 font-medium leading-relaxed border-l-4 border-[#3FC1C9] pl-4">
+            <p className="text-base sm:text-lg text-black/80 font-medium leading-relaxed border-l-4 border-[#10B981] pl-4">
               {guide.excerpt}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 py-3 border-y border-[#144272]/15 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3 border-y border-[#111827]/15 text-xs">
             <div>
-              <span className="font-black text-[#144272]">{guide.authorName}</span>
+              <span className="font-black text-[#111827]">{guide.authorName}</span>
               {guide.authorRole && (
                 <span className="text-black/60 ml-2">• {guide.authorRole}</span>
               )}
@@ -176,15 +176,15 @@ export default async function GuideDetailPage({
           </div>
 
           {Array.isArray(guide.images) && guide.images.length > 0 && (
-            <div className="pt-6 border-t border-[#144272]/15 space-y-3">
-              <h3 className="text-sm font-black uppercase tracking-wider text-[#144272]">
+            <div className="pt-6 border-t border-[#111827]/15 space-y-3">
+              <h3 className="text-sm font-black uppercase tracking-wider text-[#111827]">
                 Visual Reference Gallery
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {guide.images.map((img, idx) => (
                   <figure
                     key={idx}
-                    className="rounded-lg overflow-hidden border border-[#144272]/20 bg-[#F5F5F5]"
+                    className="rounded-lg overflow-hidden border border-[#111827]/20 bg-[#F5F5F4]"
                   >
                     <img
                       src={img.url}
@@ -207,12 +207,12 @@ export default async function GuideDetailPage({
       </article>
 
       {/* Advisory Consultation Box */}
-      <div className="bg-[#144272] text-white rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border border-[#3FC1C9]/30">
+      <div className="bg-[#064E3B] text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border border-[#10B981]/30">
         <div className="space-y-1">
-          <h3 className="text-lg font-black text-[#FFD749]">
+          <h3 className="text-lg font-black text-[#FBBF24]">
             Need Personalized Help With Your Study Plan?
           </h3>
-          <p className="text-xs sm:text-sm text-[#F5F5F5]/85">
+          <p className="text-xs sm:text-sm text-[#F5F5F4]/85">
             Discuss destination living costs, university shortlisting, and visa preparation directly with our counselors.
           </p>
         </div>
@@ -224,13 +224,13 @@ export default async function GuideDetailPage({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button className="bg-[#FFD749] hover:bg-[#FFD749]/90 text-[#144272] font-black rounded-lg h-10 px-4 text-xs uppercase tracking-wider gap-1.5">
+            <Button className="bg-[#FBBF24] hover:bg-[#FBBF24]/90 text-[#111827] font-black rounded-lg h-10 px-4 text-xs uppercase tracking-wider gap-1.5">
               <FaWhatsapp className="h-4 w-4" />
               Ask on WhatsApp
             </Button>
           </a>
           <Link href="/universities">
-            <Button className="bg-[#3FC1C9] hover:bg-[#34b0b8] text-[#144272] font-bold rounded-lg h-10 px-4 text-xs uppercase tracking-wider">
+            <Button className="bg-[#10B981] hover:bg-[#059669] text-[#111827] font-bold rounded-lg h-10 px-4 text-xs uppercase tracking-wider">
               Browse Universities
             </Button>
           </Link>
@@ -241,10 +241,10 @@ export default async function GuideDetailPage({
       {related.length > 0 && (
         <div className="space-y-4 pt-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-[#144272]">More Student Guides</h2>
+            <h2 className="text-xl font-black text-[#111827]">More Student Guides</h2>
             <Link
               href="/guide"
-              className="text-xs font-bold text-[#144272] hover:text-[#3FC1C9] inline-flex items-center gap-1 uppercase tracking-wider"
+              className="text-xs font-bold text-[#111827] hover:text-[#10B981] inline-flex items-center gap-1 uppercase tracking-wider"
             >
               All Guides <FaArrowRight className="h-3 w-3" />
             </Link>
@@ -254,13 +254,13 @@ export default async function GuideDetailPage({
               <Link
                 key={item.id}
                 href={`/guide/${encodeURIComponent(item.slug)}`}
-                className="bg-white border border-[#144272]/20 hover:border-[#3FC1C9] rounded-lg p-4 flex flex-col justify-between space-y-3 transition-all group"
+                className="bg-white border border-[#111827]/20 hover:border-[#10B981] rounded-lg p-4 flex flex-col justify-between space-y-3 transition-all group"
               >
                 <div className="space-y-2">
-                  <span className="inline-block px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] text-[10px] font-bold uppercase border border-[#144272]/15">
+                  <span className="inline-block px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] text-[10px] font-bold uppercase border border-[#111827]/15">
                     {item.category}
                   </span>
-                  <h3 className="text-sm font-black text-[#144272] group-hover:text-[#3FC1C9] transition-colors line-clamp-2">
+                  <h3 className="text-sm font-black text-[#111827] group-hover:text-[#10B981] transition-colors line-clamp-2">
                     {item.title}
                   </h3>
                 </div>

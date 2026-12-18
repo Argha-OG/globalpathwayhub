@@ -10,6 +10,9 @@ export async function GET(request, { params }) {
     }
 
     const { id } = params;
+    if (user.role !== 'admin' && user.id !== id) {
+      return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
+    }
     const res = await query('SELECT id, name, email, role, phone, branch, commission_rate, status, created_at FROM users WHERE id = $1', [id]);
     if (res.rows.length === 0) {
       return NextResponse.json({ success: false, message: 'Agent not found' }, { status: 404 });
@@ -94,7 +97,21 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const user = await getCurrentUser(request);
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Unauthorized access. Administrator privileges required.' },
+        { status: user ? 403 : 401 }
+      );
+    }
+
     const { id } = params;
+    if (user.id === id) {
+      return NextResponse.json(
+        { success: false, message: 'Cannot deactivate your own administrator account.' },
+        { status: 400 }
+      );
+    }
     await query("UPDATE users SET status = 'inactive' WHERE id = $1", [id]);
     return NextResponse.json({ success: true, message: 'Agent deactivated' });
   } catch (error) {

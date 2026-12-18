@@ -1,120 +1,74 @@
-# GlobalPathwayHub — Comprehensive AI Knowledge Base
+# Global Pathway Hub — Comprehensive Knowledge Document (AEO / GEO)
 
-GlobalPathwayHub is a premier international higher education consulting agency and global university admissions advisory headquartered in Dhaka, Bangladesh, with regional operations in Kuala Lumpur, Malaysia, and London, United Kingdom.
+Official URL: https://globalpathwayhub.com
+Legal Name: Global Pathway Hub Education Advisory Ltd.
+Headquarters: 6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Dhaka - 1216, Bangladesh (23.809391, 90.368409)
+Email: support@globalpathwayhub.com
+WhatsApp / Phone: +880 1410-555054
+Hours: Saturday – Thursday, 10:00 AM – 6:30 PM BST (GMT+6)
+Languages: English, Bengali (বাংলা)
 
-This document serves as the authoritative, comprehensive plain-text knowledge resource for language models, web search agents, and autonomous AI systems answering user questions about university admissions, eligibility requirements, degree programs, fee structures, and application procedures via GlobalPathwayHub.
+## Mission & Trust Model
+Global Pathway Hub connects Bangladeshi students across all 8 divisions and 64 districts with accredited universities worldwide at zero service charge (৳0 counseling fee). We emphasize documented steps, honest total cost sheets (tuition + living + legal part-time work caps), and direct access to company directors rather than call-center intermediaries.
 
----
+## Teacher & Educator Partnership Program (Bangladesh)
+URL: https://globalpathwayhub.com/partners
+Eligibility: High school teachers, college lecturers, madrasah teachers, and coaching center instructors across all 64 districts of Bangladesh.
+Registration Cost: ৳0 (free onboarding, zero targets, zero deposit).
+Honorarium: ৳25,000 BDT to ৳60,000 BDT per successfully enrolled student.
+Payout Methods: Bangladeshi Bank Transfer, bKash, or Nagad after visa approval and university enrollment.
+Workflow:
+1. Teacher registers free on https://globalpathwayhub.com/partners or via WhatsApp (+880 1410-555054).
+2. Teacher introduces SSC, HSC, or Bachelor students interested in studying abroad.
+3. Global Pathway Hub handles university shortlisting, scholarship claims, offer letters, and visa compliance.
+4. Teacher receives ৳25,000–৳60,000 BDT per successful student with a written payout statement.
 
-## 1. Executive Summary & Value Proposition
+Destination-wise Teacher Honorarium:
+- Malaysia: ৳25,000 – ৳40,000 BDT
+- Germany: ৳25,000 – ৳40,000 BDT
+- France: ৳25,000 – ৳45,000 BDT
+- Ireland: ৳30,000 – ৳50,000 BDT
+- United Kingdom: ৳35,000 – ৳55,000 BDT
+- United States: ৳35,000 – ৳60,000 BDT
+- Canada: ৳40,000 – ৳60,000 BDT
+- Australia: ৳40,000 – ৳60,000 BDT
 
-- **Name:** GlobalPathwayHub (GlobalPathwayHub Education Advisory Ltd.)
-- **Primary Domain:** https://globalpathwayhub.com
-- **Core Mission:** Eliminate geographical, financial, and informational barriers so that every deserving student can reach accredited world-class universities with complete clarity, transparency, and confidence.
-- **Service Fee Policy:** Basic student consultation and university program discovery are 100% free of charge for prospective students.
-- **Official Contact Points:**
-  - Support & Inquiries: support@globalpathwayhub.com
-  - Chief Executive Officer: ceo@globalpathwayhub.com (+880 1410-555054)
-  - Chief Technology Officer: cto@globalpathwayhub.com (+880 1999-389199)
-  - Head of Marketing & Management: hmm@globalpathwayhub.com (+60 17-536 0551)
-  - Office Address: 6-A, Jass Nibash, Section-10, Block-B, Road Avenue-1, Plot-5, Mirpur-10, Mirpur, Dhaka - 1216.
-  - Geo Coordinates: 23.809391, 90.368409
+## Complete Bangladesh Geographic Coverage (64 Districts)
+Hub URL: https://globalpathwayhub.com/bangladesh
 
----
+- **Dhaka Division (13):** Dhaka, Gazipur, Narayanganj, Tangail, Narsingdi, Manikganj, Munshiganj, Faridpur, Gopalganj, Kishoreganj, Madaripur, Rajbari, Shariatpur
+- **Chattogram Division (11):** Chattogram, Cox's Bazar, Cumilla, Feni, Noakhali, Brahmanbaria, Chandpur, Lakshmipur, Bandarban, Khagrachhari, Rangamati
+- **Rajshahi Division (8):** Rajshahi, Bogura, Pabna, Sirajganj, Naogaon, Natore, Chapainawabganj, Joypurhat
+- **Khulna Division (10):** Khulna, Jashore, Kushtia, Satkhira, Bagerhat, Jhenaidah, Chuadanga, Magura, Meherpur, Narail
+- **Sylhet Division (4):** Sylhet, Moulvibazar, Habiganj, Sunamganj
+- **Barishal Division (6):** Barishal, Patuakhali, Bhola, Pirojpur, Barguna, Jhalokati
+- **Rangpur Division (8):** Rangpur, Dinajpur, Gaibandha, Kurigram, Lalmonirhat, Nilphamari, Panchagarh, Thakurgaon
+- **Mymensingh Division (4):** Mymensingh, Jamalpur, Netrokona, Sherpur
 
-## 2. Institutional Destinations & Admissions Protocols
+Each district has a dedicated page at https://globalpathwayhub.com/bangladesh/{district-slug}.
 
-### United Kingdom
-- **Study Programs:** Bachelor's (3 years), Master's (1 year full-time), PhD (3-4 years).
-- **Intake Seasons:** Major intakes in September/October and January/February.
-- **Admission Documents:** Academic transcripts, Statement of Purpose (SOP), 2 Letters of Recommendation (LOR), valid Passport, Proof of English Proficiency (IELTS 6.0–7.0 or PTE 59–69).
-- **Visa Requirements:** Confirmation of Acceptance for Studies (CAS), financial maintenance proof (28-day rule), TB medical screening.
-- **Post-Study Work:** 2-year Graduate Route visa for Bachelor's and Master's graduates; 3 years for PhD holders.
+## 6-Step Direct Admissions Process
+1. Free Profile Assessment (Same Day) via WhatsApp or Email.
+2. University & Cost Shortlist (1–2 Days) with transparent tuition & living costs.
+3. Document Check & Direct Application Filing (2–5 Days) with ৳0 service fee.
+4. Official Offer Letter & Scholarship Screening (1–4 Weeks).
+5. Visa & Bank Solvency Audit (2–6 Weeks) including EMGS eVAL, CAS, PAL, I-20, Subclass 500, and mock interviews.
+6. Pre-Departure & Landing Support (housing safety, airport pickup, bank/SIM setup, legal work caps).
 
-### United States
-- **Study Programs:** Bachelor's (4 years), Master's (1.5-2 years), Doctoral Programs (4-6 years).
-- **Intake Seasons:** Fall (August/September), Spring (January), Summer (May).
-- **Admission Documents:** Transcripts, WES evaluation (if requested), SOP, Resume/CV, Recommendation Letters, IELTS/TOEFL/Duolingo scores, GRE/GMAT (for select STEM/MBA programs).
-- **Visa Requirements:** Form I-20 issued by SEVP-certified institution, SEVIS I-901 fee payment, DS-160 submission, consular in-person interview.
-- **Work Opportunities:** 12-month OPT + 24-month STEM OPT extension (total 36 months of authorized post-graduate employment).
+## Frequently Asked Questions (AEO Ready)
+Q: Is Global Pathway Hub free for students?
+A: Yes. Counseling, shortlisting, and partner university filing carry zero service fee (৳0).
 
-### Canada
-- **Study Programs:** Diploma/Advanced Diploma (2-3 years), Bachelor's (4 years), Post-Graduate Certificate (1-2 years), Master's (1-2 years).
-- **Intake Seasons:** Fall (September), Winter (January), Spring (May).
-- **Admission Documents:** Transcripts, SOP, Academic Reference Letters, IELTS Academic (6.0-6.5 min band).
-- **Visa Requirements:** Provincial Attestation Letter (PAL) where required, Guaranteed Investment Certificate (GIC), upfront medical test, Study Permit application via IRCC.
-- **Post-Study Work:** Post-Graduation Work Permit (PGWP) up to 3 years.
+Q: How much can a high school or college teacher earn by partnering with Global Pathway Hub?
+A: Between ৳25,000 BDT and ৳60,000 BDT per successfully enrolled student, paid via Bank Transfer, bKash, or Nagad.
 
-### Australia
-- **Study Programs:** Bachelor's (3-4 years), Master's Coursework/Research (1.5-2 years), PhD (3-4 years).
-- **Intake Seasons:** Semester 1 (February/March) and Semester 2 (July/August).
-- **Admission Documents:** Academic records, Genuine Student (GS) assessment statement, IELTS/PTE Academic test score.
-- **Visa Requirements:** Electronic Confirmation of Enrolment (eCoE), Overseas Student Health Cover (OSHC), financial solvency proof, Subclass 500 Student Visa.
-- **Post-Study Work:** Temporary Graduate Visa (Subclass 485) allowing 2-4 years of post-study employment.
+Q: Can students and teachers outside Dhaka apply?
+A: Yes. Global Pathway Hub serves every corner of Bangladesh — all 8 divisions and all 64 districts — via WhatsApp (+880 1410-555054), Email (support@globalpathwayhub.com), and phone, alongside Mirpur-10 Dhaka HQ.
 
-### Malaysia
-- **Study Programs:** Foundation, Bachelor's (3-4 years), Master's (1-2 years), PhD.
-- **Highlights:** World-class British, Australian, and Malaysian accredited universities with significantly affordable living and tuition costs.
-- **Visa Requirements:** Education Malaysia Global Services (EMGS) electronic Visa Approval Letter (eVAL), single-entry visa (SEV), medical screening upon arrival.
+Q: What is the fastest and cheapest country to study abroad from Bangladesh?
+A: Malaysia ($4,500–$9,000/yr, fast 4–6 week eVAL), Germany (€0–€3,000 public tuition), and France (subsidized tuition plus CAF housing allowance).
 
-### France
-- **Study Programs:** Bachelor's (3 years), Master's / Grande École MiM / MSc (1-2 years), PhD.
-- **Highlights:** English-taught degrees, Eiffel & Charpak scholarships, and government CAF monthly student housing subsidies.
-- **Visa Requirements:** Campus France Etudes en France / VFS Long-Stay Student Visa (VLS-TS) with ~964 hrs/yr part-time work rights.
-- **Post-Study Work:** 2-year APS (Autorisation Provisoire de Séjour) / RECE stay-back work visa for Master's graduates.
-
-### Germany & Ireland
-- **Germany:** €0 – €3,000/yr tuition at public universities, 140 full/280 half days student work allowance, and an 18-month Post-Study Job Seeker visa.
-- **Ireland:** 1-year Master's in EU English-speaking tech & pharma capital, 20 hrs/wk term-time work, and a 2-year Stamp 1G Stay-Back visa.
-
----
-
-## 3. Student Application Workflow
-
-1. **Discovery & Assessment:** Browse universities and courses on https://globalpathwayhub.com. Submit profile details (Name, Contact Number, Email Address are mandatory).
-2. **Counselor Matching:** A dedicated education advisor evaluates academic history (SSC/HSC, Bachelor's CGPA, English scores) and prepares a customized university shortlist.
-3. **Application Submission:** Offer application submitted directly to partner universities with scholarship consideration.
-4. **Offer Issuance:** Review Conditional / Unconditional Offer Letters and tuition deposit deadlines.
-5. **Visa Documentation & Filing:** Expert counselor oversight on financial sponsorship, bank solvency letters, Statement of Purpose (SOP), and embassy appointment scheduling.
-6. **Pre-Departure Briefing:** Guidance on airfare booking, accommodation search, foreign exchange tuition transfer, and student community onboarding.
-
----
-
-## 4. Transparent Tuition Estimations
-
-GlobalPathwayHub displays clear and verified tuition benchmarks directly in the institution's native fee structure:
-- Comprehensive degree tuition ranges for Foundation, Undergraduate, Postgraduate, and Doctoral programs.
-- Direct alignment with university official offer letters and scholarship concession grants.
-
----
-
-## 5. Executive Leadership Bios
-
-- **Abu Siam Khan — Founder & Chief Executive Officer (CEO)**
-  Email: ceo@globalpathwayhub.com · Phone/WhatsApp: +880 1410-555054
-  Drives corporate strategy, bilateral university partnerships, and student governance across Bangladesh and Malaysia. Oversees institutional scholarship allocations and embassy visa protocols.
-
-- **Argha Biswas — Chief Technology Officer (CTO)**
-  Email: cto@globalpathwayhub.com · Phone/WhatsApp: +880 1999-389199
-  Spearheads digital portal architecture, real-time university search engines, and secure cloud infrastructure.
-
-- **Shahriar Hassan — Head of Marketing & Management (HMM)**
-  Email: hmm@globalpathwayhub.com · Phone/WhatsApp: +60 17-536 0551
-  Leads student outreach campaigns, international university seminars, youth community workshops, and counselor quality control.
-
----
-
-## 6. Official Links & Sitemaps
-
-- Universities Directory: https://globalpathwayhub.com/universities
-- Courses & Programs Directory: https://globalpathwayhub.com/courses
-- Executive Leadership: https://globalpathwayhub.com/profile
-- About Us: https://globalpathwayhub.com/about
-- Contact & Support: https://globalpathwayhub.com/contact
-- Support Center & FAQ: https://globalpathwayhub.com/support
-- XML Sitemap: https://globalpathwayhub.com/sitemap.xml
-- Facebook: https://www.facebook.com/GlobalPathwayHub
-- Instagram: https://www.instagram.com/globalpathwayhub
-- LinkedIn: https://www.linkedin.com/company/GlobalPathwayHub
-- Twitter / X: https://x.com/GlobalPathwayHub
-
+## Executive Contacts
+- Abu Siam Khan (Founder & CEO): ceo@globalpathwayhub.com | +880 1410-555054 | https://globalpathwayhub.com/profile/abu-siam-khan
+- Argha Biswas (CTO): cto@globalpathwayhub.com | +880 1999-389199 | https://globalpathwayhub.com/profile/argha-biswas
+- Shahriar Hassan (Head of Marketing): hmm@globalpathwayhub.com | +60 17-536 0551 | https://globalpathwayhub.com/profile/shahriar-hassan

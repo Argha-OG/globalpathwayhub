@@ -177,14 +177,14 @@ export default function UniversityDossierModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-[#144272]/60 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+                className="fixed inset-0 bg-[#111827]/60 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
                 onClick={onClose}
             />
 
             {/* Modal Dialog Content */}
-            <div className="relative w-full max-w-4xl bg-white rounded-lg shadow-2xl border border-[#144272]/20 overflow-hidden z-10 flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
+            <div className="relative w-full max-w-4xl bg-white rounded-lg shadow-2xl border border-[#111827]/20 overflow-hidden z-10 flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
                 {/* Header Banner */}
-                <div className="relative bg-[#144272] text-white p-6 sm:p-8 flex-shrink-0">
+                <div className="relative bg-[#111827] text-white p-6 sm:p-8 flex-shrink-0">
                     <button
                         onClick={onClose}
                         className="absolute top-4 right-4 h-9 w-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none"
@@ -198,12 +198,12 @@ export default function UniversityDossierModal({
                             <span
                                 className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-semibold uppercase tracking-wider ${
                                     status.toLowerCase() === 'active'
-                                        ? 'bg-[#3FC1C9]/20 text-[#3FC1C9] border border-[#3FC1C9]/40'
+                                        ? 'bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40'
                                         : 'bg-white/10 text-white border border-white/20'
                                 }`}
                             >
                                 {status.toLowerCase() === 'active' ? (
-                                    <FaCircleCheck className="h-3 w-3 text-[#3FC1C9]" />
+                                    <FaCircleCheck className="h-3 w-3 text-[#10B981]" />
                                 ) : (
                                     <FaCircleXmark className="h-3 w-3 text-white" />
                                 )}
@@ -212,27 +212,27 @@ export default function UniversityDossierModal({
                         )}
 
                         {recognition && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-semibold bg-[#FFD749] text-black border border-[#144272]/20">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-semibold bg-[#FBBF24] text-black border border-[#111827]/20">
                                 <FaAward className="h-3 w-3 text-black" />
                                 Nationally {recognition}
                             </span>
                         )}
 
                         {level && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-semibold bg-white/15 text-[#FFD749] border border-white/20 capitalize">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-semibold bg-white/15 text-[#FBBF24] border border-white/20 capitalize">
                                 <FaBuildingColumns className="h-3 w-3" />
                                 {level.replace(/_/g, ' ')}
                             </span>
                         )}
 
                         {institutionType && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-medium bg-white/10 text-[#F5F5F5] capitalize">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-lg text-xs font-medium bg-white/10 text-[#F5F5F4] capitalize">
                                 {institutionType.replace(/_/g, ' ')}
                             </span>
                         )}
 
                         {apiId && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-mono bg-[#3FC1C9]/20 text-[#3FC1C9]">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#10B981]/20 text-[#A7F3D0] border border-[#10B981]/40">
                                 ID #{apiId}
                             </span>
                         )}
@@ -242,16 +242,16 @@ export default function UniversityDossierModal({
                         {name}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#F5F5F5]/80">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#F5F5F4]/80">
                         <span className="inline-flex items-center gap-1.5">
-                            <FaLocationDot className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                            <FaLocationDot className="h-3.5 w-3.5 text-[#10B981]" />
                             {[city, state, regionCode, country].filter(Boolean).join(', ') || country}
                             {countryCode && <span className="opacity-75">({countryCode})</span>}
                         </span>
 
                         {founded && (
                             <span className="inline-flex items-center gap-1.5">
-                                <FaLandmark className="h-3.5 w-3.5 text-[#3FC1C9]" />
+                                <FaLandmark className="h-3.5 w-3.5 text-[#10B981]" />
                                 Founded {founded} ({new Date().getFullYear() - Number(founded)} yrs established)
                             </span>
                         )}
@@ -259,11 +259,11 @@ export default function UniversityDossierModal({
 
                     {/* Alternate Names / Aliases */}
                     {aliases && aliases.length > 0 && (
-                        <div className="mt-4 pt-3 border-t border-white/15 text-xs text-[#F5F5F5]/80">
+                        <div className="mt-4 pt-3 border-t border-white/15 text-xs text-[#F5F5F4]/80">
                             <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="font-semibold text-white/90">Aliases &amp; Schools ({aliases.length}):</span>
                                 {(showAllAliases ? aliases : aliases.slice(0, 5)).map((alias: string, i: number) => (
-                                    <span key={i} className="px-2 py-0.5 rounded-lg bg-white/10 text-[11px] text-[#FFD749]">
+                                    <span key={i} className="px-2 py-0.5 rounded-lg bg-white/10 text-[11px] text-[#FBBF24]">
                                         {alias}
                                     </span>
                                 ))}
@@ -271,7 +271,7 @@ export default function UniversityDossierModal({
                                     <button
                                         type="button"
                                         onClick={() => setShowAllAliases(!showAllAliases)}
-                                        className="text-[11px] font-bold text-[#FFD749] hover:underline ml-1 cursor-pointer"
+                                        className="text-[11px] font-bold text-[#FBBF24] hover:underline ml-1 cursor-pointer"
                                     >
                                         {showAllAliases ? 'Show less' : `+${aliases.length - 5} more`}
                                     </button>
@@ -286,13 +286,13 @@ export default function UniversityDossierModal({
                     {/* Primary Key Performance Indicators Ribbon */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                         {/* Tuition Card */}
-                        <div className="p-4 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 flex flex-col justify-between">
+                        <div className="p-4 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 flex flex-col justify-between">
                             <span className="text-[11px] font-semibold text-black/60 uppercase tracking-wider flex items-center gap-1">
-                                <FaDollarSign className="h-3 w-3 text-[#144272]" />
+                                <FaDollarSign className="h-3 w-3 text-[#111827]" />
                                 Annual Tuition
                             </span>
                             <div className="mt-2">
-                                <span className="text-xl sm:text-2xl font-black text-[#144272]">
+                                <span className="text-xl sm:text-2xl font-black text-[#111827]">
                                     {tuition ? `$${Number(tuition).toLocaleString()}` : 'Contact Agency'}
                                 </span>
                                 {tuition && <span className="text-[10px] text-black/50 block">/ academic year</span>}
@@ -300,13 +300,13 @@ export default function UniversityDossierModal({
                         </div>
 
                         {/* Enrollment Card */}
-                        <div className="p-4 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 flex flex-col justify-between">
+                        <div className="p-4 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 flex flex-col justify-between">
                             <span className="text-[11px] font-semibold text-black/60 uppercase tracking-wider flex items-center gap-1">
-                                <FaUsers className="h-3 w-3 text-[#144272]" />
+                                <FaUsers className="h-3 w-3 text-[#111827]" />
                                 Total Enrollment
                             </span>
                             <div className="mt-2">
-                                <span className="text-xl sm:text-2xl font-black text-[#144272]">
+                                <span className="text-xl sm:text-2xl font-black text-[#111827]">
                                     {enrollment ? Number(enrollment).toLocaleString() : 'N/A'}
                                 </span>
                                 {enrollmentYear && (
@@ -316,13 +316,13 @@ export default function UniversityDossierModal({
                         </div>
 
                         {/* Student to Faculty Ratio */}
-                        <div className="p-4 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 flex flex-col justify-between">
+                        <div className="p-4 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 flex flex-col justify-between">
                             <span className="text-[11px] font-semibold text-black/60 uppercase tracking-wider flex items-center gap-1">
-                                <FaGraduationCap className="h-3 w-3 text-[#144272]" />
+                                <FaGraduationCap className="h-3 w-3 text-[#111827]" />
                                 Student / Faculty
                             </span>
                             <div className="mt-2">
-                                <span className="text-xl sm:text-2xl font-black text-[#144272]">
+                                <span className="text-xl sm:text-2xl font-black text-[#111827]">
                                     {studentFacultyRatio ? studentFacultyRatio : 'Standard'}
                                 </span>
                                 <span className="text-[10px] text-black/50 block">Mentorship Ratio</span>
@@ -330,13 +330,13 @@ export default function UniversityDossierModal({
                         </div>
 
                         {/* Research Output Card */}
-                        <div className="p-4 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 flex flex-col justify-between">
+                        <div className="p-4 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 flex flex-col justify-between">
                             <span className="text-[11px] font-semibold text-black/60 uppercase tracking-wider flex items-center gap-1">
-                                <FaBookOpen className="h-3 w-3 text-[#144272]" />
+                                <FaBookOpen className="h-3 w-3 text-[#111827]" />
                                 Research Output
                             </span>
                             <div className="mt-2">
-                                <span className="text-xl sm:text-2xl font-black text-[#144272]">
+                                <span className="text-xl sm:text-2xl font-black text-[#111827]">
                                     {researchOutput
                                         ? Number(researchOutput) > 1000000
                                             ? `${(Number(researchOutput) / 1000000).toFixed(2)}M`
@@ -348,13 +348,13 @@ export default function UniversityDossierModal({
                         </div>
 
                         {/* Academic Duration Card */}
-                        <div className="p-4 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 flex flex-col justify-between col-span-2 sm:col-span-1">
+                        <div className="p-4 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 flex flex-col justify-between col-span-2 sm:col-span-1">
                             <span className="text-[11px] font-semibold text-black/60 uppercase tracking-wider flex items-center gap-1">
-                                <FaClock className="h-3 w-3 text-[#144272]" />
+                                <FaClock className="h-3 w-3 text-[#111827]" />
                                 Typical Length
                             </span>
                             <div className="mt-2">
-                                <span className="text-xl sm:text-2xl font-black text-[#144272]">
+                                <span className="text-xl sm:text-2xl font-black text-[#111827]">
                                     {years || '3-4 Years'}
                                 </span>
                                 <span className="text-[10px] text-black/50 block">Degree Completion</span>
@@ -364,20 +364,20 @@ export default function UniversityDossierModal({
 
                     {/* In-State vs Out-of-State Tuition breakdown */}
                     {(tuitionInState || tuitionOutState) && (
-                        <div className="p-4 rounded-lg bg-[#3FC1C9]/15 border border-[#3FC1C9]/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div className="p-4 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div className="text-xs">
-                                <span className="font-bold text-[#144272]">Tuition Breakdown: </span>
+                                <span className="font-bold text-[#111827]">Tuition Breakdown: </span>
                                 <span className="text-black/70">Published official annual tuition rates:</span>
                             </div>
                             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
                                 {tuitionInState && (
                                     <span className="text-black/80">
-                                        In-State: <strong className="text-[#144272]">${Number(tuitionInState).toLocaleString()}</strong>
+                                        In-State: <strong className="text-[#111827]">${Number(tuitionInState).toLocaleString()}</strong>
                                     </span>
                                 )}
                                 {tuitionOutState && (
-                                    <span className="text-[#144272] bg-white px-2.5 py-1 rounded-lg border border-[#144272]/20">
-                                        International / Out-of-State: <strong className="text-[#144272]">${Number(tuitionOutState).toLocaleString()}</strong>
+                                    <span className="text-[#111827] bg-white px-2.5 py-1 rounded-lg border border-[#111827]/20">
+                                        International / Out-of-State: <strong className="text-[#111827]">${Number(tuitionOutState).toLocaleString()}</strong>
                                     </span>
                                 )}
                             </div>
@@ -387,17 +387,17 @@ export default function UniversityDossierModal({
                     {/* Degree Types & Programs Offered */}
                     {degreeTypes && degreeTypes.length > 0 && (
                         <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-[#144272] uppercase tracking-wider flex items-center gap-2">
-                                <FaGraduationCap className="h-4 w-4 text-[#3FC1C9]" />
+                            <h3 className="text-sm font-bold text-[#111827] uppercase tracking-wider flex items-center gap-2">
+                                <FaGraduationCap className="h-4 w-4 text-[#10B981]" />
                                 Available Degree Levels &amp; Programs ({degreeTypes.length})
                             </h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                                 {degreeTypes.map((deg: string, idx: number) => (
                                     <div
                                         key={idx}
-                                        className="flex items-center gap-2.5 p-3 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 text-xs font-medium text-black hover:border-[#3FC1C9] transition-colors"
+                                        className="flex items-center gap-2.5 p-3 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 text-xs font-medium text-black hover:border-[#10B981] transition-colors"
                                     >
-                                        <div className="h-6 w-6 rounded-lg bg-[#3FC1C9]/20 text-[#144272] flex items-center justify-center flex-shrink-0 text-[10px] font-bold">
+                                        <div className="h-6 w-6 rounded-lg bg-[#10B981]/20 text-[#111827] flex items-center justify-center flex-shrink-0 text-[10px] font-bold">
                                             ✓
                                         </div>
                                         <span>{deg}</span>
@@ -410,9 +410,9 @@ export default function UniversityDossierModal({
                     {/* Campus Geographic & Coordinates Section */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Physical Address & Location */}
-                        <div className="p-5 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 space-y-3">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#144272] flex items-center gap-2">
-                                <FaLocationDot className="h-4 w-4 text-[#144272]" />
+                        <div className="p-5 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 space-y-3">
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#111827] flex items-center gap-2">
+                                <FaLocationDot className="h-4 w-4 text-[#111827]" />
                                 Campus Location &amp; Coordinates
                             </h4>
 
@@ -438,13 +438,13 @@ export default function UniversityDossierModal({
                                 </p>
                                 {(timezone || timezoneIana) && (
                                     <p className="flex items-center gap-1.5 pt-1 text-[11px] text-black/60">
-                                        <FaClock className="h-3 w-3 text-[#144272]" />
+                                        <FaClock className="h-3 w-3 text-[#111827]" />
                                         Timezone: {timezoneIana || timezone} {timezone && `(${timezone})`}
                                     </p>
                                 )}
                                 {latitude && longitude && (
                                     <p className="flex items-center gap-1.5 text-[11px] text-black/70 font-mono">
-                                        <FaCompass className="h-3 w-3 text-[#144272]" />
+                                        <FaCompass className="h-3 w-3 text-[#111827]" />
                                         GPS: {latitude}, {longitude}
                                     </p>
                                 )}
@@ -454,7 +454,7 @@ export default function UniversityDossierModal({
                                 href={googleMapsUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-xs font-semibold text-[#144272] hover:text-[#3FC1C9] pt-1"
+                                className="inline-flex items-center gap-2 text-xs font-semibold text-[#111827] hover:text-[#10B981] pt-1"
                             >
                                 <FaArrowUpRightFromSquare className="h-3 w-3" />
                                 Open in Google Maps &amp; View Satellite Campus
@@ -462,9 +462,9 @@ export default function UniversityDossierModal({
                         </div>
 
                         {/* Contact & Official Verification */}
-                        <div className="p-5 rounded-lg bg-[#F5F5F5] border border-[#144272]/15 space-y-3">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#144272] flex items-center gap-2">
-                                <FaGlobe className="h-4 w-4 text-[#3FC1C9]" />
+                        <div className="p-5 rounded-lg bg-[#F5F5F4] border border-[#111827]/15 space-y-3">
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#111827] flex items-center gap-2">
+                                <FaGlobe className="h-4 w-4 text-[#10B981]" />
                                 Official Contact &amp; Domains
                             </h4>
 
@@ -476,7 +476,7 @@ export default function UniversityDossierModal({
                                             href={website.startsWith('http') ? website : `https://${website}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="font-bold text-[#144272] hover:text-[#3FC1C9] hover:underline break-all inline-flex items-center gap-1"
+                                            className="font-bold text-[#111827] hover:text-[#10B981] hover:underline break-all inline-flex items-center gap-1"
                                         >
                                             {website}
                                             <FaArrowUpRightFromSquare className="h-2.5 w-2.5" />
@@ -491,9 +491,9 @@ export default function UniversityDossierModal({
                                         <span className="block text-[11px] text-black/50">Admissions Phone:</span>
                                         <a
                                             href={`tel:${phone.replace(/[^\d+]/g, '')}`}
-                                            className="font-semibold text-black hover:text-[#3FC1C9] inline-flex items-center gap-1.5"
+                                            className="font-semibold text-black hover:text-[#10B981] inline-flex items-center gap-1.5"
                                         >
-                                            <FaPhone className="h-3 w-3 text-[#144272]" />
+                                            <FaPhone className="h-3 w-3 text-[#111827]" />
                                             {phone}
                                         </a>
                                     </div>
@@ -506,9 +506,9 @@ export default function UniversityDossierModal({
                                             {domains.map((dom: string, i: number) => (
                                                 <span
                                                     key={i}
-                                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#144272]/20 text-[11px] font-mono text-[#144272]"
+                                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-[#111827]/20 text-[11px] font-mono text-[#111827]"
                                                 >
-                                                    <FaEnvelope className="h-2.5 w-2.5 text-[#144272]/60" />
+                                                    <FaEnvelope className="h-2.5 w-2.5 text-[#111827]/60" />
                                                     @{dom}
                                                 </span>
                                             ))}
@@ -517,13 +517,13 @@ export default function UniversityDossierModal({
                                 )}
 
                                 {/* Registry IDs */}
-                                <div className="pt-2 border-t border-[#144272]/15 flex flex-wrap items-center gap-3 text-[11px] text-black/60">
+                                <div className="pt-2 border-t border-[#111827]/15 flex flex-wrap items-center gap-3 text-[11px] text-black/60">
                                     {rorId && (
                                         <a
                                             href={`https://ror.org/${rorId}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="hover:text-[#144272] underline"
+                                            className="hover:text-[#111827] underline"
                                         >
                                             ROR ID: {rorId}
                                         </a>
@@ -533,7 +533,7 @@ export default function UniversityDossierModal({
                                             href={`https://www.wikidata.org/wiki/${wikidataId}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="hover:text-[#144272] underline"
+                                            className="hover:text-[#111827] underline"
                                         >
                                             Wikidata: {wikidataId}
                                         </a>
@@ -546,7 +546,7 @@ export default function UniversityDossierModal({
                 </div>
 
                 {/* Footer Action Bar */}
-                <div className="p-4 sm:p-6 bg-white border-t border-[#144272]/15 flex flex-col sm:flex-row justify-between items-center gap-3 flex-shrink-0">
+                <div className="p-4 sm:p-6 bg-white border-t border-[#111827]/15 flex flex-col sm:flex-row justify-between items-center gap-3 flex-shrink-0">
                     <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <Button
                             type="button"
@@ -554,11 +554,11 @@ export default function UniversityDossierModal({
                             onClick={handleShare}
                             className={`text-xs font-bold rounded-lg h-9 gap-1.5 ${
                                 copiedShare
-                                    ? 'bg-[#3FC1C9] text-[#144272]'
-                                    : 'bg-[#F5F5F5] text-[#144272] border border-[#144272]/30 hover:bg-[#F5F5F5]/80'
+                                    ? 'bg-[#10B981] text-[#111827]'
+                                    : 'bg-[#F5F5F4] text-[#111827] border border-[#111827]/30 hover:bg-[#F5F5F4]/80'
                             }`}
                         >
-                            {copiedShare ? <FaCheck className="h-3 w-3 text-[#144272]" /> : <FaCopy className="h-3 w-3" />}
+                            {copiedShare ? <FaCheck className="h-3 w-3 text-[#111827]" /> : <FaCopy className="h-3 w-3" />}
                             {copiedShare ? 'Copied for WhatsApp!' : 'Copy for WhatsApp'}
                         </Button>
 
@@ -566,7 +566,7 @@ export default function UniversityDossierModal({
                             type="button"
                             size="sm"
                             onClick={handleWhatsAppShare}
-                            className="bg-[#3FC1C9] hover:bg-[#3FC1C9]/80 text-[#144272] text-xs font-bold rounded-lg h-9 gap-1.5 shadow-xs uppercase tracking-wider"
+                            className="bg-[#10B981] hover:bg-[#10B981]/80 text-[#111827] text-xs font-bold rounded-lg h-9 gap-1.5 shadow-sm uppercase tracking-wider"
                         >
                             <FaWhatsapp className="h-3.5 w-3.5" />
                             Share on WhatsApp
@@ -578,7 +578,7 @@ export default function UniversityDossierModal({
                             type="button"
                             variant="outline"
                             onClick={onClose}
-                            className="flex-1 sm:flex-none border-[#144272]/30 text-xs text-[#144272] rounded-lg"
+                            className="flex-1 sm:flex-none border-[#111827]/30 text-xs text-[#111827] rounded-lg"
                         >
                             Close Dossier
                         </Button>
@@ -587,7 +587,7 @@ export default function UniversityDossierModal({
                             href={`/apply/${encodeURIComponent(name)}`}
                             className="flex-1 sm:flex-none"
                         >
-                            <Button className="w-full bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] font-bold text-xs flex items-center justify-center gap-2 shadow-xs px-6 rounded-lg h-9 uppercase tracking-wider">
+                            <Button className="w-full bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] font-bold text-xs flex items-center justify-center gap-2 shadow-sm px-6 rounded-lg h-9 uppercase tracking-wider">
                                 <FaPaperPlane className="h-3.5 w-3.5" />
                                 Apply to this University
                             </Button>

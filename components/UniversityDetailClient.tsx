@@ -45,7 +45,7 @@ function InitialsAvatar({ name, className = '' }: { name: string; className?: st
     .toUpperCase();
   return (
     <div
-      className={`flex items-center justify-center rounded-lg text-[#FFD749] bg-[#144272] border border-[#3FC1C9]/30 font-black shadow-xs ${className}`}
+      className={`flex items-center justify-center rounded-lg text-[#FBBF24] bg-[#111827] border border-[#10B981]/30 font-black shadow-sm ${className}`}
     >
       {initials}
     </div>
@@ -107,10 +107,10 @@ export default function UniversityDetailClient({
     return (
       <div className="min-h-screen flex items-center justify-center pt-24">
         <div className="text-center space-y-4">
-          <FaBuildingColumns className="h-14 w-14 text-[#144272]/30 mx-auto" />
-          <h2 className="text-xl font-bold text-[#144272]">University not found</h2>
+          <FaBuildingColumns className="h-14 w-14 text-[#111827]/30 mx-auto" />
+          <h2 className="text-xl font-bold text-[#111827]">University not found</h2>
           <Link href="/universities">
-            <Button variant="outline" className="border-[#144272]/30 text-[#144272]">
+            <Button variant="outline" className="border-[#111827]/30 text-[#111827]">
               ← Back to Universities
             </Button>
           </Link>
@@ -167,16 +167,16 @@ export default function UniversityDetailClient({
 
       <Link
         href="/universities"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#144272]/70 hover:text-[#144272] transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#111827]/70 hover:text-[#111827] transition-colors"
       >
         <FaArrowLeft className="h-3.5 w-3.5" />
         Back to Universities
       </Link>
 
       {/* Hero Card */}
-      <GlassCard className="p-6 md:p-8 bg-white border border-[#144272]/15 shadow-xs rounded-lg">
+      <GlassCard className="p-6 md:p-8 bg-white border border-[#111827]/15 shadow-sm rounded-lg">
         <div className="flex flex-col md:flex-row gap-7 items-start">
-          <InitialsAvatar name={university.name} className="w-20 h-20 text-2xl flex-shrink-0 shadow-xs" />
+          <InitialsAvatar name={university.name} className="w-20 h-20 text-2xl flex-shrink-0 shadow-sm" />
 
           <div className="flex-1 space-y-3">
             <div className="flex flex-wrap gap-1.5 items-center">
@@ -184,31 +184,31 @@ export default function UniversityDetailClient({
                 <span
                   className={`text-[10px] font-bold font-mono uppercase tracking-wider px-2 py-0.5 rounded-lg ${
                     status === 'active'
-                      ? 'bg-[#3FC1C9]/20 text-[#144272] border border-[#3FC1C9]/40'
-                      : 'bg-[#F5F5F5] text-[#144272] border border-[#144272]/20'
+                      ? 'bg-[#10B981]/20 text-[#111827] border border-[#10B981]/40'
+                      : 'bg-[#F5F5F4] text-[#111827] border border-[#111827]/20'
                   }`}
                 >
                   ● {status}
                 </span>
               )}
               {recognition && (
-                <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#FFD749] text-black border border-[#144272]/20">
+                <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#FBBF24] text-black border border-[#111827]/20">
                   Nationally {recognition}
                 </span>
               )}
               {level && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] border border-[#144272]/20 capitalize">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] border border-[#111827]/20 capitalize">
                   {level.replace(/_/g, ' ')}
                 </span>
               )}
               {(control || institutionType) && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] border border-[#144272]/20 capitalize">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] border border-[#111827]/20 capitalize">
                   {institutionType || control}
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl md:text-3xl font-black text-[#144272] leading-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-[#111827] leading-tight">
               {university.name}
             </h1>
 
@@ -217,7 +217,7 @@ export default function UniversityDetailClient({
               <span>
                 {[address, city, state, regionCode, university.country].filter(Boolean).join(', ')}
                 {countryCode && (
-                  <span className="ml-1 font-bold text-[#144272]">({countryCode})</span>
+                  <span className="ml-1 font-bold text-[#111827]">({countryCode})</span>
                 )}
               </span>
             </p>
@@ -235,7 +235,7 @@ export default function UniversityDetailClient({
                   href={university.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#144272] hover:text-[#3FC1C9] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] hover:text-[#10B981] hover:underline"
                 >
                   <FaGlobe className="h-3 w-3" />
                   {university.website.replace(/^https?:\/\//, '')}
@@ -243,13 +243,13 @@ export default function UniversityDetailClient({
               )}
               {phone && (
                 <span className="inline-flex items-center gap-1.5 text-xs text-black/60">
-                  <FaPhone className="h-3 w-3 text-[#144272]" />
+                  <FaPhone className="h-3 w-3 text-[#111827]" />
                   {phone}
                 </span>
               )}
               {email && (
                 <span className="inline-flex items-center gap-1.5 text-xs text-black/60">
-                  <FaEnvelope className="h-3 w-3 text-[#144272]" />
+                  <FaEnvelope className="h-3 w-3 text-[#111827]" />
                   {email}
                 </span>
               )}
@@ -258,7 +258,7 @@ export default function UniversityDetailClient({
 
           <div className="flex flex-col gap-2 w-full md:w-auto min-w-[170px]">
             <Link href={`/apply/${encodeURIComponent(uniId)}`}>
-              <Button className="w-full bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] font-bold rounded-lg h-9 shadow-xs gap-1.5 text-xs uppercase tracking-wider">
+              <Button className="w-full bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] font-bold rounded-lg h-9 shadow-sm gap-1.5 text-xs uppercase tracking-wider">
                 <FaPaperPlane className="h-3 w-3" />
                 Apply Now
               </Button>
@@ -267,20 +267,20 @@ export default function UniversityDetailClient({
             <Button
               type="button"
               onClick={handleCopyUniversity}
-              className={`w-full font-bold rounded-lg h-9 text-xs gap-1.5 shadow-xs transition-all uppercase tracking-wider ${
+              className={`w-full font-bold rounded-lg h-9 text-xs gap-1.5 shadow-sm transition-all uppercase tracking-wider ${
                 copiedUni
-                  ? 'bg-[#3FC1C9] text-[#144272]'
-                  : 'border border-[#144272]/30 bg-white text-[#144272] hover:bg-[#F5F5F5]'
+                  ? 'bg-[#10B981] text-[#111827]'
+                  : 'border border-[#111827]/30 bg-white text-[#111827] hover:bg-[#F5F5F4]'
               }`}
             >
               {copiedUni ? (
                 <>
-                  <FaCheck className="h-3 w-3 text-[#144272]" />
+                  <FaCheck className="h-3 w-3 text-[#111827]" />
                   Copied!
                 </>
               ) : (
                 <>
-                  <FaCopy className="h-3 w-3 text-[#144272]" />
+                  <FaCopy className="h-3 w-3 text-[#111827]" />
                   Copy for WhatsApp
                 </>
               )}
@@ -289,7 +289,7 @@ export default function UniversityDetailClient({
             <Button
               type="button"
               onClick={handleWhatsAppShareUni}
-              className="w-full bg-[#3FC1C9] hover:bg-[#3FC1C9]/80 text-[#144272] font-bold rounded-lg h-9 text-xs gap-1.5 shadow-xs uppercase tracking-wider"
+              className="w-full bg-[#10B981] hover:bg-[#10B981]/80 text-[#111827] font-bold rounded-lg h-9 text-xs gap-1.5 shadow-sm uppercase tracking-wider"
             >
               <FaWhatsapp className="h-3.5 w-3.5" />
               Share on WhatsApp
@@ -304,7 +304,7 @@ export default function UniversityDetailClient({
               >
                 <Button
                   variant="ghost"
-                  className="w-full text-[#144272] hover:text-[#144272] hover:bg-[#FFD749]/30 text-xs h-8 gap-1.5 rounded-lg"
+                  className="w-full text-[#111827] hover:text-[#111827] hover:bg-[#FBBF24]/30 text-xs h-8 gap-1.5 rounded-lg"
                 >
                   <FaArrowUpRightFromSquare className="h-3 w-3" />
                   Official Website
@@ -323,21 +323,21 @@ export default function UniversityDetailClient({
             label: 'Annual Tuition',
             value: tuition ? `$${Number(tuition).toLocaleString()}` : 'N/A',
             sub: details.tuition_out_of_state ? 'Out-of-state' : undefined,
-            color: 'text-[#144272] bg-[#3FC1C9]/20',
+            color: 'text-[#111827] bg-[#10B981]/20',
           },
           {
             icon: <FaUsers className="h-5 w-5" />,
             label: 'Enrollment',
             value: enrollment ? Number(enrollment).toLocaleString() : 'N/A',
             sub: details.enrollment_year ? `Year ${details.enrollment_year}` : undefined,
-            color: 'text-[#144272] bg-[#FFD749]',
+            color: 'text-[#111827] bg-[#FBBF24]',
           },
           {
             icon: <FaStar className="h-5 w-5" />,
             label: 'Faculty Ratio',
             value: facultyRatio ? `${facultyRatio}:1` : 'N/A',
             sub: undefined,
-            color: 'text-[#144272] bg-[#F5F5F5]',
+            color: 'text-[#111827] bg-[#F5F5F4]',
           },
           {
             icon: <FaBookOpen className="h-5 w-5" />,
@@ -348,15 +348,15 @@ export default function UniversityDetailClient({
                 : `${Number(researchOutput).toLocaleString()} papers`
               : 'N/A',
             sub: undefined,
-            color: 'text-[#144272] bg-[#3FC1C9]/20',
+            color: 'text-[#111827] bg-[#10B981]/20',
           },
         ].map((stat, i) => (
-          <GlassCard key={i} className="p-5 flex flex-col items-center text-center space-y-1.5 bg-white border border-[#144272]/15 rounded-lg">
+          <GlassCard key={i} className="p-5 flex flex-col items-center text-center space-y-1.5 bg-white border border-[#111827]/15 rounded-lg">
             <div className={`p-2.5 rounded-lg ${stat.color}`}>{stat.icon}</div>
             <span className="text-[11px] uppercase tracking-widest font-bold text-black/50">
               {stat.label}
             </span>
-            <span className="text-lg font-black text-[#144272]">{stat.value}</span>
+            <span className="text-lg font-black text-[#111827]">{stat.value}</span>
             {stat.sub && <span className="text-[10px] text-black/40">{stat.sub}</span>}
           </GlassCard>
         ))}
@@ -365,9 +365,9 @@ export default function UniversityDetailClient({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-6">
           {university.description && (
-            <GlassCard className="p-6 bg-white border border-[#144272]/15 rounded-lg space-y-3">
-              <h2 className="text-base font-bold text-[#144272] flex items-center gap-2">
-                <FaBuildingColumns className="h-4 w-4 text-[#3FC1C9]" />
+            <GlassCard className="p-6 bg-white border border-[#111827]/15 rounded-lg space-y-3">
+              <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
+                <FaBuildingColumns className="h-4 w-4 text-[#10B981]" />
                 About
               </h2>
               <p className="text-sm text-black/70 leading-relaxed">{university.description}</p>
@@ -375,16 +375,16 @@ export default function UniversityDetailClient({
           )}
 
           {degreeTypes.length > 0 && (
-            <GlassCard className="p-6 bg-white border border-[#144272]/15 rounded-lg space-y-3">
-              <h2 className="text-base font-bold text-[#144272] flex items-center gap-2">
-                <FaGraduationCap className="h-4 w-4 text-[#3FC1C9]" />
+            <GlassCard className="p-6 bg-white border border-[#111827]/15 rounded-lg space-y-3">
+              <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
+                <FaGraduationCap className="h-4 w-4 text-[#10B981]" />
                 Degree Types Offered ({degreeTypes.length})
               </h2>
               <div className="flex flex-wrap gap-2">
                 {degreeTypes.map((deg: string, i: number) => (
                   <span
                     key={i}
-                    className="px-3 py-1 rounded-lg bg-[#F5F5F5] text-[#144272] text-xs font-semibold border border-[#144272]/20"
+                    className="px-3 py-1 rounded-lg bg-[#F5F5F4] text-[#111827] text-xs font-semibold border border-[#111827]/20"
                   >
                     {deg}
                   </span>
@@ -394,9 +394,9 @@ export default function UniversityDetailClient({
           )}
 
           {accreditation && (
-            <GlassCard className="p-6 bg-white border border-[#144272]/15 rounded-lg space-y-3">
-              <h2 className="text-base font-bold text-[#144272] flex items-center gap-2">
-                <FaCircleCheck className="h-4 w-4 text-[#3FC1C9]" />
+            <GlassCard className="p-6 bg-white border border-[#111827]/15 rounded-lg space-y-3">
+              <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
+                <FaCircleCheck className="h-4 w-4 text-[#10B981]" />
                 Accreditation
               </h2>
               <p className="text-sm text-black/70">{accreditation}</p>
@@ -405,18 +405,18 @@ export default function UniversityDetailClient({
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-black text-[#144272] flex items-center gap-2">
-                <FaBookOpen className="h-5 w-5 text-[#3FC1C9]" />
+              <h2 className="text-xl font-black text-[#111827] flex items-center gap-2">
+                <FaBookOpen className="h-5 w-5 text-[#10B981]" />
                 Courses at {university.name}
               </h2>
-              <span className="text-xs font-bold text-[#144272] bg-[#F5F5F5] px-3 py-1 rounded-lg border border-[#144272]/20">
+              <span className="text-xs font-bold text-[#111827] bg-[#F5F5F4] px-3 py-1 rounded-lg border border-[#111827]/20">
                 {courses.length} courses
               </span>
             </div>
 
             {courses.length === 0 ? (
-              <GlassCard className="p-8 text-center bg-white border border-[#144272]/15 rounded-lg">
-                <FaBookOpen className="h-10 w-10 text-[#144272]/30 mx-auto mb-3" />
+              <GlassCard className="p-8 text-center bg-white border border-[#111827]/15 rounded-lg">
+                <FaBookOpen className="h-10 w-10 text-[#111827]/30 mx-auto mb-3" />
                 <p className="text-sm text-black/70 font-medium">No courses listed for this university yet.</p>
                 <p className="text-xs text-black/40 mt-1">Check the official website or contact a counselor.</p>
               </GlassCard>
@@ -428,13 +428,13 @@ export default function UniversityDetailClient({
                     href={`/courses/${encodeURIComponent(course._id)}`}
                     className="group"
                   >
-                    <GlassCard className="p-5 bg-white hover:border-[#3FC1C9] border-[#144272]/15 transition-all h-full flex flex-col justify-between gap-3 rounded-lg">
+                    <GlassCard className="p-5 bg-white hover:border-[#10B981] border-[#111827]/15 transition-all h-full flex flex-col justify-between gap-3 rounded-lg">
                       <div className="space-y-1.5">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-sm font-bold text-[#144272] group-hover:text-[#3FC1C9] transition-colors leading-snug">
+                          <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#10B981] transition-colors leading-snug">
                             {course.name}
                           </h3>
-                          <FaChevronRight className="h-3 w-3 text-[#144272]/40 group-hover:text-[#3FC1C9] flex-shrink-0 mt-0.5 transition-colors" />
+                          <FaChevronRight className="h-3 w-3 text-[#111827]/40 group-hover:text-[#10B981] flex-shrink-0 mt-0.5 transition-colors" />
                         </div>
                         {course.description && (
                           <p className="text-xs text-black/70 line-clamp-2">
@@ -444,24 +444,24 @@ export default function UniversityDetailClient({
                       </div>
                       <div className="flex flex-wrap gap-2 items-center">
                         {course.level && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] border border-[#144272]/20">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] border border-[#111827]/20">
                             {course.level}
                           </span>
                         )}
                         {course.duration && (
                           <span className="text-[10px] text-black/60 flex items-center gap-1">
-                            <FaClock className="h-2.5 w-2.5 text-[#144272]" />
+                            <FaClock className="h-2.5 w-2.5 text-[#111827]" />
                             {course.duration}
                           </span>
                         )}
                         {course.tuitionFee && (
-                          <span className="text-[10px] font-bold text-black bg-[#FFD749] px-2 py-0.5 rounded-lg">
+                          <span className="text-[10px] font-bold text-black bg-[#FBBF24] px-2 py-0.5 rounded-lg">
                             {course.tuitionFee}
                           </span>
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-[#144272]/10 flex items-center justify-between">
+                      <div className="pt-2 border-t border-[#111827]/10 flex items-center justify-between">
                         <span className="text-[10px] font-semibold text-black/50">
                           Share with Student
                         </span>
@@ -471,18 +471,18 @@ export default function UniversityDetailClient({
                           title="Copy course & costing details for WhatsApp"
                           className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 transition-all ${
                             copiedCourseId === course._id
-                              ? 'bg-[#3FC1C9] text-[#144272]'
-                              : 'bg-[#F5F5F5] hover:bg-[#3FC1C9]/20 text-[#144272]'
+                              ? 'bg-[#10B981] text-[#111827]'
+                              : 'bg-[#F5F5F4] hover:bg-[#10B981]/20 text-[#111827]'
                           }`}
                         >
                           {copiedCourseId === course._id ? (
                             <>
-                              <FaCheck className="h-2.5 w-2.5 text-[#144272]" />
+                              <FaCheck className="h-2.5 w-2.5 text-[#111827]" />
                               <span>Copied!</span>
                             </>
                           ) : (
                             <>
-                              <FaCopy className="h-2.5 w-2.5 text-[#144272]" />
+                              <FaCopy className="h-2.5 w-2.5 text-[#111827]" />
                               <span>Copy for WhatsApp</span>
                             </>
                           )}
@@ -497,9 +497,9 @@ export default function UniversityDetailClient({
         </div>
 
         <div className="space-y-6">
-          <GlassCard className="p-6 bg-white border border-[#144272]/15 rounded-lg space-y-4">
-            <h2 className="text-base font-bold text-[#144272] flex items-center gap-2">
-              <FaLocationDot className="h-4 w-4 text-[#3FC1C9]" />
+          <GlassCard className="p-6 bg-white border border-[#111827]/15 rounded-lg space-y-4">
+            <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
+              <FaLocationDot className="h-4 w-4 text-[#10B981]" />
               Location &amp; Contact
             </h2>
             <div className="space-y-3 text-sm">
@@ -520,7 +520,7 @@ export default function UniversityDetailClient({
               {email && (
                 <div className="space-y-0.5">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-black/50">Email</span>
-                  <a href={`mailto:${email}`} className="text-[#144272] hover:text-[#3FC1C9] hover:underline">{email}</a>
+                  <a href={`mailto:${email}`} className="text-[#111827] hover:text-[#10B981] hover:underline">{email}</a>
                 </div>
               )}
               {university.website && (
@@ -530,7 +530,7 @@ export default function UniversityDetailClient({
                     href={university.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#144272] hover:text-[#3FC1C9] hover:underline flex items-center gap-1 break-all"
+                    className="text-[#111827] hover:text-[#10B981] hover:underline flex items-center gap-1 break-all"
                   >
                     <FaArrowUpRightFromSquare className="h-2.5 w-2.5 flex-shrink-0" />
                     {university.website}
@@ -544,7 +544,7 @@ export default function UniversityDetailClient({
                     {domains.map((domain: string, i: number) => (
                       <span
                         key={i}
-                        className="text-[10px] px-2 py-0.5 rounded-lg bg-[#F5F5F5] text-[#144272] font-mono border border-[#144272]/15"
+                        className="text-[10px] px-2 py-0.5 rounded-lg bg-[#F5F5F4] text-[#111827] font-mono border border-[#111827]/15"
                       >
                         @{domain}
                       </span>
@@ -553,10 +553,10 @@ export default function UniversityDetailClient({
                 </div>
               )}
               {university.country && (
-                <div className="pt-2 border-t border-[#144272]/10">
+                <div className="pt-2 border-t border-[#111827]/10">
                   <div className="flex items-center gap-2">
-                    <FaGlobe className="h-3.5 w-3.5 text-[#3FC1C9]" />
-                    <span className="text-[#144272] font-semibold">{university.country}</span>
+                    <FaGlobe className="h-3.5 w-3.5 text-[#10B981]" />
+                    <span className="text-[#111827] font-semibold">{university.country}</span>
                     {countryCode && <span className="text-black/50 text-xs">({countryCode})</span>}
                   </div>
                 </div>
@@ -564,9 +564,9 @@ export default function UniversityDetailClient({
             </div>
           </GlassCard>
 
-          <GlassCard className="p-6 bg-white border border-[#144272]/15 rounded-lg space-y-3">
-            <h2 className="text-base font-bold text-[#144272] flex items-center gap-2">
-              <FaBuildingColumns className="h-4 w-4 text-[#3FC1C9]" />
+          <GlassCard className="p-6 bg-white border border-[#111827]/15 rounded-lg space-y-3">
+            <h2 className="text-base font-bold text-[#111827] flex items-center gap-2">
+              <FaBuildingColumns className="h-4 w-4 text-[#10B981]" />
               Institution Details
             </h2>
             <div className="space-y-2 text-sm">
@@ -585,23 +585,23 @@ export default function UniversityDetailClient({
                     <span className="text-[11px] uppercase tracking-wider font-bold text-black/50 flex-shrink-0">
                       {item.label}
                     </span>
-                    <span className="text-xs text-[#144272] font-semibold capitalize text-right">{item.value}</span>
+                    <span className="text-xs text-[#111827] font-semibold capitalize text-right">{item.value}</span>
                   </div>
                 ))}
             </div>
           </GlassCard>
 
-          <GlassCard className="p-6 bg-[#144272] text-white space-y-3 border border-[#3FC1C9]/30 rounded-lg">
+          <GlassCard className="p-6 bg-[#111827] text-white space-y-3 border border-[#10B981]/30 rounded-lg">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-[#FFD749]" />
+              <Sparkles className="h-5 w-5 text-[#FBBF24]" />
               <span className="text-sm font-black">Ready to Apply?</span>
             </div>
-            <p className="text-xs text-[#F5F5F5]/80 leading-relaxed">
+            <p className="text-xs text-[#F5F5F4]/80 leading-relaxed">
               Our expert counselors will guide you through the full application process for{' '}
               <strong>{university.name}</strong>.
             </p>
             <Link href={`/apply/${encodeURIComponent(uniId)}`}>
-              <Button className="w-full bg-[#FFD749] text-black hover:bg-[#FFD749]/90 font-bold rounded-lg h-10 mt-1">
+              <Button className="w-full bg-[#FBBF24] text-black hover:bg-[#FBBF24]/90 font-bold rounded-lg h-10 mt-1">
                 Start Application →
               </Button>
             </Link>

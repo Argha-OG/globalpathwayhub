@@ -11,19 +11,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const member = TEAM_MEMBERS[params.slug];
   if (!member) {
     return {
-      title: 'Leadership Profile | GlobalPathwayHub',
-      description: 'Executive leadership dossier at GlobalPathwayHub.',
+    title: 'Leadership Profile',
+    description: 'Executive leadership dossier at Global Pathway Hub.',
     };
   }
 
   return {
     title: `${member.name} | ${member.fullRole} (${member.role})`,
-    description: `${member.name} is the ${member.fullRole} at GlobalPathwayHub. ${member.headline}`,
+    description: `${member.name} is the ${member.fullRole} at Global Pathway Hub. ${member.headline}`,
     alternates: {
       canonical: `${SITE_URL}/profile/${member.slug}`,
     },
     openGraph: {
-      title: `${member.name} - ${member.fullRole} | GlobalPathwayHub`,
+      title: `${member.name} - ${member.fullRole} | Global Pathway Hub`,
       description: member.headline,
       url: `${SITE_URL}/profile/${member.slug}`,
       images: [

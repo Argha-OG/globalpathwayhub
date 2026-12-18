@@ -1,19 +1,27 @@
 import { NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { verifyPassword, generateSessionToken } from '@/lib/auth';
+import { checkRateLimit, cleanText, getClientIp, isValidEmail, rateLimitedResponse } from '@/lib/security';
 
-export async function POST(request) {
+export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json();
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`login:${ip}`, 10, 15 * 60 * 1000);
+    if (!limit.allowed) {
+      return rateLimitedResponse(limit.retryAfterSec);
+    }
 
-    if (!email || !password) {
+    const body = await request.json();
+    const cleanEmail = cleanText(body?.email, 254).toLowerCase();
+    const password = typeof body?.password === 'string' ? body.password : '';
+
+    if (!cleanEmail || !password || !isValidEmail(cleanEmail)) {
       return NextResponse.json(
-        { success: false, message: 'Email and password are required' },
+        { success: false, message: 'Valid email and password are required' },
         { status: 400 }
       );
     }
 
-    const cleanEmail = email.trim().toLowerCase();
     const res = await query(
       'SELECT id, name, email, password_hash, role, phone, branch, commission_rate, status FROM users WHERE LOWER(email) = $1',
       [cleanEmail]

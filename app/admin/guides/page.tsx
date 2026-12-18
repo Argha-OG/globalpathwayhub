@@ -327,17 +327,17 @@ export default function AdminGuidesPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-slate-200/80">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2.5">
-              <FaBookOpen className="w-6 h-6 text-[#144272]" />
+              <FaBookOpen className="w-6 h-6 text-[#111827]" />
               Student Guides &amp; Reality Blog Studio
             </h1>
             <p className="text-slate-500 text-xs sm:text-sm mt-1">
               Publish survival guides, country realities, housing tips, and student advisories—with images or pure text.
             </p>
           </div>
-          <Link href="/guide" target="_blank">
+          <Link href="/guide" target="_blank" rel="noopener noreferrer">
             <Button
               variant="outline"
-              className="rounded-lg text-xs font-bold gap-2 border-[#144272]/30 text-[#144272]"
+              className="rounded-lg text-xs font-bold gap-2 border-[#111827]/30 text-[#111827]"
             >
               View Live /guide Page
               <FaArrowUpRightFromSquare className="h-3 w-3" />
@@ -351,7 +351,7 @@ export default function AdminGuidesPage() {
           className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm space-y-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <h2 className="text-lg font-black text-[#144272] flex items-center gap-2">
+            <h2 className="text-lg font-black text-[#111827] flex items-center gap-2">
               {editingId ? <FaPen className="h-4 w-4" /> : <FaPlus className="h-4 w-4" />}
               {editingId ? 'Edit Existing Guide Article' : 'Write & Publish New Article'}
             </h2>
@@ -439,10 +439,10 @@ export default function AdminGuidesPage() {
           </div>
 
           {/* Optional Cover Image Mode (With or Without Images) */}
-          <div className="p-4 rounded-lg bg-[#F5F5F5] border border-slate-200 space-y-4">
+          <div className="p-4 rounded-lg bg-[#F5F5F4] border border-slate-200 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="text-xs font-black uppercase tracking-wider text-[#144272] block">
+                <span className="text-xs font-black uppercase tracking-wider text-[#111827] block">
                   Cover Image Option (Optional)
                 </span>
                 <span className="text-xs text-slate-600">
@@ -459,7 +459,7 @@ export default function AdminGuidesPage() {
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
                     imageMode === 'none'
-                      ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
+                      ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
                       : 'bg-white text-slate-700 border-slate-300'
                   }`}
                 >
@@ -471,7 +471,7 @@ export default function AdminGuidesPage() {
                   onClick={() => setImageMode('upload')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
                     imageMode === 'upload'
-                      ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
+                      ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
                       : 'bg-white text-slate-700 border-slate-300'
                   }`}
                 >
@@ -483,7 +483,7 @@ export default function AdminGuidesPage() {
                   onClick={() => setImageMode('url')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
                     imageMode === 'url'
-                      ? 'bg-[#144272] text-[#FFD749] border-[#144272]'
+                      ? 'bg-[#111827] text-[#FBBF24] border-[#111827]'
                       : 'bg-white text-slate-700 border-slate-300'
                   }`}
                 >
@@ -500,9 +500,9 @@ export default function AdminGuidesPage() {
                   accept="image/*"
                   onChange={handleCoverUpload}
                   disabled={uploadingCover}
-                  className="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#144272] file:text-[#FFD749] file:font-bold file:cursor-pointer"
+                  className="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#111827] file:text-[#FBBF24] file:font-bold file:cursor-pointer"
                 />
-                {uploadingCover && <span className="text-xs font-semibold text-[#144272]">Uploading...</span>}
+                {uploadingCover && <span className="text-xs font-semibold text-[#111827]">Uploading...</span>}
               </div>
             )}
 
@@ -528,7 +528,7 @@ export default function AdminGuidesPage() {
                     setImageMode('none');
                     setForm((prev) => ({ ...prev, coverImage: '', coverR2Key: null }));
                   }}
-                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#144272] text-white hover:bg-rose-600"
+                  className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#111827] text-white hover:bg-rose-600"
                   title="Remove cover image"
                 >
                   <FaXmark className="h-3 w-3" />
@@ -550,7 +550,7 @@ export default function AdminGuidesPage() {
                   onClick={() => setEditorView('write')}
                   className={`px-3 py-1 rounded-lg text-xs font-bold ${
                     editorView === 'write'
-                      ? 'bg-[#144272] text-white'
+                      ? 'bg-[#111827] text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -561,7 +561,7 @@ export default function AdminGuidesPage() {
                   onClick={() => setEditorView('preview')}
                   className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold ${
                     editorView === 'preview'
-                      ? 'bg-[#144272] text-white'
+                      ? 'bg-[#111827] text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -608,7 +608,7 @@ export default function AdminGuidesPage() {
                     onClick={() =>
                       handleInsertSnippet('> **Reality Check:** Important warning or advice for students.')
                     }
-                    className="px-2.5 py-1 rounded-lg bg-[#FFD749]/40 hover:bg-[#FFD749]/70 text-[11px] font-bold text-[#144272] border border-[#144272]/20"
+                    className="px-2.5 py-1 rounded-lg bg-[#FBBF24]/40 hover:bg-[#FBBF24]/70 text-[11px] font-bold text-[#111827] border border-[#111827]/20"
                   >
                     + Reality Callout
                   </button>
@@ -643,7 +643,7 @@ export default function AdminGuidesPage() {
 
           {/* Optional Extra Inline / Gallery Images */}
           <div className="p-4 rounded-lg border border-slate-200 space-y-3 bg-white">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#144272]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#111827]">
               Optional Extra Images (Insert Inside Article or Attach as Gallery)
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
@@ -668,7 +668,7 @@ export default function AdminGuidesPage() {
                 >
                   Add URL
                 </Button>
-                <label className="cursor-pointer inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#144272] text-[#FFD749] text-xs font-bold">
+                <label className="cursor-pointer inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#111827] text-[#FBBF24] text-xs font-bold">
                   {uploadingExtra ? '...' : 'Upload'}
                   <input
                     type="file"
@@ -686,7 +686,7 @@ export default function AdminGuidesPage() {
                 {form.images.map((img, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 bg-[#F5F5F5]"
+                    className="flex items-center gap-3 p-2 rounded-lg border border-slate-200 bg-[#F5F5F4]"
                   >
                     <img
                       src={img.url}
@@ -702,7 +702,7 @@ export default function AdminGuidesPage() {
                         onClick={() =>
                           handleInsertSnippet(`![${img.caption || 'Guide Image'}](${img.url})`)
                         }
-                        className="text-[11px] font-bold text-[#144272] hover:underline"
+                        className="text-[11px] font-bold text-[#111827] hover:underline"
                       >
                         + Insert inline into article
                       </button>
@@ -767,7 +767,7 @@ export default function AdminGuidesPage() {
                 type="checkbox"
                 checked={form.featured}
                 onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-                className="w-4 h-4 accent-[#144272] rounded"
+                className="w-4 h-4 accent-[#111827] rounded"
               />
               <label htmlFor="featured-guide" className="text-xs font-bold text-slate-700 cursor-pointer">
                 Featured Story
@@ -778,7 +778,7 @@ export default function AdminGuidesPage() {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#144272] hover:bg-[#144272]/90 text-[#FFD749] font-black rounded-lg h-10 text-xs uppercase tracking-wider"
+                className="w-full bg-[#111827] hover:bg-[#111827]/90 text-[#FBBF24] font-black rounded-lg h-10 text-xs uppercase tracking-wider"
               >
                 {submitting ? 'Saving...' : editingId ? 'Update Guide' : 'Publish Guide'}
               </Button>
@@ -839,7 +839,7 @@ export default function AdminGuidesPage() {
                         className="w-20 h-14 object-cover rounded-lg border border-slate-200 flex-shrink-0"
                       />
                     ) : (
-                      <div className="w-20 h-14 rounded-lg bg-[#144272] text-[#FFD749] flex flex-col items-center justify-center text-[10px] font-black flex-shrink-0">
+                      <div className="w-20 h-14 rounded-lg bg-[#111827] text-[#FBBF24] flex flex-col items-center justify-center text-[10px] font-black flex-shrink-0">
                         <FaFileLines className="h-4 w-4 mb-0.5" />
                         TEXT ONLY
                       </div>
@@ -860,13 +860,13 @@ export default function AdminGuidesPage() {
                           {g.category}
                         </span>
                         {g.country && g.country !== 'Global' && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#F5F5F5] text-[#144272] border border-slate-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#F5F5F4] text-[#111827] border border-slate-200">
                             <CountryFlag country={g.country} size="xs" />
                             <span>{g.country}</span>
                           </span>
                         )}
                         {g.featured && (
-                          <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#FFD749] text-[#144272]">
+                          <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#FBBF24] text-[#111827]">
                             FEATURED
                           </span>
                         )}
@@ -880,7 +880,7 @@ export default function AdminGuidesPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
-                    <Link href={`/guide/${encodeURIComponent(g.slug)}`} target="_blank">
+                    <Link href={`/guide/${encodeURIComponent(g.slug)}`} target="_blank" rel="noopener noreferrer">
                       <Button variant="outline" size="sm" className="rounded-lg text-xs h-8 gap-1">
                         <FaEye className="h-3 w-3" />
                         View
@@ -902,7 +902,7 @@ export default function AdminGuidesPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleEdit(g)}
-                      className="rounded-lg text-xs h-8 gap-1 border-[#144272]/30 text-[#144272]"
+                      className="rounded-lg text-xs h-8 gap-1 border-[#111827]/30 text-[#111827]"
                     >
                       <FaPen className="h-3 w-3" />
                       Edit

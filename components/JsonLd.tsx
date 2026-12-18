@@ -6,14 +6,14 @@ interface JsonLdProps {
 
 /**
  * Universal Schema.org JSON-LD renderer.
- * Safely serializes structured data objects for search engine indexing.
+ * Escapes `<` to prevent `</script>` breakout XSS when serializing dynamic DB strings.
  */
 export default function JsonLd({ data }: JsonLdProps) {
+  const safeJson = JSON.stringify(data).replace(/</g, '\\u003c');
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: safeJson }}
     />
   );
 }
-

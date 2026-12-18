@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { uploadToR2, deleteFromR2 } from '@/lib/r2';
 import { getCurrentUser } from '@/lib/auth';
+import { cleanText, validateUploadBuffer } from '@/lib/security';
 
-export async function POST(request, { params }) {
+export async function POST(request: Request, { params }: { params: { id: string } }) {
   try {
     const user = await getCurrentUser(request);
     if (!user) {
@@ -11,33 +12,47 @@ export async function POST(request, { params }) {
     }
 
     const { id: studentId } = params;
-    const formData = await request.formData();
-    const file = formData.get('file');
-    const title = formData.get('title') || file?.name || 'Document';
-    const documentType = formData.get('documentType') || 'other';
 
-    if (!file) {
+    // Authorization check: admins or assigned agent only
+    if (user.role !== 'admin') {
+      const ownCheck = await query('SELECT assigned_agent_id FROM students WHERE id = $1', [studentId]);
+      if (ownCheck.rows.length === 0 || ownCheck.rows[0].assigned_agent_id !== user.id) {
+        return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
+      }
+    }
+
+    const formData = await request.formData();
+    const file = formData.get('file') as File | null;
+    if (!file || typeof file !== 'object' || !('arrayBuffer' in file)) {
       return NextResponse.json({ success: false, message: 'File is required' }, { status: 400 });
     }
+
+    const title = cleanText(formData.get('title') || file.name, 160) || 'Document';
+    const documentType = cleanText(formData.get('documentType'), 60) || 'other';
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Format human readable size
+    const validation = validateUploadBuffer(buffer, file.type || '', 'document', 8 * 1024 * 1024);
+    if (!validation.ok) {
+      return NextResponse.json({ success: false, message: validation.error }, { status: 400 });
+    }
+
     const sizeInKB = Math.round(buffer.length / 1024);
     const fileSize = sizeInKB > 1024 ? `${(sizeInKB / 1024).toFixed(1)} MB` : `${sizeInKB} KB`;
 
-    // Unique key in R2
-    const cleanFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-    const r2Key = `students/${studentId}/${Date.now()}-${cleanFileName}`;
+    const safeStudentId = studentId.replace(/[^a-zA-Z0-9_-]/g, '');
+    const r2Key = `students/${safeStudentId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${validation.ext}`;
 
-    let fileUrl;
+    let fileUrl: string;
     try {
-      fileUrl = await uploadToR2(buffer, r2Key, file.type || 'application/octet-stream');
-    } catch (r2Err) {
-      console.warn('R2 upload failed or credentials missing, falling back to data URL:', r2Err.message);
-      // Fallback to data URL or dev link so dev never breaks
-      fileUrl = `https://pub-62824071403f4f6ebb69c83b5dbef798.r2.dev/${r2Key}`;
+      fileUrl = await uploadToR2(buffer, r2Key, validation.mime);
+    } catch (r2Err: any) {
+      console.error('R2 upload failed:', r2Err?.message);
+      return NextResponse.json(
+        { success: false, message: 'Document storage service is currently unavailable.' },
+        { status: 503 }
+      );
     }
 
     const docId = 'doc_' + Date.now();
@@ -55,11 +70,14 @@ export async function POST(request, { params }) {
   }
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request: Request, { params }: { params: { id: string } }) {
   try {
     const user = await getCurrentUser(request);
-    if (!user) {
-      return NextResponse.json({ success: false, message: 'Unauthorized access' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return NextResponse.json(
+        { success: false, message: 'Unauthorized access. Administrator privileges required.' },
+        { status: user ? 403 : 401 }
+      );
     }
 
     const { searchParams } = new URL(request.url);
@@ -69,12 +87,18 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ success: false, message: 'Document ID required' }, { status: 400 });
     }
 
-    const res = await query('SELECT r2_key FROM student_documents WHERE id = $1', [documentId]);
+    const res = await query(
+      'SELECT r2_key FROM student_documents WHERE id = $1 AND student_id = $2',
+      [documentId, params.id]
+    );
     if (res.rows.length > 0 && res.rows[0].r2_key) {
       await deleteFromR2(res.rows[0].r2_key);
     }
 
-    await query('DELETE FROM student_documents WHERE id = $1', [documentId]);
+    await query('DELETE FROM student_documents WHERE id = $1 AND student_id = $2', [
+      documentId,
+      params.id,
+    ]);
     return NextResponse.json({ success: true, message: 'Document deleted' });
   } catch (error) {
     console.error('Error deleting document:', error);

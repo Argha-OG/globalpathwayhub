@@ -31,9 +31,9 @@ export default function GuideCopyButton({
       type="button"
       variant="outline"
       onClick={handleCopyShare}
-      className="h-8 px-3 rounded-lg text-xs font-bold border-[#144272]/25 text-[#144272] gap-1.5"
+      className="h-8 px-3 rounded-lg text-xs font-bold border-[#111827]/25 text-[#111827] gap-1.5"
     >
-      {copied ? <FaCheck className="h-3 w-3 text-[#3FC1C9]" /> : <FaCopy className="h-3 w-3" />}
+      {copied ? <FaCheck className="h-3 w-3 text-[#10B981]" /> : <FaCopy className="h-3 w-3" />}
       {copied ? 'Copied' : 'Copy Link'}
     </Button>
   );

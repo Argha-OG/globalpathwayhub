@@ -55,7 +55,7 @@ const SIZE_CLASSES: Record<NonNullable<CountryFlagProps['size']>, string> = {
 export default function CountryFlag({ country, size = 'sm', className = '' }: CountryFlagProps) {
   const code = resolveCountryCode(country);
   const sizeClass = SIZE_CLASSES[size];
-  const baseClass = `inline-block flex-shrink-0 overflow-hidden border border-[#144272]/25 shadow-2xs ${sizeClass} ${className}`;
+  const baseClass = `inline-block flex-shrink-0 overflow-hidden border border-[#E7E5E4] shadow-sm ${sizeClass} ${className}`;
 
   if (code === 'FR') {
     return (
@@ -214,10 +214,10 @@ export default function CountryFlag({ country, size = 'sm', className = '' }: Co
   // Fallback global emblem using strict brand palette
   return (
     <svg viewBox="0 0 36 24" className={baseClass} aria-label={country || 'Global'} role="img">
-      <rect width="36" height="24" fill="#144272" />
-      <circle cx="18" cy="12" r="7" fill="none" stroke="#3FC1C9" strokeWidth="1.6" />
-      <ellipse cx="18" cy="12" rx="3.4" ry="7" fill="none" stroke="#FFD749" strokeWidth="1.2" />
-      <line x1="11" y1="12" x2="25" y2="12" stroke="#3FC1C9" strokeWidth="1.2" />
+      <rect width="36" height="24" fill="#111827" />
+      <circle cx="18" cy="12" r="7" fill="none" stroke="#10B981" strokeWidth="1.6" />
+      <ellipse cx="18" cy="12" rx="3.4" ry="7" fill="none" stroke="#FBBF24" strokeWidth="1.2" />
+      <line x1="11" y1="12" x2="25" y2="12" stroke="#10B981" strokeWidth="1.2" />
     </svg>
   );
 }

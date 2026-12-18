@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/support`,
   },
   openGraph: {
-    title: 'Support Center & Student FAQ | GlobalPathwayHub',
+    title: 'Support Center & Student FAQ | Global Pathway Hub',
     description:
       'Clear, authoritative answers to university admissions questions, document requirements, and student visa regulations.',
     url: `${SITE_URL}/support`,

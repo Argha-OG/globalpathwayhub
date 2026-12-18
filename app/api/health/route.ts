@@ -5,21 +5,19 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const res = await query('SELECT NOW() as db_time');
+    await query('SELECT 1');
     return NextResponse.json({
       status: 'ok',
-      framework: 'Next.js App Router',
-      database: 'Neon Postgres (Connected)',
-      timestamp: res.rows[0].db_time,
+      timestamp: new Date().toISOString(),
     });
   } catch (err) {
+    console.error('Health check DB error:', err);
     return NextResponse.json(
       {
         status: 'error',
-        database: 'Neon Postgres (Error)',
-        message: err.message,
+        message: 'Service temporarily unavailable',
       },
-      { status: 500 }
+      { status: 503 }
     );
   }
 }

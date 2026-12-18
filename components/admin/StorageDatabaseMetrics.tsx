@@ -185,7 +185,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
 
                     {/* Breakdown Sub-grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-sky-100">
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-xs">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-sm">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaFileLines className="w-2.5 h-2.5 text-sky-500" />
                                 Files Uploaded
@@ -195,7 +195,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
                             </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-xs">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-sm">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaCloudArrowUp className="w-2.5 h-2.5 text-emerald-500" />
                                 Egress Pricing
@@ -205,7 +205,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
                             </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-xs col-span-2 sm:col-span-1">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-sky-100/80 shadow-sm col-span-2 sm:col-span-1">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaServer className="w-2.5 h-2.5 text-indigo-500" />
                                 Edge Delivery
@@ -294,7 +294,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
 
                     {/* Breakdown Sub-grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-indigo-100">
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-xs">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-sm">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaLayerGroup className="w-2.5 h-2.5 text-indigo-500" />
                                 Total Rows
@@ -304,7 +304,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
                             </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-xs">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-sm">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaTable className="w-2.5 h-2.5 text-blue-500" />
                                 Schema Tables
@@ -314,7 +314,7 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
                             </div>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-xs col-span-2 sm:col-span-1">
+                        <div className="p-2.5 rounded-xl bg-white/90 border border-indigo-100/80 shadow-sm col-span-2 sm:col-span-1">
                             <div className="text-[10px] text-slate-500 font-medium flex items-center gap-1">
                                 <FaServer className="w-2.5 h-2.5 text-emerald-500" />
                                 Connection Pool
@@ -332,28 +332,28 @@ export default function StorageDatabaseMetrics({ stats, loading = false, onRefre
                                 Active Table Populations:
                             </div>
                             <div className="flex flex-wrap gap-1.5">
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Students: <strong>{db.breakdown.students_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Documents: <strong>{db.breakdown.docs_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Leads: <strong>{db.breakdown.leads_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Revenues: <strong>{db.breakdown.revenues_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Expenses: <strong>{db.breakdown.expenses_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Universities: <strong>{db.breakdown.unis_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Courses: <strong>{db.breakdown.courses_count || 0}</strong>
                                 </span>
-                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                                <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-sm">
                                     Visitors: <strong>{db.breakdown.visitors_count || 0}</strong>
                                 </span>
                             </div>

@@ -2,7 +2,12 @@ import { Pool, Client } from 'pg';
 import path from 'path';
 import fs from 'fs';
 
-const connectionString = process.env.DATABASE_URL;
+const rawConnectionString = process.env.DATABASE_URL || '';
+// Normalize sslmode=require -> sslmode=verify-full to silence pg-connection-string v3 deprecation warning
+// and preserve strict TLS verification against Neon's trusted certificates.
+const connectionString = rawConnectionString.includes('sslmode=require')
+  ? rawConnectionString.replace('sslmode=require', 'sslmode=verify-full')
+  : rawConnectionString;
 const unpooledConnectionString = process.env.DATABASE_URL_UNPOOLED || connectionString;
 
 // Next.js singleton pattern for connection pool
@@ -10,7 +15,7 @@ let pool;
 if (process.env.NODE_ENV === 'production') {
   pool = new Pool({
     connectionString,
-    ssl: { rejectUnauthorized: false },
+    ssl: connectionString.includes('sslmode=') ? true : { rejectUnauthorized: true },
     max: 20,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 10000,
@@ -19,7 +24,7 @@ if (process.env.NODE_ENV === 'production') {
   if (!global.neonPool) {
     global.neonPool = new Pool({
       connectionString,
-      ssl: { rejectUnauthorized: false },
+      ssl: connectionString.includes('sslmode=') ? true : { rejectUnauthorized: true },
       max: 10,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 10000,

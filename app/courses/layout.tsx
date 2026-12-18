@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/courses`,
   },
   openGraph: {
-    title: 'Degree Courses & Academic Programs | GlobalPathwayHub',
+    title: 'Degree Courses & Academic Programs | Global Pathway Hub',
     description:
       'Search undergraduate, graduate, and doctoral degree programs across partner universities worldwide with verified tuition fees.',
     url: `${SITE_URL}/courses`,

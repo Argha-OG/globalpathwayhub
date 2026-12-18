@@ -43,18 +43,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const stored = localStorage.getItem('admin_user') || localStorage.getItem('user');
-        if (stored) {
+        let active = true;
+        const verifySession = async () => {
             try {
-                setUser(JSON.parse(stored));
+                const res = await fetch('/api/auth/me', { cache: 'no-store' });
+                if (!res.ok) {
+                    if (active) {
+                        localStorage.removeItem('admin_user');
+                        localStorage.removeItem('user');
+                        localStorage.removeItem('gph_token');
+                        setUser(null);
+                    }
+                    return;
+                }
+                const data = await res.json();
+                if (active && data?.success && data?.user) {
+                    setUser(data.user);
+                    localStorage.setItem('admin_user', JSON.stringify(data.user));
+                } else if (active) {
+                    setUser(null);
+                }
             } catch {
-                localStorage.removeItem('admin_user');
-                setUser(null);
+                if (active) setUser(null);
+            } finally {
+                if (active) setLoading(false);
             }
-        } else {
-            setUser(null);
-        }
-        setLoading(false);
+        };
+        verifySession();
+        return () => {
+            active = false;
+        };
     }, [pathname]);
 
     const handleLogout = async () => {
@@ -73,10 +91,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-800">
+            <div className="min-h-screen flex items-center justify-center bg-[#FAFAF9] text-[#111827]">
                 <div className="text-center space-y-3">
-                    <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
-                    <p className="text-slate-500 text-sm font-medium">Loading Management Portal...</p>
+                    <div className="w-10 h-10 border-4 border-[#047857] border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    <p className="text-[#57534E] text-sm font-medium">Loading Management Portal...</p>
                 </div>
             </div>
         );
@@ -87,36 +105,24 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
 
     return (
-        <div
-            className="min-h-screen flex bg-[#f8fafc] text-slate-800 antialiased selection:bg-primary selection:text-white"
-            style={{
-                backgroundImage: `
-                    radial-gradient(at 0% 0%, hsla(221, 83%, 53%, 0.12) 0px, transparent 50%),
-                    radial-gradient(at 100% 0%, hsla(48, 96%, 53%, 0.14) 0px, transparent 50%),
-                    radial-gradient(at 100% 100%, hsla(221, 83%, 53%, 0.10) 0px, transparent 50%),
-                    radial-gradient(at 0% 100%, hsla(48, 96%, 53%, 0.12) 0px, transparent 50%)
-                `,
-                backgroundAttachment: 'fixed',
-            }}
-        >
-            {/* Desktop Sidebar with Glassmorphic styling matching client side */}
-            <aside className="hidden lg:flex flex-col w-72 bg-white/75 backdrop-blur-2xl border-r border-slate-200/80 shadow-sm sticky top-0 h-screen z-40">
+        <div className="min-h-screen flex bg-[#FAFAF9] text-[#111827] antialiased selection:bg-[#047857] selection:text-white">
+            {/* Desktop Sidebar */}
+            <aside className="hidden lg:flex flex-col w-72 bg-white border-r border-[#E7E5E4] shadow-sm sticky top-0 h-screen z-40">
                 {/* Brand Header */}
-                <div className="p-6 border-b border-slate-200/70 flex items-center justify-between bg-white/40">
+                <div className="p-6 border-b border-[#E7E5E4] flex items-center justify-between">
                     <Link href="/admin" className="flex items-center gap-3 group">
                         <img
                             src="/globalpathwayhub-logo.png"
-                            alt="Logo"
-                            className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
+                            alt="Global Pathway Hub Logo"
+                            className="h-9 w-auto object-contain transition-transform group-hover:scale-105"
                         />
                         <div>
-                            <div className="font-bold text-base leading-tight tracking-tight text-slate-900 flex items-center gap-1.5">
-                                GlobalPathway
-                                <span className="text-primary font-black">Hub</span>
+                            <div className="font-bold text-base leading-tight tracking-tight text-[#111827] flex items-center gap-1">
+                                Global <span className="text-[#047857] font-black">Pathway</span> Hub
                             </div>
-                            <div className="text-[10px] text-amber-600 font-semibold tracking-wider uppercase flex items-center gap-1 mt-0.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                                Enterprise ERP
+                            <div className="text-[10px] text-[#047857] font-semibold tracking-wider uppercase flex items-center gap-1 mt-0.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+                                Management Portal
                             </div>
                         </div>
                     </Link>
@@ -170,7 +176,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     </div>
 
                     <div className="flex gap-2">
-                        <Link href="/" target="_blank" className="flex-1">
+                        <Link href="/" target="_blank" rel="noopener noreferrer" className="flex-1">
                             <Button
                                 variant="outline"
                                 size="sm"
@@ -197,7 +203,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
                 <Link href="/admin" className="flex items-center gap-2">
                     <img src="/globalpathwayhub-logo.png" alt="Logo" className="h-8 w-auto" />
-                    <span className="font-bold text-sm text-slate-900">GlobalPathwayHub</span>
+                    <span className="font-bold text-sm text-[#111827]">Global <span className="text-[#047857]">Pathway</span> Hub</span>
                 </Link>
                 <button
                     onClick={() => setMobileOpen(!mobileOpen)}
